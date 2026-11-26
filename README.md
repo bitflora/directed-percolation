@@ -9,7 +9,7 @@ Literature search completed November 21, 2026. Implementation started the same n
 
 Results so far are in [FINDINGS.md](FINDINGS.md), and the milestone status is at the top of [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 
-Headline: an independent implementation reproduced Jensen's 1999 results at his own lengths. All four moment series are verified to 171 terms (bond) and 158 terms (site), and p_c, γ, ν∥, 2ν⊥ and the moment exponents all agree within his error bars, as does the site critical point from universality. The precision-gain gate passed, so extending to 200–230 terms is worth doing. Next to a wall, a new direct series for the mean cluster length (120 terms) gives τ₁ = 1.00012(3), against the conjecture τ₁ = 1.
+Headline: an independent implementation reproduced Jensen's 1999 results at his own lengths. All four moment series are verified to 171 terms (bond) and 158 terms (site), and p_c, γ, ν∥, 2ν⊥ and the moment exponents all agree within his error bars, as does the site critical point from universality. The precision-gain gate passed, so extending to 200–230 terms is worth doing. The bond series now reaches 200 terms (F17): every estimate still agrees with Jensen, and the critical points of the different series have halved their spread, but p_c = 0.644700186(4) is not yet sharper than his; that needs the ν⊥ series to settle. Next to a wall, a new direct series for the mean cluster length (120 terms) gives τ₁ = 1.00012(3), against the conjecture τ₁ = 1.
 
 Main findings from the literature search (computed results are in [FINDINGS.md](FINDINGS.md), summarized at its top):
 

@@ -1,0 +1,8 @@
+S xc=0.6447001800 exponent=2.2777120 ±1.5e-04 (154)
+S xc=0.6447001850 exponent=2.2777325 ±1.9e-05 (154)
+S xc=0.6447001900 exponent=2.2777370 ±8.4e-05 (154)
+  S: biased exponent equals gamma = 2.27773 at x_c = 0.6447001844
+R1 xc=0.6447001800 exponent=1.7338391 ±3.9e-06 (154)
+R1 xc=0.6447001850 exponent=1.7338456 ±2.8e-07 (154)
+R1 xc=0.6447001900 exponent=1.7338529 ±7.5e-07 (154)
+  R1: biased exponent equals nu_par = 1.733847 at x_c = 0.6447001860

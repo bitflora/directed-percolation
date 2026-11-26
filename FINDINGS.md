@@ -20,7 +20,8 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Solvability.** There is no small linear ODE for any of the series (F6). On rings, the poles of the mean cluster size pinch toward p_c and cluster around the bulk non-physical singularities: a first look at the haruspicy route (F9).
 - **Second night (November 22–23).** μ₂₀ at 171 terms completes Jensen's set; every unbiased estimate, including 2ν⊥ = 2.1937077 and γ + 2ν⊥ = 4.4714139, agrees with his. The μ₂₀μ₀₂/μ₀₁² critical point (0.6447001905) sits 5 × 10⁻⁹ above the S and μ₀₂/μ₀₁ ones, inside his error bar; this gap is the clearest target for longer series. A split-layer parallel step cut peak memory by about 30% (F12). The site series then reached 158 terms in 1 h 48 min; every site estimate agrees with Jensen's, and biased approximants give p_c(site) = 0.70548521, against his 0.70548522(4) (F13).
 - **Wall (M5, F14).** A new direct series for the mean cluster length next to a wall, to 110 terms (3 primes, 37 min each), confirms every entry of the 1996 wall table, including terms that rested on a conjectured closed form. Extended to 120 terms after the memory work (five 31-bit primes, 3.8 GB, about 1 h per prime), biased approximants give τ₁ = 1.00012(3), up from 1.00010(2) at 110 terms (F15). At 130 terms (six 31-bit primes, spilled to disk, about 2 h per prime) K = 2–4 converge to τ₁ = 1.00012(1) (F16). The conjecture τ₁ = 1 is strongly disfavoured, and Jensen's scaling-relation value 1.00014(2) agrees within 0.9σ.
-- **Compute decision (M4).** Measured: order 171 for S, μ₀₁ and μ₀₂ takes 12 min per prime with 6 threads and 2.2 GB on this laptop (F11), and parallel efficiency is about 60–75% (F7). Since the out-of-core mode (November 24), memory no longer binds: a spilled run reproduced bond 171 with a 509 MiB peak in 55 min per prime, and order 200 is projected at about 15 h per prime on this laptop (F7).
+- **Compute decision (M4).** Measured: order 171 for S, μ₀₁ and μ₀₂ takes 12 min per prime with 6 threads and 2.2 GB on this laptop (F11), and parallel efficiency is about 60–75% (F7). Since the out-of-core mode (November 24), memory no longer binds: a spilled run reproduced bond 171 with a 509 MiB peak in 55 min per prime, and order 200 is projected at about 15 h per prime on this laptop (F7). On the new machine (12 threads) order 200 took 70–90 min per prime.
+- **Bond to 200 terms (M5, F17).** Eight verified primes; 171 is an exact prefix. All estimates still agree with Jensen. The critical points of S, R1, R2 and μ₂₀ have halved their spread (to 4.9 × 10⁻⁹), and the μ₀₁ and μ₀₂ exponents have converged onto his values, giving p_c = 0.644700186(4), γ = 2.27773(1), ν∥ = 1.733848(6) and 2ν⊥ = 2.19369(2). R2 and μ₂₀ have not settled yet, so p_c, and with it the exponents, is not yet sharper than Jensen's.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -585,3 +586,52 @@ Biased estimates at p_c = 0.644700185 ([results/analysis/wall130_biased.json](re
 - The F15 drift has resolved: the approximant orders now agree, and no estimate moves toward 1. The conjecture τ₁ = 1 sits 12 error bars away. The same caveat about a confluent correction with a very small exponent applies.
 - Jensen's scaling-relation value 1.00014(2) differs by 0.9 combined σ.
 - Through the scaling relation, τ₁ = 1.00012(1) implies γ₁ = 1.82049(1), and Jensen's 1.82051(1) is 1.4σ away. Our own biased γ₁ has fallen to 1.82053(2) and is still moving down by about 1 × 10⁻⁵ per 10 terms, toward both values.
+
+## F17. Bond series to 200 terms: the first extension past Jensen's 171
+
+**Question.** Do 29 more bond terms sharpen p_c and the bulk exponents as the gate (F5, F12) projected, and does the 5 × 10⁻⁹ gap between the μ₂₀μ₀₂/μ₀₁² critical point and the others (F12) close?
+
+**Series.** [results/series/bond200.json](results/series/bond200.json): S, μ₀₁, μ₀₂ and μ₂₀ to order 200 from eight 31-bit primes ([analysis/bond200_queue.sh](analysis/bond200_queue.sh)). The largest coefficient (μ₀₂) has 192 bits, as projected in F7; seven primes carry it and the eighth verifies the combination. The 166- and 171-term series, including μ₂₀, are exact prefixes.
+
+**Cost.** Out of core (`--spill`, 768 shards), u32. Peak 161 M states; the largest layer, 25.9 GB, lives on disk, and each prime moves about 2.5 TB through it with a 1.6 GB heap peak. The first prime started on the old laptop at 6 threads; the rest ran on the new machine (Ryzen 9 9900X, 12 threads) at 70–90 min per prime, against the 15 h per prime projected for the laptop in F7. The last prime was resumed from a v17 checkpoint by v18 (narrow spill keys) and passed the CRT check.
+
+**Analysis** ([analysis/bond200_analysis.sh](analysis/bond200_analysis.sh), 15 min with one process per length). The same unbiased gate as F11/F12 (K = 2 and 3, L = 0–10, all six series) at 161, 166, …, 196 and 200 terms, all run on the 200-term series with today's settings, so every row is comparable. Full table and drift fits: [results/analysis/bond200_gate_report.md](results/analysis/bond200_gate_report.md). The 161–171-term rows reproduce F11/F12 within about 1 × 10⁻⁷ for S, R1 and R2.
+
+Unbiased estimates (K = 2 and 3 pooled):
+
+| Quantity | 171 terms | 186 terms | 200 terms | Jensen 1999 |
+| --- | --- | --- | --- | --- |
+| γ (S) | 2.2777290 | 2.2777282 | 2.2777295 | 2.277730(5) |
+| x_c (S) | 0.6447001848 | 0.6447001843 | 0.6447001848 | 0.644700185(5) |
+| ν∥ (R1 = μ₀₂/μ₀₁) | 1.7338468 | 1.7338475 | 1.7338481 | 1.733847(6) |
+| x_c (R1) | 0.6447001857 | 0.6447001864 | 0.6447001868 | |
+| 2ν⊥ (R2 = μ₂₀μ₀₂/μ₀₁²) | 2.1937077 | 2.1937076 | 2.1937067 | 2.193708(4) |
+| x_c (R2) | 0.6447001905 | 0.6447001907 | 0.6447001897 | |
+| γ + 2ν⊥ (μ₂₀) | 4.4714111 | 4.4714242 | 4.4714268 | 4.471425(15) |
+| x_c (μ₂₀) | 0.6447001798 | 0.6447001842 | 0.6447001851 | |
+| γ + ν∥ (μ₀₁) | 4.0115549 | 4.0115580 | 4.0115602 | 4.01156(1) |
+| γ + 2ν∥ (μ₀₂) | 5.7453790 | 5.7453842 | 5.7453862 | 5.74539(1) |
+
+- **Agreement.** Every estimate still agrees with Jensen's. γ + ν∥ and γ + 2ν∥, which sat 1 × 10⁻⁵ low at 171 terms, have moved up to within 2 × 10⁻⁷ and 4 × 10⁻⁶ of his values.
+- **Critical points converge.** The spread of x_c over S, R1, R2 and μ₂₀ fell from 10.7 × 10⁻⁹ at 171 terms to 4.9 × 10⁻⁹ at 200. μ₂₀ moved up by 5 × 10⁻⁹ to join S; R2 came down by 8 × 10⁻¹⁰, and its gap to R1 shrank from 4.8 to 2.9 × 10⁻⁹. μ₀₁ and μ₀₂ (0.6447001823 and 0.6447001792) are still rising toward the rest.
+- **Drift.** On the consistent rows the drift fit now decays for S (1.7× per 10 terms), R1 (1.6×), μ₀₁ (2.3×) and μ₀₂ (2.6×). For R2 and μ₂₀ it does not: R2 has started to drift down (1.3 × 10⁻⁷ per term at 200 terms) as its x_c falls, and μ₂₀ jumped between 181 and 186 terms, where its approximant count dropped to 33. So the "one more digit by 230 terms" projection holds for S, ν∥ and the μ₀ₖ series, but not yet for ν⊥.
+- **Stability.** Over 176–200 terms the unbiased γ varies within 1.3 × 10⁻⁶ and ν∥ within 6 × 10⁻⁷, both at about their own spreads.
+
+Biased estimates ([results/analysis/bond200_biased.json](results/analysis/bond200_biased.json), [results/analysis/bond200_biased_x.json](results/analysis/bond200_biased_x.json); K = 2, all 200 terms):
+
+| Quantity | p_c = 0.64470018 | 0.644700185 | 0.64470019 | p_c where it equals Jensen's value | Same, 171 terms |
+| --- | --- | --- | --- | --- | --- |
+| γ (S) | 2.2777120 | 2.2777325 | 2.2777370 | 0.6447001844 | 0.6447001858 |
+| ν∥ (R1) | 1.7338391 | 1.7338456 | 1.7338529 | 0.6447001860 | 0.6447001860 |
+| γ + 2ν⊥ (μ₂₀) | 4.4714164 | 4.4714263 | 4.4714466 | 0.6447001843 | 0.6447001844 |
+| 2ν⊥ (R2) | 2.1936617 | 2.1936934 | 2.1937071 | | |
+
+- The biased S medians became noisy at 200 terms (half-spread 2 × 10⁻⁵ at 0.644700185, against 5 × 10⁻⁷ at 171), so the S crossing is the weakest. The R1 and μ₂₀ crossings are unchanged from 171 terms to 2 × 10⁻¹⁰.
+- Consistency check as in F12: at 0.644700185, (γ + 2ν⊥) − γ = 4.4714263 − 2.2777325 = 2.1936938, against the biased R2 value 2.1936934.
+- Biased at Jensen's p_c, 2ν⊥ fell from 2.1936998 to 2.1936934, now 3.6 of his error bars below his 2.193708(4). The steep dependence of 2ν⊥ on p_c (about 2 × 10⁻⁵ per 10⁻⁸) is unchanged, so ν⊥ is still limited by p_c.
+
+**Verdict.**
+- **p_c = 0.644700186(4).** This covers the unbiased S, R1, μ₂₀ and R2 critical points at 200 terms (0.6447001848–0.6447001897) and the biased crossings (0.6447001843–0.6447001860). It agrees with Jensen's 0.644700185(5); the improvement is modest, because R2 still sits high and μ₀₁ and μ₀₂ low.
+- **γ = 2.27773(1) and ν∥ = 1.733848(6).** The errors are the p_c window propagated through dγ/dp_c ≈ 2.5 × 10³ and dν∥/dp_c ≈ 1.4 × 10³ (from the biased scans); the approximant spreads are much smaller. Both agree with Jensen; neither is yet more precise.
+- **2ν⊥ = 2.19369(2).** Over the p_c window the biased R2 ranges from about 2.19367 to 2.193707; the unbiased 2.1937067 is at the top. Jensen's 2.193708(4) is consistent, but the R2 estimate is the one still moving.
+- The extension's main gain so far is that the critical points of the different series have halved their spread, and that the μ₀ₖ exponents have converged onto Jensen's values. Pinning p_c below 10⁻⁹, which is what would turn this into an extra digit for every exponent, needs R2 and μ₂₀ to settle; that is the case for 210–230 terms.
