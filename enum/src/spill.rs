@@ -5,6 +5,9 @@
 //! next generation. On disk a generation is one file per shard, appended in
 //! chunks (one per writing shard): a header of two u64 (keys, coefficients),
 //! then the keys, lo bytes, hi bytes and coefficients, in native byte order.
+//! When every key of a chunk fits in 64 bits (a u128 key with a zero high
+//! word), the keys are stored as u64 and the top bit of the key count is set
+//! (`NARROW`); files written before this flag existed read unchanged.
 //! A generation's files are deleted when it is dropped, not as its shards are
 //! read, so the input stays intact until the block that reads it has
 //! finished and checkpointed (see `Gen::at` and `Gen::reopen`). So a block is
@@ -46,6 +49,14 @@ impl<K> Parts<K> {
     fn new() -> Self {
         Parts { keys: Vec::new(), lo: Vec::new(), hi: Vec::new(), coefs: Vec::new() }
     }
+}
+
+/// Set in a chunk header's key count when its keys are stored as u64.
+const NARROW: u64 = 1 << 63;
+
+/// Whether a chunk's keys can be stored in 8 bytes each.
+fn narrow_ok<K: Key>(mut keys: impl Iterator<Item = K>) -> bool {
+    K::BYTES > 8 && keys.all(|k| k.low64().1)
 }
 
 /// Pending bytes of a disk shard are handed to the writer threads once they
@@ -159,10 +170,10 @@ impl<K: Key> Gen<K> {
     pub fn bytes(&self) -> u64 {
         self.bytes.load(Ordering::Relaxed)
     }
-    fn account(&self, d: usize, nk: usize, nc: usize) {
+    fn account(&self, d: usize, nk: usize, nc: usize, narrow: bool) {
         self.nkeys[d].fetch_add(nk, Ordering::Relaxed);
         self.ncoefs[d].fetch_add(nc, Ordering::Relaxed);
-        self.bytes.fetch_add(chunk_bytes::<K>(nk, nc) as u64, Ordering::Relaxed);
+        self.bytes.fetch_add(chunk_bytes::<K>(nk, nc, narrow) as u64, Ordering::Relaxed);
     }
     /// Hand a full shard buffer to the writer threads (starting them).
     fn send(&self, d: usize, buf: Vec<u8>) {
@@ -195,6 +206,7 @@ impl<K: Key> Gen<K> {
     /// Append one chunk to shard d.
     fn write(&self, d: usize, keys: &[K], lo: &[u8], hi: &[u8], coefs: &[C]) {
         let mut g = self.sinks[d].lock().unwrap();
+        let mut narrow = false;
         match &mut *g {
             Sink::Memory(p) => {
                 p.keys.extend_from_slice(keys);
@@ -203,8 +215,17 @@ impl<K: Key> Gen<K> {
                 p.coefs.extend_from_slice(coefs);
             }
             Sink::Disk(buf) => {
-                let hdr = [keys.len() as u64, coefs.len() as u64];
-                for b in [bytes_of(&hdr), bytes_of(keys), lo, hi, bytes_of(coefs)] {
+                narrow = narrow_ok(keys.iter().copied());
+                let hdr = [keys.len() as u64 | if narrow { NARROW } else { 0 }, coefs.len() as u64];
+                buf.extend_from_slice(bytes_of(&hdr));
+                if narrow {
+                    for k in keys {
+                        buf.extend_from_slice(&k.low64().0.to_ne_bytes());
+                    }
+                } else {
+                    buf.extend_from_slice(bytes_of(keys));
+                }
+                for b in [lo, hi, bytes_of(coefs)] {
                     buf.extend_from_slice(b);
                 }
                 if buf.len() >= FLUSH_BYTES {
@@ -214,7 +235,7 @@ impl<K: Key> Gen<K> {
                 }
             }
         }
-        self.account(d, keys.len(), coefs.len());
+        self.account(d, keys.len(), coefs.len(), narrow);
     }
     /// Flush and close every file (call once all writers are done).
     pub fn close(&self) {
@@ -263,11 +284,18 @@ impl<K: Key> Gen<K> {
                 let mut hi: Vec<u8> = Vec::with_capacity(nk);
                 let mut coefs: Vec<C> = Vec::with_capacity(nc);
                 let mut hdr: Vec<u64> = Vec::with_capacity(2);
+                let mut low: Vec<u64> = Vec::new();
                 while keys.len() < nk {
                     hdr.clear();
                     read_into(&mut r, &mut hdr, 2);
-                    let (a, b) = (hdr[0] as usize, hdr[1] as usize);
-                    read_into(&mut r, &mut keys, a);
+                    let (a, b) = ((hdr[0] & !NARROW) as usize, hdr[1] as usize);
+                    if hdr[0] & NARROW != 0 {
+                        low.clear();
+                        read_into(&mut r, &mut low, a);
+                        keys.extend(low.iter().map(|&x| K::from_low64(x)));
+                    } else {
+                        read_into(&mut r, &mut keys, a);
+                    }
                     read_into(&mut r, &mut lo, a);
                     read_into(&mut r, &mut hi, a);
                     read_into(&mut r, &mut coefs, b);
@@ -280,8 +308,9 @@ impl<K: Key> Gen<K> {
     }
 }
 
-fn chunk_bytes<K: Key>(nk: usize, nc: usize) -> usize {
-    16 + nk * (std::mem::size_of::<K>() + 2) + nc * std::mem::size_of::<C>()
+fn chunk_bytes<K: Key>(nk: usize, nc: usize, narrow: bool) -> usize {
+    let ks = if narrow { 8 } else { std::mem::size_of::<K>() };
+    16 + nk * (ks + 2) + nc * std::mem::size_of::<C>()
 }
 
 impl<K: Key> Drop for Gen<K> {
@@ -389,6 +418,49 @@ mod tests {
         drop(b);
         assert!(!b_dir.exists());
     }
+
+    fn keys_of(t: &Table<u128>) -> Vec<u128> {
+        t.iter().map(|(k, _, _, _)| k).collect()
+    }
+
+    #[test]
+    fn narrow_and_wide_chunks_round_trip() {
+        let root = std::env::temp_dir();
+        let g = Gen::<u128>::new(Some(&root), 7, 1);
+        let wide = 5u128 << 70 | 9;
+        g.write(0, &[3, 4], &[0, 0], &[0, 1], &[1, 2, 3]);
+        g.write(0, &[wide], &[0], &[0], &[4]);
+        g.write(0, &[u64::MAX as u128], &[0], &[0], &[5]);
+        g.close();
+        // two narrow chunks (8-byte keys) and one wide (16-byte keys)
+        assert_eq!(g.bytes() as usize, 3 * 16 + 3 * 8 + 16 + 4 * 2 + 5 * std::mem::size_of::<C>());
+        let on_disk = fs::metadata(&g.paths[0]).unwrap().len();
+        assert_eq!(on_disk, g.bytes());
+        let t = g.take(0, 1).unwrap();
+        assert_eq!(keys_of(&t), vec![3, 4, wide, u64::MAX as u128]);
+        assert_eq!(t.arena, vec![1, 2, 3, 4, 5]);
+    }
+
+    #[test]
+    fn reads_files_written_before_narrow_keys() {
+        let root = std::env::temp_dir();
+        let g = Gen::<u128>::new(Some(&root), 8, 1);
+        g.write(0, &[1], &[0], &[0], &[6]); // creates the file and directory
+        g.close();
+        // overwrite with the old layout: full-width keys, no flag
+        let mut old = Vec::new();
+        old.extend_from_slice(bytes_of(&[2u64, 2]));
+        old.extend_from_slice(bytes_of(&[11u128, 12]));
+        old.extend_from_slice(&[0, 0, 0, 0]);
+        old.extend_from_slice(bytes_of(&[7 as C, 8 as C]));
+        fs::write(&g.paths[0], &old).unwrap();
+        let r = Gen::<u128>::reopen(g.directory.clone().unwrap(), 8, &[2], &[2], old.len() as u64);
+        let t = r.take(0, 1).unwrap();
+        assert_eq!(keys_of(&t), vec![11, 12]);
+        assert_eq!(t.arena, vec![7 as C, 8 as C]);
+        drop(r);
+        drop(g);
+    }
 }
 
 /// Split a finished (or append-only) table by `group` into the shards of
@@ -437,13 +509,15 @@ pub fn write_split<K: Key, F: Fn(K) -> K>(t: &Table<K>, group: F, out: &Gen<K>) 
             let _tg = prof::tsc();
             let idx = &perm[start[d]..start[d + 1]];
             let (nk, nc) = (cnt[d], ncs[d]);
-            let size = chunk_bytes::<K>(nk, nc);
+            let narrow = narrow_ok(idx.iter().map(|&i| t.key(i as usize)));
+            let ks = if narrow { 8 } else { ks };
+            let size = chunk_bytes::<K>(nk, nc, narrow);
             let mut g = out.sinks[d].lock().unwrap();
             let Sink::Disk(buf) = &mut *g else { unreachable!() };
             let base = buf.len();
             buf.resize(base + size, 0);
             let (hdr, rest) = buf[base..].split_at_mut(16);
-            hdr[..8].copy_from_slice(&(nk as u64).to_ne_bytes());
+            hdr[..8].copy_from_slice(&(nk as u64 | if narrow { NARROW } else { 0 }).to_ne_bytes());
             hdr[8..].copy_from_slice(&(nc as u64).to_ne_bytes());
             let (kb, rest) = rest.split_at_mut(nk * ks);
             let (lb, rest) = rest.split_at_mut(nk);
@@ -452,7 +526,11 @@ pub fn write_split<K: Key, F: Fn(K) -> K>(t: &Table<K>, group: F, out: &Gen<K>) 
             for (k, &i) in idx.iter().enumerate() {
                 let i = i as usize;
                 let (l, h) = t.window(i);
-                kb[k * ks..(k + 1) * ks].copy_from_slice(bytes_of(&[t.key(i)]));
+                if narrow {
+                    kb[k * 8..(k + 1) * 8].copy_from_slice(&t.key(i).low64().0.to_ne_bytes());
+                } else {
+                    kb[k * ks..(k + 1) * ks].copy_from_slice(bytes_of(&[t.key(i)]));
+                }
                 lb[k] = l as u8;
                 hb[k] = h as u8;
                 let s = offs[i] as usize;
@@ -462,7 +540,7 @@ pub fn write_split<K: Key, F: Fn(K) -> K>(t: &Table<K>, group: F, out: &Gen<K>) 
             }
             let full = if buf.len() >= FLUSH_BYTES { Some(std::mem::take(buf)) } else { None };
             drop(g);
-            out.account(d, nk, nc);
+            out.account(d, nk, nc, narrow);
             prof::add(prof::W_GATHER, prof::tsc() - _tg);
             if let Some(full) = full {
                 let _tw = prof::tsc();

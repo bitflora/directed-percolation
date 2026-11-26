@@ -46,6 +46,7 @@ pub enum Model {
     Site,
 }
 
+#[derive(Clone)]
 pub struct Params {
     pub n: usize,
     pub model: Model,
@@ -995,6 +996,12 @@ fn enum_ckpt_tag(p: &Params, prime: u64) -> String {
     )
 }
 
+/// The block size recorded in a checkpoint's tag line, if there is one.
+fn ckpt_block(path: &std::path::Path) -> Option<usize> {
+    let text = std::fs::read_to_string(path).ok()?;
+    text.lines().next()?.split(' ').find_map(|w| w.strip_prefix("block="))?.parse().ok()
+}
+
 fn enum_ckpt_path(p: &Params, prime: u64) -> std::path::PathBuf {
     p.spill.as_deref().unwrap().join(format!("dpenum-{:?}-n{}-p{}.ckpt", p.model, p.n, prime))
 }
@@ -1011,6 +1018,14 @@ fn enum_ckpt_path(p: &Params, prime: u64) -> std::path::PathBuf {
 /// (exit code 3); a kill or crash loses at most the phase in progress.
 /// Rerunning the same command resumes.
 pub fn run_spill(p: &Params, m: Mod, prime: u64) -> Raw {
+    // A prime resumed from a checkpoint finishes with the block size it was
+    // started with, so --block can change between primes of one queue.
+    if let Some(b) = ckpt_block(&enum_ckpt_path(p, prime)) {
+        if b != p.block {
+            eprintln!("prime {prime}: checkpoint uses block {b} (not {}): resuming with block {b}", p.block);
+            return run_spill(&Params { block: b, ..p.clone() }, m, prime);
+        }
+    }
     let n = p.n;
     let nm = p.moments;
     let ns = p.shards;

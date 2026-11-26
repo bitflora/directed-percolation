@@ -12,10 +12,22 @@ use crate::prof;
 pub trait Key: Copy + Eq {
     const BYTES: usize;
     fn hash64(self) -> u64;
+    /// The low 64 bits, and whether they are the whole key (spill files store
+    /// such keys in 8 bytes).
+    fn low64(self) -> (u64, bool);
+    fn from_low64(x: u64) -> Self;
 }
 
 impl Key for u128 {
     const BYTES: usize = 16;
+    #[inline(always)]
+    fn low64(self) -> (u64, bool) {
+        (self as u64, self >> 64 == 0)
+    }
+    #[inline(always)]
+    fn from_low64(x: u64) -> Self {
+        x as u128
+    }
     #[inline(always)]
     fn hash64(self) -> u64 {
         let x = (self as u64) ^ ((self >> 64) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
@@ -26,6 +38,14 @@ impl Key for u128 {
 
 impl Key for u64 {
     const BYTES: usize = 8;
+    #[inline(always)]
+    fn low64(self) -> (u64, bool) {
+        (self, true)
+    }
+    #[inline(always)]
+    fn from_low64(x: u64) -> Self {
+        x
+    }
     #[inline(always)]
     fn hash64(self) -> u64 {
         let x = self.wrapping_mul(0xBF58_476D_1CE4_E5B9);

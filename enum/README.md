@@ -27,7 +27,7 @@ Options:
 | `--primes k`, `--first-prime i` | Run k primes starting at index i, from the largest primes below 2^62 |
 | `--threads T` | T = 1 uses streaming steps that free each source shard once it is processed. T > 1 (default 4) runs sharded parallel blocks. Under heavy CPU contention T = 1 is faster. |
 | `--park` | Single-thread mode only. Each state waits in the table of the next column that changes it, so untouched states are never copied. Half the column steps and about 11% faster, but about 46% more peak memory (n = 120). Use it when time, not memory, binds. |
-| `--block K` | Parallel mode only: steps per synchronization (default 8). A block of K column steps touches only K + 1 key bits, so states are sharded by the other bits and each thread runs the block independently. |
+| `--block K` | Parallel mode only: steps per synchronization (default 8). A block of K column steps touches only K + 1 key bits, so states are sharded by the other bits and each thread runs the block independently. With `--spill`, each block is one full read and write of the layer, so a larger K means proportionally less disk traffic. A prime resumed from a checkpoint keeps the block size it was started with, so K can change between the primes of a queue. |
 | `--spill DIR` | Out of core, as `dpwall --spill` (see the dpwall section below). Every phase (a block of steps, or a row end) reads its input one shard at a time and splits its output by the next phase's grouping into the next generation. Once a generation exceeds `--spill-above MiB` (default 256), later generations go to disk in DIR. The next row's first block is grouped by the widest possible first block, which is exact because a coarser grouping is still exact. Pause with a file `DIR/PAUSE`; resume by rerunning the command. A checkpoint after every disk phase means a kill loses at most one phase, and primes already in the output are skipped. `--shards` defaults to 64 here. Not with `--park`. |
 | (spill cost) | u32, bond, all moments, one prime, 4 threads, with another 6-thread job running. n = 150: in memory 700 MiB peak working set and 726 s; spilled 359 MiB and 673 s. n = 171 spilled: 509 MiB, 55 min, largest layer 2.6 GB on disk, 226 GiB of disk traffic. All three outputs are exact. |
 | `--shards S` | Number of shards (default threads × 8, or 64 for one thread or with `--spill`) |
@@ -163,6 +163,11 @@ At order 100 (8.0 M states): v1 u64 about 616 MiB, v2 u64 525 MiB, v2 u32 298 Mi
   - Bond n = 200 from the row-26 checkpoint to the end of row 27 (768 shards), alternating builds on an idle machine: 271 → 269 s and 288 → 275 s, about 3% faster.
   - Worker time spent waiting for reads fell from 191 to 65 thread-s, and time in file writes from 92 to 8. Most of the remaining cost is copying, which the extra threads now do on the same six cores.
   - The file format is unchanged, so earlier checkpoints resume.
+- **Narrow keys** (both engines, u128 keys only). A chunk whose keys all have a zero high word stores them as u64 and sets the top bit of its key count. Every key in the sampled bond n = 200 shards fit in 43 bits.
+  - Keys are about 10–15% of a spill file. The rest is coefficients, which are uniform residues mod p and do not compress (zstd -1 on a whole file saves only 9–12%, nearly all of it from the keys). Narrow keys save about half the key bytes for no measurable CPU cost.
+  - Bond n = 90 spilled from row 0: 0.14 → 0.13 GiB of disk traffic, with output identical to v17.
+  - Files without the flag read as before, so v17 checkpoints resume (tested by killing v17 mid-run and resuming with the new build).
+  - Layer sizes and disk I/O in the logs count the bytes actually written, so they read lower than v17's for the same layer.
 - Disk needs about two layers' worth of space: the input generation is kept until its block is checkpointed.
 - The bulk engine has the same mode: `dpenum --spill DIR` (see Build and run).
 - Beyond n = 121 the keys no longer fit in u64: build with `--features wide` (u128 keys, 8 more bytes per state). Features combine, for example `--features u32,wide`.
