@@ -50,3 +50,5 @@
 [2026-11-26 02:21:33] wall130 done (exit 0)
 [2026-11-26 02:26:16] after_wall130: wall130 has 6 primes; resuming bond200
 [2026-11-26 02:26:16] start bond200 (u32, all moments, 8 primes, 12 threads, spill spill/bond200)
+[2026-11-26 11:54:07] start bond200 (v18, u32, all moments, 8 primes, 12 threads, block 16, spill spill/bond200)
+[2026-11-26 12:42:41] bond200 done (exit 0)
