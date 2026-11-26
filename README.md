@@ -15,7 +15,7 @@ Main findings from the literature search (computed results are in [FINDINGS.md](
 
 - The 1999 record still stands.
 - The published rational conjecture for the bulk exponents is already excluded by 10 to 90 error bars, so the "hidden exact solution" angle is a long shot.
-- A sharper near-exact question remains at a wall: τ₁ = 1.00014(2) against the conjecture τ₁ = 1. A direct 120-term series computed here gives τ₁ = 1.00012(3), which disfavours τ₁ = 1 (FINDINGS F14, F15).
+- A sharper near-exact question remains at a wall: τ₁ = 1.00014(2) against the conjecture τ₁ = 1. A direct 130-term series computed here gives τ₁ = 1.00012(1), which disfavours τ₁ = 1 (FINDINGS F14–F16).
 - The 1+1 experiments are Couette and pipe flow. The liquid-crystal experiments are 2+1. All measure exponents to about two digits.
 - With the 1999 algorithm, this 16 GB machine would reach only about order 179. The new engine needs roughly 6× less memory for the same series, which put order 171 within reach locally: about 12 min per prime for S, μ₀₁, μ₀₂ (u32, `--no-x`, 2.2 GB) and about 23 min per prime for all moments (u16, 2.1 GB working set, while another job used every core). A worthwhile extension beyond 171 still needs rented memory or a better algorithm.
 

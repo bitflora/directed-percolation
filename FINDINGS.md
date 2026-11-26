@@ -19,7 +19,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Gate (M2) passed.** Estimates of ν∥ and ν⊥ improve about 1.6–2× per 10 extra terms (fits over 90–171 terms), so 200–230 terms should give about one more significant digit (F5, F10, F11).
 - **Solvability.** There is no small linear ODE for any of the series (F6). On rings, the poles of the mean cluster size pinch toward p_c and cluster around the bulk non-physical singularities: a first look at the haruspicy route (F9).
 - **Second night (November 22–23).** μ₂₀ at 171 terms completes Jensen's set; every unbiased estimate, including 2ν⊥ = 2.1937077 and γ + 2ν⊥ = 4.4714139, agrees with his. The μ₂₀μ₀₂/μ₀₁² critical point (0.6447001905) sits 5 × 10⁻⁹ above the S and μ₀₂/μ₀₁ ones, inside his error bar; this gap is the clearest target for longer series. A split-layer parallel step cut peak memory by about 30% (F12). The site series then reached 158 terms in 1 h 48 min; every site estimate agrees with Jensen's, and biased approximants give p_c(site) = 0.70548521, against his 0.70548522(4) (F13).
-- **Wall (M5, F14).** A new direct series for the mean cluster length next to a wall, to 110 terms (3 primes, 37 min each), confirms every entry of the 1996 wall table, including terms that rested on a conjectured closed form. Extended to 120 terms after the memory work (five 31-bit primes, 3.8 GB, about 1 h per prime), biased approximants give τ₁ = 1.00012(3), up from 1.00010(2) at 110 terms (F15). The conjecture τ₁ = 1 is strongly disfavoured, and Jensen's scaling-relation value 1.00014(2) now agrees within 0.6σ.
+- **Wall (M5, F14).** A new direct series for the mean cluster length next to a wall, to 110 terms (3 primes, 37 min each), confirms every entry of the 1996 wall table, including terms that rested on a conjectured closed form. Extended to 120 terms after the memory work (five 31-bit primes, 3.8 GB, about 1 h per prime), biased approximants give τ₁ = 1.00012(3), up from 1.00010(2) at 110 terms (F15). At 130 terms (six 31-bit primes, spilled to disk, about 2 h per prime) K = 2–4 converge to τ₁ = 1.00012(1) (F16). The conjecture τ₁ = 1 is strongly disfavoured, and Jensen's scaling-relation value 1.00014(2) agrees within 0.9σ.
 - **Compute decision (M4).** Measured: order 171 for S, μ₀₁ and μ₀₂ takes 12 min per prime with 6 threads and 2.2 GB on this laptop (F11), and parallel efficiency is about 60–75% (F7). Since the out-of-core mode (November 24), memory no longer binds: a spilled run reproduced bond 171 with a 509 MiB peak in 55 min per prime, and order 200 is projected at about 15 h per prime on this laptop (F7).
 
 ## F1. Independent ground truth for small orders (M0)
@@ -553,3 +553,35 @@ Biased estimates at p_c = 0.644700185 ([results/analysis/wall120_biased.json](re
 - Every biased estimate lies at least 9.5 × 10⁻⁵ above 1, and none of them is moving toward 1. So the conjecture τ₁ = 1 remains strongly disfavoured, with the same caveat as F14 about a confluent correction with a very small exponent.
 - The direct value now agrees with Jensen's scaling-relation value 1.00014(2): the two differ by 0.6 combined σ, down from 1.4σ in F14. K = 2 at 120 terms gives his value exactly.
 - Through the scaling relation, τ₁ = 1.00012(3) implies γ₁ = 1.82049(3). Jensen's 1.82051(1) lies inside that range. Our own biased γ₁ is 1.82054(2) and still falling by about 1 × 10⁻⁵ per 10 terms.
+
+## F16. Wall series to 130 terms: τ₁ = 1.00012(1)
+
+**Question.** F15 found the K = 2, 3 and 4 estimates of τ₁ drifting apart at 120 terms. Do they settle with 10 more terms?
+
+**Series.** [results/series/wall130.json](results/series/wall130.json): order 130 from six 31-bit primes with u128 keys ([analysis/wall130_queue.sh](analysis/wall130_queue.sh)). The largest coefficient has 126 bits, and the sixth prime verifies the combination. The order-110 and order-120 series are exact prefixes of all six series.
+
+**Cost.** Peak 339 M states. The largest layer, 15.8 GB, lives on disk (`--spill`); each prime moves 2.3 TB through it. With 6 threads on the old laptop a prime took 3.2–4.0 h. On the new machine (Ryzen 9 9900X, 12 threads) it took 1.8–2.2 h, while sharing the machine with bond200 at the end. The run spanned November 24–26 with several pauses and a move between machines, resuming from checkpoints each time.
+
+**Analysis** ([analysis/wall130_analysis.sh](analysis/wall130_analysis.sh), 15 min). These are the same three analyses as F15, at 120, 125 and 130 terms. The 120-term rows reproduce F15 exactly.
+
+Biased estimates at p_c = 0.644700185 ([results/analysis/wall130_biased.json](results/analysis/wall130_biased.json), [results/analysis/wall130_biased_robust.json](results/analysis/wall130_biased_robust.json)), with the same approximant sets as F15:
+
+| Terms | τ₁, K = 2 | τ₁, K = 3 | τ₁, K = 4 | γ₁, K = 2 | γ₁, K = 3 | γ₁, K = 4 | ν∥, K = 3 | ν⊥, K = 3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 120 | 1.000141 | 1.000116 | 1.000098 | 1.820560 | 1.820536 | 1.820536 | 1.733840 | 1.096841 |
+| 125 | 1.000146 | 1.000116 | 1.000118 | 1.820560 | 1.820525 | 1.820534 | 1.733840 | 1.096841 |
+| 130 | 1.000124 | 1.000118 | 1.000120 | 1.820545 | 1.820525 | 1.820520 | 1.733840 | 1.096841 |
+
+- **Convergence.** At 130 terms K = 2, 3 and 4 lie within 6 × 10⁻⁶ of each other (1.000118–1.000124), against 4.3 × 10⁻⁵ at 120 terms. K = 4 rose by 2.2 × 10⁻⁵ to meet K = 3, and K = 2 fell by 1.7 × 10⁻⁵. Even the first-order approximants (K = 1), unused before, now give 1.000119.
+- **Spread.** Half-spreads at 130 terms are 2.4 × 10⁻⁶ for K = 3, 1.7 × 10⁻⁵ for K = 4 and 5.8 × 10⁻⁵ for K = 2.
+- **Drift.** K = 3 has moved by only 2 × 10⁻⁶ since 120 terms.
+- **Critical point.** Moving p_c by ±5 × 10⁻⁹ moves τ₁ by ±3 × 10⁻⁶, as before.
+- **Sanity check.** The wall ratios give ν∥ = 1.733840 and ν⊥ = 1.096841, unchanged since 120 terms. They are 7 × 10⁻⁶ and 1.3 × 10⁻⁵ below the bulk values.
+
+**Unbiased estimates** ([results/analysis/wall130_unbiased.json](results/analysis/wall130_unbiased.json)). K = 3 is moving toward the biased result: x_c = 0.64470007, 0.64470010 and 0.64470014 at 120, 125 and 130 terms, with τ₁ = 1.00006, 1.00007 and 1.00009 ± 4 × 10⁻⁵. At 130 terms it puts τ₁ = 1 more than two spreads away for the first time. K = 2 gives x_c = 0.6447004, too high, and τ₁ = 1.00024 ± 6 × 10⁻⁵.
+
+**Verdict.**
+- **τ₁ = 1.00012(1).** The ±1 × 10⁻⁵ covers K = 2–4 at 130 terms, the p_c uncertainty and the recent K = 3 drift, with room for the slower K = 2 and K = 4 movement.
+- The F15 drift has resolved: the approximant orders now agree, and no estimate moves toward 1. The conjecture τ₁ = 1 sits 12 error bars away. The same caveat about a confluent correction with a very small exponent applies.
+- Jensen's scaling-relation value 1.00014(2) differs by 0.9 combined σ.
+- Through the scaling relation, τ₁ = 1.00012(1) implies γ₁ = 1.82049(1), and Jensen's 1.82051(1) is 1.4σ away. Our own biased γ₁ has fallen to 1.82053(2) and is still moving down by about 1 × 10⁻⁵ per 10 terms, toward both values.

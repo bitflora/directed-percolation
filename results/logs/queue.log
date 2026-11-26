@@ -47,3 +47,6 @@
 [2026-11-25 20:14:27] wall130 paused
 [2026-11-25 20:14:56] start wall130 (u32+wide, 6 primes, 12 threads, spill spill/wall130)
 [2026-11-25 20:15:01] after_wall130: waiting for wall130 to exit, then bond200
+[2026-11-26 02:21:33] wall130 done (exit 0)
+[2026-11-26 02:26:16] after_wall130: wall130 has 6 primes; resuming bond200
+[2026-11-26 02:26:16] start bond200 (u32, all moments, 8 primes, 12 threads, spill spill/bond200)
