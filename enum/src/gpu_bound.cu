@@ -145,8 +145,9 @@ static int grow(Ctx* c, size_t n) {
     return 0;
 }
 
-extern "C" int dp_gpu_bound(const void* keys, const int* lo_known, uint32_t* out, size_t count, unsigned j,
-                            unsigned s, unsigned n, unsigned tmax, int bond, int cheap_lo, int loose) {
+extern "C" int dp_gpu_bound(const void* keys, const int* lo_known, const uint32_t* positions, void* windows,
+                            void (*store)(const uint32_t*, const uint32_t*, void*, size_t), size_t count, unsigned j,
+                            unsigned s, unsigned n, unsigned tmax, int bond, int cheap_lo, int loose, int timing) {
     if (count == 0) return 0;
     Ctx* c;
     {
@@ -161,31 +162,43 @@ extern "C" int dp_gpu_bound(const void* keys, const int* lo_known, uint32_t* out
     int err = 0;
     if (!c->stream) {
         err = cudaStreamCreateWithFlags(&c->stream, cudaStreamNonBlocking);
-        for (int k = 0; k < 4 && !err; k++) err = cudaEventCreate(&c->ev[k]);
+    }
+    for (int k = 0; timing && k < 4 && !err; k++) {
+        if (!c->ev[k]) err = cudaEventCreate(&c->ev[k]);
     }
     if (!err) err = grow(c, count);
     if (!err) {
         memcpy(c->h_keys, keys, count * sizeof(U128));
         memcpy(c->h_lo, lo_known, count * sizeof(int));
-        cudaEventRecord(c->ev[0], c->stream);
-        cudaMemcpyAsync(c->d_keys, c->h_keys, count * sizeof(U128), cudaMemcpyHostToDevice, c->stream);
-        cudaMemcpyAsync(c->d_lo, c->h_lo, count * sizeof(int), cudaMemcpyHostToDevice, c->stream);
-        cudaEventRecord(c->ev[1], c->stream);
-        Par p{j, s, n, tmax, bond, cheap_lo, loose};
-        unsigned threads = 128;
-        unsigned blocks = (unsigned)((count + threads - 1) / threads);
-        bound_kernel<<<blocks, threads, 0, c->stream>>>(c->d_keys, c->d_lo, c->d_out, count, p);
-        cudaEventRecord(c->ev[2], c->stream);
-        cudaMemcpyAsync(c->h_out, c->d_out, count * sizeof(uint32_t), cudaMemcpyDeviceToHost, c->stream);
-        cudaEventRecord(c->ev[3], c->stream);
-        err = cudaStreamSynchronize(c->stream);
-        float ms[3];
-        for (int k = 0; k < 3; k++) cudaEventElapsedTime(&ms[k], c->ev[k], c->ev[k + 1]);
-        stat_h2d_us += (unsigned long long)(ms[0] * 1000);
-        stat_kernel_us += (unsigned long long)(ms[1] * 1000);
-        stat_d2h_us += (unsigned long long)(ms[2] * 1000);
-        if (!err) err = cudaGetLastError();
-        if (!err) memcpy(out, c->h_out, count * sizeof(uint32_t));
+        auto mark = [&](int k) {
+            if (timing && !err) err = cudaEventRecord(c->ev[k], c->stream);
+        };
+        mark(0);
+        if (!err) err = cudaMemcpyAsync(c->d_keys, c->h_keys, count * sizeof(U128), cudaMemcpyHostToDevice, c->stream);
+        if (!err) err = cudaMemcpyAsync(c->d_lo, c->h_lo, count * sizeof(int), cudaMemcpyHostToDevice, c->stream);
+        mark(1);
+        if (!err) {
+            Par p{j, s, n, tmax, bond, cheap_lo, loose};
+            unsigned threads = 128;
+            unsigned blocks = (unsigned)((count + threads - 1) / threads);
+            bound_kernel<<<blocks, threads, 0, c->stream>>>(c->d_keys, c->d_lo, c->d_out, count, p);
+            err = cudaGetLastError();
+        }
+        mark(2);
+        if (!err) err = cudaMemcpyAsync(c->h_out, c->d_out, count * sizeof(uint32_t), cudaMemcpyDeviceToHost, c->stream);
+        mark(3);
+        int sync_err = cudaStreamSynchronize(c->stream);
+        if (!err) err = sync_err;
+        if (timing && !err) {
+            float ms[3];
+            for (int k = 0; k < 3 && !err; k++) err = cudaEventElapsedTime(&ms[k], c->ev[k], c->ev[k + 1]);
+            if (!err) {
+                stat_h2d_us += (unsigned long long)(ms[0] * 1000);
+                stat_kernel_us += (unsigned long long)(ms[1] * 1000);
+                stat_d2h_us += (unsigned long long)(ms[2] * 1000);
+            }
+        }
+        if (!err) store(c->h_out, positions, windows, count);
     }
     {
         std::lock_guard<std::mutex> g(pool_mu);

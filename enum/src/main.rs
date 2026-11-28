@@ -776,7 +776,7 @@ pub fn run(p: &Params, m: Mod) -> Raw {
             let bj1: u128 = 1 << (j + 1);
             let mask = !(bj | bj1);
             if p.profile { STATE_STEPS.fetch_add(layer_len(&layer) as u64, Ordering::Relaxed); }
-            if threads <= 1 {
+            if threads <= 1 && !p.gpu {
                 // streaming: free each source shard as soon as it is processed,
                 // so the peak is about max(old, new) instead of old + new
                 let est = layer_len(&layer) / nshards + 16;
@@ -1496,21 +1496,20 @@ fn moves(key: u128, j: usize, p: &Params) -> Option<([(u128, u32, bool, bool); 3
 /// Bounds for a batch of new states at column j1 of row s: (lo, hi), or
 /// (1, 0) for a dead state. `lo_known[k] >= 0` passes a known lower end
 /// (`bound_with`). On the GPU with `--gpu`, unless the batch is small.
-fn bound_batch(keys: &[u128], lo_known: &[i32], j1: usize, s: usize, p: &Params, out: &mut Vec<(u32, u32)>) {
-    out.clear();
+fn bound_batch(keys: &[u128], lo_known: &[i32], j1: usize, s: usize, p: &Params, positions: &[u32], windows: &mut [(u32, u32)]) {
     #[cfg(feature = "gpu")]
     if p.gpu && keys.len() >= p.gpu_min {
         prof::add(prof::N_GPU, keys.len() as u64);
         prof::add(prof::N_GPU_CALLS, 1);
-        prof::time(prof::GPU, || gpu::bound(keys, lo_known, j1, s, p, out));
+        prof::time(prof::GPU, || gpu::bound(keys, lo_known, j1, s, p, positions, windows));
         return;
     }
     dump_bounds(keys, lo_known, j1, s);
     let t = prof::tsc();
-    out.extend(keys.iter().zip(lo_known).map(|(&k, &l)| {
+    for ((&k, &l), &pos) in keys.iter().zip(lo_known).zip(positions) {
         let lk = if l >= 0 { Some(l as u32) } else { None };
-        bound_with(k, j1, s, p, lk).unwrap_or((1, 0))
-    }));
+        windows[pos as usize] = bound_with(k, j1, s, p, lk).unwrap_or((1, 0));
+    }
     if !prof::FINE {
         prof::add(prof::BOUND, prof::tsc() - t);
         prof::add(prof::N_BOUND, keys.len() as u64);
@@ -1650,15 +1649,10 @@ fn step_batch(srcs: &[&Table], nt: &mut Table, j: usize, s: usize, p: &Params, m
     }
     drop(lomin);
     // windows of the new states, then the arena
-    let mut bw = Vec::new();
-    bound_batch(&bkeys, &blo, j + 1, s, p, &mut bw);
+    bound_batch(&bkeys, &blo, j + 1, s, p, &bpos, &mut windows);
     drop(bkeys);
     drop(blo);
-    for (&pos, &w) in bpos.iter().zip(&bw) {
-        windows[pos as usize] = w;
-    }
     drop(bpos);
-    drop(bw);
     nt.alloc_pending(0, &windows);
     drop(windows);
     // pass 2: coefficients
@@ -1910,6 +1904,7 @@ fn main() {
         }
         i += 1;
     }
+    assert!(!gpu || (batch && !park), "--gpu requires batching and is incompatible with --park");
     assert!(n <= 250, "keys are u128: n <= 250");
     let tmax = match model {
         Model::Bond => n / 2,
