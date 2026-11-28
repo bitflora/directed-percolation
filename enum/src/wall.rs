@@ -39,6 +39,7 @@ use std::time::Instant;
 mod modp;
 mod prof;
 mod spill;
+mod results;
 mod table;
 
 use modp::{Mod, C};
@@ -642,9 +643,11 @@ fn main() {
     let p = Params { n, threads, shards, block, verbose, spill, spill_above: spill_above_mib << 20, prefetch };
     let primes = modp::primes(first_prime + nprimes);
     // primes already in the output file are done (so a rerun resumes a queue)
-    let done = out.as_ref().and_then(|o| std::fs::read_to_string(o).ok()).unwrap_or_default();
+    let done = out.as_ref()
+        .map(|path| results::completed(path.as_ref(), "bond_wall", n, None).expect("read prime output"))
+        .unwrap_or_default();
     for &pr in &primes[first_prime..] {
-        if done.lines().any(|l| l.contains(&format!("\"n\":{},\"prime\":{},", n, pr))) {
+        if done.contains(&pr) {
             eprintln!("prime {} already in the output: skipped", pr);
             continue;
         }
@@ -662,8 +665,7 @@ fn main() {
         prof::report(threads);
         match &out {
             Some(path) => {
-                let mut f = std::fs::OpenOptions::new().create(true).append(true).open(path).unwrap();
-                writeln!(f, "{}", line).unwrap();
+                results::append(path.as_ref(), &line, true).expect("append prime output");
             }
             None => println!("{}", line),
         }

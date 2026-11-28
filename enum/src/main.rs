@@ -35,6 +35,7 @@ mod prof;
 #[cfg(feature = "gpu")]
 mod gpu;
 mod spill;
+mod results;
 mod table;
 
 use modp::{Mod, C};
@@ -1932,11 +1933,12 @@ fn main() {
     let primes = modp::primes(first_prime + nprimes);
     // spill mode: primes already in the output file are done, so rerunning
     // the same command resumes a queue
-    let done = if p.spill.is_some() { out.as_ref().and_then(|o| std::fs::read_to_string(o).ok()).unwrap_or_default() } else { String::new() };
     let mname = if model == Model::Bond { "bond" } else { "site" };
+    let done = out.as_ref().filter(|_| p.spill.is_some())
+        .map(|path| results::completed(path.as_ref(), mname, n, Some(moments as u64)).expect("read prime output"))
+        .unwrap_or_default();
     for &pr in &primes[first_prime..] {
-        let tagline = format!("\"model\":\"{}\",\"n\":{},\"prime\":{},\"moments\":{},", mname, n, pr, moments);
-        if done.lines().any(|l| l.contains(&tagline)) {
+        if done.contains(&pr) {
             eprintln!("prime {} already in the output: skipped", pr);
             continue;
         }
@@ -1972,8 +1974,7 @@ fn main() {
         // write each prime as soon as it is done so long runs can be resumed
         match &out {
             Some(path) => {
-                let mut f = std::fs::OpenOptions::new().create(true).append(true).open(path).unwrap();
-                writeln!(f, "{}", line).unwrap();
+                results::append(path.as_ref(), &line, p.spill.is_some()).expect("append prime output");
             }
             None => println!("{}", line),
         }

@@ -24,6 +24,7 @@ name = "dpwall"
 path = "src/wall.rs"
 
 [dependencies]
+serde_json = "1.0.154"
 
 [profile.release]
 opt-level = 3

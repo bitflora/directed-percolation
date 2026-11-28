@@ -52,6 +52,44 @@ class EngineTests(unittest.TestCase):
                 if isinstance(values, list) and not (name == "mu20" and "--no-x" in args):
                     self.assertEqual(rec[name], [x % rec["prime"] for x in values], name)
 
+    def test_resume_validates_identity_and_repairs_only_incomplete_tail(self):
+        directory = self.builds[0][1]
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "mixed.jsonl"
+
+            def run(binary, *extra, check=True):
+                exe = directory / (binary + (".exe" if os.name == "nt" else ""))
+                return subprocess.run([str(exe), "-n", "8", "--threads", "1", "--primes", "1",
+                                       "-o", str(output), *extra], capture_output=True, check=check)
+
+            run("dpenum")
+            bulk = output.read_bytes().rstrip()
+            output.write_bytes(bulk)  # complete record, missing delimiter
+            run("dpwall")
+            wall = output.read_bytes().splitlines()[1]
+            self.assertEqual(json.loads(wall)["model"], "bond_wall")
+            for binary, prefix, args in (("dpwall", bulk, []),
+                                         ("dpenum", wall, ["--spill", tmp])):
+                damaged = wall if binary == "dpwall" else bulk
+                output.write_bytes(prefix + b"\n" + damaged[:damaged.index(b"[") + 2])
+                run(binary, *args)
+                rows = [json.loads(line) for line in output.read_bytes().splitlines()]
+                self.assertEqual({r["model"] for r in rows}, {"bond", "bond_wall"})
+                expected = json.loads(damaged)
+                for k, v in expected.items():
+                    if k != "seconds":
+                        self.assertEqual(rows[1][k], v)
+                before = output.read_bytes()
+                run(binary, *args)
+                self.assertEqual(output.read_bytes(), before)
+            invalid = json.loads(wall)
+            invalid["T"].pop()
+            for bad in (json.dumps(invalid).encode(), b'{"n":'):
+                before = bad + b"\n" + bulk + b"\n"
+                output.write_bytes(before)
+                self.assertNotEqual(run("dpwall", check=False).returncode, 0)
+                self.assertEqual(output.read_bytes(), before)
+
     def test_bulk_coefficients_across_execution_and_diagnostic_modes(self):
         modes = ((["--threads", "1"], False),
                  (["--threads", "1", "--park", "-v"], True),
