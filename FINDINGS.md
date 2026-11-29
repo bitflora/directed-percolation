@@ -23,6 +23,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Compute decision (M4).** Measured: order 171 for S, μ₀₁ and μ₀₂ takes 12 min per prime with 6 threads and 2.2 GB on this laptop (F11), and parallel efficiency is about 60–75% (F7). Since the out-of-core mode (November 24), memory no longer binds: a spilled run reproduced bond 171 with a 509 MiB peak in 55 min per prime, and order 200 is projected at about 15 h per prime on this laptop (F7). On the new machine (12 threads) order 200 took 70–90 min per prime.
 - **Bond to 200 terms (M5, F17).** Eight verified primes; 171 is an exact prefix. All estimates still agree with Jensen. The critical points of S, R1, R2 and μ₂₀ have halved their spread (to 4.9 × 10⁻⁹), and the μ₀₁ and μ₀₂ exponents have converged onto his values, giving p_c = 0.644700186(4), γ = 2.27773(1), ν∥ = 1.733848(6) and 2ν⊥ = 2.19369(2). R2 and μ₂₀ have not settled yet, so p_c, and with it the exponents, is not yet sharper than Jensen's.
 - **Bond to 220 terms (M5, F18).** Nine verified primes, about 45 h on 12 threads with block 16. The critical-point spread fell again, to 2.8 × 10⁻⁹, and R2 has started to level off: p_c = 0.644700187(2), γ = 2.277732(5), ν∥ = 1.733850(3), 2ν⊥ = 2.193698(7). p_c and ν∥ now have half Jensen's errors. Three non-physical pairs near modulus 0.47–0.49 are located, including Jensen's −0.226 ± 0.440i to six digits. Building them in (as fixed zeros, or by a Möbius change of variable) does not sharpen R2.
+- **Site to 190 terms (M5, F19).** Nine verified primes in 7.6 h; 158 is an exact prefix. Every site exponent keeps closing on the bond value (gaps halved since 158 terms, now below 8 × 10⁻⁵), and imposing the bond ν∥ and 2ν⊥ gives p_c(site) = 0.70548521(2), against Jensen's 0.70548522(4). The site R2 still drifts linearly, so the exponents still come from the bond lattice.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -704,3 +705,45 @@ The biased S and R1 ensembles are noisy at 220 terms (half-spreads of 10⁻⁵ t
 - **γ = 2.277732(5) and ν∥ = 1.733850(3).** These are the unbiased values, with the p_c window propagated through dγ/dp_c ≈ 2.5 × 10³ and dν∥/dp_c ≈ 1.4 × 10³ (F17). Both agree with Jensen's; ν∥ now has half his error.
 - **2ν⊥ = 2.193698(7), so ν⊥ = 1.096849(4).** Over the p_c window the biased R2 runs from 2.193692 to 2.193703, and the unbiased 2.1937048 at its own x_c is at the top. Jensen's 2.193708(4) lies 1.2 combined standard errors above. Since F17 the estimate has moved steadily down, away from his value.
 - **The non-physical singularities are located but do not help.** A is Jensen's pair, confirmed to six digits. B and C lie closer to the origin and are probably also in S01 table 1. Building them in, either as fixed zeros or through a Möbius map, gives no gain for R2 or μ₂₀. What still limits ν⊥ is the slow settling of R2 itself, which the last two lengths suggest has begun.
+
+## F19. Site series to 190 terms, and p_c(site) from the 220-term bond exponents
+
+**Question.** F13 ended with the site exponents still drifting toward the bond values. Do 32 more terms close the gap, and does the site critical point from universality sharpen when the F18 bond exponents are imposed?
+
+**Series.** [results/series/site190.json](results/series/site190.json): S, μ₀₁, μ₀₂ and μ₂₀ to order 190 from nine 31-bit primes ([analysis/site190_queue.sh](analysis/site190_queue.sh)). The largest coefficient has 214 bits; eight primes carry it and the ninth verifies. The 158-term series (F13) is an exact prefix of all four.
+
+**Cost.** Out of core with `--block 16`, 1024 shards and 12 threads. Peak 170 M states, a 24.7 GB peak layer on disk, a heap peak of 1.9 GB and 1.38 TB of disk traffic per prime. Each prime took 48–56 min, 7.6 h in all, about half the projected 13–15 h.
+
+**Unbiased analysis** ([analysis/site190_analysis.sh](analysis/site190_analysis.sh)). F13 settings, at 166, 174, 182 and 190 terms, pooled with the 86–158-term rows in [results/analysis/site190_gate_report.md](results/analysis/site190_gate_report.md).
+
+| Quantity | 158 terms | 174 terms | 190 terms | Jensen site, 158 | Bond (F18) |
+| --- | --- | --- | --- | --- | --- |
+| γ (S) | 2.2776138 | 2.2776804 | 2.2776764 | 2.27765(6) | 2.277732 |
+| x_c (S) | 0.7054851493 | 0.7054851949 | 0.7054851968 | 0.70548515(20) | |
+| ν∥ (R1) | 1.7338103 | 1.7338236 | 1.7338325 | 1.73381(4) | 1.733850 |
+| x_c (R1) | 0.7054851803 | 0.7054851960 | 0.7054852045 | | |
+| 2ν⊥ (R2) | 2.1937690 | 2.1937483 | 2.1937355 | 2.19377(5) | 2.193698 |
+| x_c (R2) | 0.7054852635 | 0.7054852395 | 0.7054852295 | | |
+| γ + 2ν⊥ (μ₂₀) | 4.4712699 | 4.4712993 | 4.4713515 | | 4.471430 |
+| x_c (μ₂₀) | 0.7054851598 | 0.7054851780 | 0.7054851952 | | |
+
+- **The site exponents keep closing on the bond values.** From 158 to 190 terms the gaps shrank: γ from −1.2 × 10⁻⁴ to −5.6 × 10⁻⁵, ν∥ from −4.0 × 10⁻⁵ to −1.8 × 10⁻⁵, 2ν⊥ from +7.1 × 10⁻⁵ to +3.8 × 10⁻⁵, and γ + 2ν⊥ from −1.6 × 10⁻⁴ to −7.9 × 10⁻⁵. Universality holds at this precision; the site lattice simply converges more slowly.
+- **γ has stopped moving** (2 × 10⁻⁸ per term at 190), 5.6 × 10⁻⁵ below the bond value. ν∥ closes by 2.6 × 10⁻⁷ per term. **R2 is not slowing down**: 2ν⊥ falls by 7–9 × 10⁻⁷ per term over 174–190, and its drift fit, like μ₂₀'s, does not decay.
+- **The critical points converge.** The spread over S, R1, R2 and μ₂₀ fell from 1.1 × 10⁻⁷ at 158 terms to 3.4 × 10⁻⁸ at 190. As on the bond lattice, R2's sits highest and is coming down.
+- **More approximants survive.** S, R1, R2 and μ₂₀ have 150–300 per length at 190 terms, against 48–73 at 158. μ₀₁ and μ₀₂ have 73–94.
+
+**The site critical point from universality.** Biased approximants (K = 2, all 190 terms), scanning x_c and locating where each site exponent equals a bond value. A coarse grid ([results/analysis/site190_biased.json](results/analysis/site190_biased.json), [results/analysis/site190_biased_x.json](results/analysis/site190_biased_x.json), steps of 5 × 10⁻⁸) was refined for R1 and R2 to steps of 2.5 × 10⁻⁸ ([results/analysis/site190_biased_fine_R1.json](results/analysis/site190_biased_fine_R1.json), [results/analysis/site190_biased_fine_R2.json](results/analysis/site190_biased_fine_R2.json)).
+
+| Series | Bond exponent imposed | 158 terms (J99 value) | 190 terms, J99 value | 190 terms, F18 value |
+| --- | --- | --- | --- | --- |
+| μ₀₂/μ₀₁ | ν∥ = 1.733847 / 1.733850 | 0.70548523 | 0.70548522 | 0.70548522 |
+| μ₂₀μ₀₂/μ₀₁² | 2ν⊥ = 2.193708 / 2.193698 | 0.70548520 | 0.70548521 | 0.70548520 |
+
+- The biased curves are sharp near the crossings (half-spreads 1–2 × 10⁻⁶ at 0.705485225), and both rise by about 1–1.3 × 10⁻⁵ per 10⁻⁸ in x_c. The F18 bond errors (±3 × 10⁻⁶ in ν∥, ±7 × 10⁻⁶ in 2ν⊥) therefore move the crossings by ±3 and ±5 × 10⁻⁹.
+- With Jensen's bond values the two crossings are 1.2 × 10⁻⁸ apart. With the F18 values they are 2.2 × 10⁻⁸ apart, because the lower F18 2ν⊥ pulls the R2 crossing down. The site R2 is still drifting, so this separation is not yet evidence against the F18 2ν⊥.
+- The biased S and μ₂₀ exponents now have a minimum near x_c = 0.7054852 (2.277657 and 4.471340), just below the bond values, so each crosses them twice, about 2 × 10⁻⁸ either side. At 158 terms they had a maximum instead (F13). Neither gives a clean crossing, and as in F13 they are not used.
+
+**Verdict.**
+- **p_c(site) = 0.70548521(2).** This covers the R1 and R2 crossings with either set of bond values (0.70548520–0.70548522), widened for the bond errors and the remaining site drift. The unbiased critical points at 190 terms (0.70548520–0.70548523) agree. Jensen's biased estimate is 0.70548522(4); the error is now half of his.
+- **Universality** holds to the precision of the site series: every site exponent at 190 terms sits within 8 × 10⁻⁵ of the bond value and is still moving toward it.
+- **The site lattice does not improve the exponents.** Its gaps to the bond values are 5–11× larger than the bond errors of F18, and R2 is still drifting linearly. The exponents come from the bond lattice; the site series gives p_c(site).

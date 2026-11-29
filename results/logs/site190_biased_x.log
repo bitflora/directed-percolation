@@ -1,0 +1,19 @@
+R2 xc=0.7054850500 exponent=2.1933459 ±1.6e-03 (154)
+R2 xc=0.7054851000 exponent=2.1934911 ±8.4e-04 (154)
+R2 xc=0.7054851500 exponent=2.1936122 ±3.1e-04 (154)
+R2 xc=0.7054852000 exponent=2.1936978 ±4.0e-05 (154)
+R2 xc=0.7054852500 exponent=2.1937546 ±2.2e-05 (154)
+R2 xc=0.7054853000 exponent=2.1937841 ±2.5e-04 (154)
+R2 xc=0.7054853500 exponent=2.1937828 ±7.4e-04 (154)
+R2 xc=0.7054854000 exponent=2.1937506 ±1.5e-03 (154)
+  R2: biased exponent equals 2nu_perp = 2.193698 at x_c = 0.7054852001
+mu20 xc=0.7054850500 exponent=4.4743156 ±2.4e-03 (154)
+mu20 xc=0.7054851000 exponent=4.4725879 ±1.0e-03 (154)
+mu20 xc=0.7054851500 exponent=4.4715953 ±2.6e-04 (154)
+mu20 xc=0.7054852000 exponent=4.4713396 ±2.1e-05 (154)
+mu20 xc=0.7054852500 exponent=4.4718307 ±2.5e-04 (154)
+mu20 xc=0.7054853000 exponent=4.4730625 ±1.0e-03 (154)
+mu20 xc=0.7054853500 exponent=4.4750278 ±2.4e-03 (154)
+mu20 xc=0.7054854000 exponent=4.4777327 ±4.2e-03 (154)
+  mu20: biased exponent equals gamma+2nu_perp = 4.47143 at x_c = 0.7054851823
+  mu20: biased exponent equals gamma+2nu_perp = 4.47143 at x_c = 0.7054852092
