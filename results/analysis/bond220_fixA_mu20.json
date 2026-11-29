@@ -1,0 +1,194 @@
+[
+ {
+  "label": "mu20 K=2 fix",
+  "count": 27,
+  "xc": 0.6447001836919615,
+  "xc_spread": 7.525892131710066e-10,
+  "exponent": 4.471422406616891,
+  "exponent_spread": 1.961979210207687e-06,
+  "series": "mu20",
+  "K": 2,
+  "terms": 196,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 90.1
+ },
+ {
+  "label": "mu20 K=3 fix",
+  "count": 30,
+  "xc": 0.6447001856626358,
+  "xc_spread": 5.019698545716267e-10,
+  "exponent": 4.471428857947478,
+  "exponent_spread": 1.6057595173535333e-06,
+  "series": "mu20",
+  "K": 3,
+  "terms": 196,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 148.5
+ },
+ {
+  "label": "mu20 K=2 fix",
+  "count": 47,
+  "xc": 0.6447001837031281,
+  "xc_spread": 5.736700559033636e-10,
+  "exponent": 4.471422510201246,
+  "exponent_spread": 1.5589638149293705e-06,
+  "series": "mu20",
+  "K": 2,
+  "terms": 200,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 97.6
+ },
+ {
+  "label": "mu20 K=3 fix",
+  "count": 48,
+  "xc": 0.6447001859778771,
+  "xc_spread": 6.97031543595017e-10,
+  "exponent": 4.471430213254012,
+  "exponent_spread": 2.2654632934049346e-06,
+  "series": "mu20",
+  "K": 3,
+  "terms": 200,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 157.7
+ },
+ {
+  "label": "mu20 K=2 fix",
+  "count": 73,
+  "xc": 0.6447001846808323,
+  "xc_spread": 7.167069715485752e-10,
+  "exponent": 4.4714245401059864,
+  "exponent_spread": 2.3016764880701146e-06,
+  "series": "mu20",
+  "K": 2,
+  "terms": 206,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 108.1
+ },
+ {
+  "label": "mu20 K=3 fix",
+  "count": 94,
+  "xc": 0.6447001859118555,
+  "xc_spread": 3.7104247452290906e-10,
+  "exponent": 4.471430188946169,
+  "exponent_spread": 1.3770996574180572e-06,
+  "series": "mu20",
+  "K": 3,
+  "terms": 206,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 174.0
+ },
+ {
+  "label": "mu20 K=2 fix",
+  "count": 76,
+  "xc": 0.6447001849125019,
+  "xc_spread": 3.590240882367368e-10,
+  "exponent": 4.471425447792777,
+  "exponent_spread": 1.7474395201944048e-06,
+  "series": "mu20",
+  "K": 2,
+  "terms": 211,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 116.6
+ },
+ {
+  "label": "mu20 K=3 fix",
+  "count": 146,
+  "xc": 0.6447001860790385,
+  "xc_spread": 2.436295609697936e-10,
+  "exponent": 4.4714306135270325,
+  "exponent_spread": 1.1213157407041763e-06,
+  "series": "mu20",
+  "K": 3,
+  "terms": 211,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 181.3
+ },
+ {
+  "label": "mu20 K=2 fix",
+  "count": 87,
+  "xc": 0.6447001849816357,
+  "xc_spread": 1.973238794583665e-10,
+  "exponent": 4.471425204959759,
+  "exponent_spread": 1.4249252471287832e-06,
+  "series": "mu20",
+  "K": 2,
+  "terms": 216,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 123.5
+ },
+ {
+  "label": "mu20 K=3 fix",
+  "count": 169,
+  "xc": 0.6447001861712348,
+  "xc_spread": 1.7197715473926678e-10,
+  "exponent": 4.471431081075169,
+  "exponent_spread": 7.088370188590432e-07,
+  "series": "mu20",
+  "K": 3,
+  "terms": 216,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 188.6
+ },
+ {
+  "label": "mu20 K=2 fix",
+  "count": 76,
+  "xc": 0.6447001850132998,
+  "xc_spread": 1.785033232337696e-10,
+  "exponent": 4.471425603745238,
+  "exponent_spread": 1.2354934773028958e-06,
+  "series": "mu20",
+  "K": 2,
+  "terms": 220,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 130.7
+ },
+ {
+  "label": "mu20 K=3 fix",
+  "count": 122,
+  "xc": 0.6447001862035,
+  "xc_spread": 8.42625968999755e-11,
+  "exponent": 4.471431211993244,
+  "exponent_spread": 4.2334657601728054e-07,
+  "series": "mu20",
+  "K": 3,
+  "terms": 220,
+  "quantity": "gamma+2nu_perp",
+  "fix": [
+   "(-0.226098+0.439912j)"
+  ],
+  "seconds": 209.7
+ }
+]

@@ -57,10 +57,12 @@ def _theta_powers(a, K):
     return [[base[n] * (n ** i) for n in range(len(a))] for i in range(K + 1)]
 
 
-def approximant(a, K, L, degs, theta=None, bias=None):
+def approximant(a, K, L, degs, theta=None, bias=None, fix=()):
     """Solve one DA. `a` are exact ints or fractions, len(a) >= M.
     With `bias` (a Fraction or arb), Q_K is forced to vanish there and one
-    fewer series coefficient is matched. Returns (Q list, P) as arb lists or None."""
+    fewer series coefficient is matched. Each complex point in `fix` forces
+    Q_K to vanish there and at its conjugate (two real conditions, so two
+    fewer coefficients are matched). Returns (Q list, P) as arb lists or None."""
     flint.ctx.prec = PREC_BITS
     M = sum(d + 1 for d in degs) + L  # unknowns after fixing Q_K[0] = 1
     if M > len(a):
@@ -78,7 +80,9 @@ def approximant(a, K, L, degs, theta=None, bias=None):
     assert len(cols) == M, (len(cols), M)
     zero = flint.arb(0)
     rows = []
-    nmatch = M - 1 if bias is not None else M
+    nmatch = M - (1 if bias is not None else 0) - 2 * len(fix)
+    if nmatch < 1:
+        return None
     for n in range(nmatch):
         row = []
         for col in cols:
@@ -100,6 +104,20 @@ def approximant(a, K, L, degs, theta=None, bias=None):
                 row.append(zero)
         rows.append(row)
         rhs.append(flint.arb(-1))
+    for x0 in fix:
+        # Q_K(x0) = 0 for complex x0: real and imaginary parts separately
+        z = flint.acb(_to_arb(x0.real), _to_arb(x0.imag))
+        re_row, im_row = [], []
+        for col in cols:
+            if col[0] == "q" and col[1] == K:
+                w = z ** col[2]
+                re_row.append(w.real)
+                im_row.append(w.imag)
+            else:
+                re_row.append(zero)
+                im_row.append(zero)
+        rows += [re_row, im_row]
+        rhs += [flint.arb(-1), zero]
     A = flint.arb_mat(rows)
     # the fixed Q_K[0] = 1 term goes to the right-hand side
     b = flint.arb_mat([[v] for v in rhs])
@@ -155,8 +173,8 @@ def _refine_root(qpoly, r0):
     return root
 
 
-def analyse_one(a, K, L, degs, guess, theta=None, window=0.05):
-    res = approximant(a, K, L, degs, theta)
+def analyse_one(a, K, L, degs, guess, theta=None, window=0.05, fix=()):
+    res = approximant(a, K, L, degs, theta, fix=fix)
     if res is None:
         return None
     Q, P = res
@@ -318,7 +336,7 @@ def degree_sets(M, K, L):
     return out
 
 
-def ensemble(a, K, Ls, Ms, guess, max_per=None, defect_radius=0.01):
+def ensemble(a, K, Ls, Ms, guess, max_per=None, defect_radius=0.01, fix=()):
     """Run approximants over (L, M, degree assignment). Returns list of Estimate,
     dropping defective ones (another zero of Q_K within defect_radius of x_c,
     or a real zero in (x_c - 0.05, x_c))."""
@@ -330,7 +348,7 @@ def ensemble(a, K, Ls, Ms, guess, max_per=None, defect_radius=0.01):
             if max_per:
                 ds = ds[:max_per]
             for degs in ds:
-                e = analyse_one(a, K, L, degs, guess, theta)
+                e = analyse_one(a, K, L, degs, guess, theta, fix=fix)
                 if e is None:
                     continue
                 bad = False

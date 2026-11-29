@@ -52,3 +52,14 @@
 [2026-11-26 02:26:16] start bond200 (u32, all moments, 8 primes, 12 threads, spill spill/bond200)
 [2026-11-26 11:54:07] start bond200 (v18, u32, all moments, 8 primes, 12 threads, block 16, spill spill/bond200)
 [2026-11-26 12:42:41] bond200 done (exit 0)
+[2026-11-26 14:00:54] start bond220 (v18, u32, all moments, 9 primes, 12 threads, block 16, spill spill/bond220)
+[2026-11-26 20:17:48] bond220 paused
+[2026-11-27 10:46:14] start bond220 (v18, u32, all moments, 9 primes, 12 threads, block 16, spill spill/bond220)
+[2026-11-27 22:14:52] bond220 paused
+[2026-11-27 23:39:27] start bond220 (v18, u32, all moments, 9 primes, 12 threads, block 16, spill spill/bond220)
+[2026-11-28 21:32:37] after_bond220: waiting for bond220 to exit, then site190
+[2026-11-29 02:11:41] bond220 done (exit 0)
+[2026-11-29 02:13:28] after_bond220: bond220 has 9 primes; starting site190
+[2026-11-29 02:13:28] start site190 (v18, u32, all moments, 9 primes, 12 threads, block 16, 1024 shards, spill spill/site190)
+[2026-11-29 02:13:57] site190 paused
+[2026-11-29 03:00:40] start site190 (v18, u32, all moments, 9 primes, 12 threads, block 16, 1024 shards, spill spill/site190)

@@ -22,6 +22,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Wall (M5, F14).** A new direct series for the mean cluster length next to a wall, to 110 terms (3 primes, 37 min each), confirms every entry of the 1996 wall table, including terms that rested on a conjectured closed form. Extended to 120 terms after the memory work (five 31-bit primes, 3.8 GB, about 1 h per prime), biased approximants give τ₁ = 1.00012(3), up from 1.00010(2) at 110 terms (F15). At 130 terms (six 31-bit primes, spilled to disk, about 2 h per prime) K = 2–4 converge to τ₁ = 1.00012(1) (F16). The conjecture τ₁ = 1 is strongly disfavoured, and Jensen's scaling-relation value 1.00014(2) agrees within 0.9σ.
 - **Compute decision (M4).** Measured: order 171 for S, μ₀₁ and μ₀₂ takes 12 min per prime with 6 threads and 2.2 GB on this laptop (F11), and parallel efficiency is about 60–75% (F7). Since the out-of-core mode (November 24), memory no longer binds: a spilled run reproduced bond 171 with a 509 MiB peak in 55 min per prime, and order 200 is projected at about 15 h per prime on this laptop (F7). On the new machine (12 threads) order 200 took 70–90 min per prime.
 - **Bond to 200 terms (M5, F17).** Eight verified primes; 171 is an exact prefix. All estimates still agree with Jensen. The critical points of S, R1, R2 and μ₂₀ have halved their spread (to 4.9 × 10⁻⁹), and the μ₀₁ and μ₀₂ exponents have converged onto his values, giving p_c = 0.644700186(4), γ = 2.27773(1), ν∥ = 1.733848(6) and 2ν⊥ = 2.19369(2). R2 and μ₂₀ have not settled yet, so p_c, and with it the exponents, is not yet sharper than Jensen's.
+- **Bond to 220 terms (M5, F18).** Nine verified primes, about 45 h on 12 threads with block 16. The critical-point spread fell again, to 2.8 × 10⁻⁹, and R2 has started to level off: p_c = 0.644700187(2), γ = 2.277732(5), ν∥ = 1.733850(3), 2ν⊥ = 2.193698(7). p_c and ν∥ now have half Jensen's errors. Three non-physical pairs near modulus 0.47–0.49 are located, including Jensen's −0.226 ± 0.440i to six digits. Building them in (as fixed zeros, or by a Möbius change of variable) does not sharpen R2.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -635,3 +636,71 @@ Biased estimates ([results/analysis/bond200_biased.json](results/analysis/bond20
 - **γ = 2.27773(1) and ν∥ = 1.733848(6).** The errors are the p_c window propagated through dγ/dp_c ≈ 2.5 × 10³ and dν∥/dp_c ≈ 1.4 × 10³ (from the biased scans); the approximant spreads are much smaller. Both agree with Jensen; neither is yet more precise.
 - **2ν⊥ = 2.19369(2).** Over the p_c window the biased R2 ranges from about 2.19367 to 2.193707; the unbiased 2.1937067 is at the top. Jensen's 2.193708(4) is consistent, but the R2 estimate is the one still moving.
 - The extension's main gain so far is that the critical points of the different series have halved their spread, and that the μ₀ₖ exponents have converged onto Jensen's values. Pinning p_c below 10⁻⁹, which is what would turn this into an extra digit for every exponent, needs R2 and μ₂₀ to settle; that is the case for 210–230 terms.
+
+## F18. Bond series to 220 terms, and the non-physical singularities built in
+
+**Question.** F17 left R2 (μ₂₀μ₀₂/μ₀₁²) and μ₂₀ unsettled, and with them p_c and ν⊥. Do 20 more terms settle them? Does building in the non-physical singularities near |x| = 0.49, which set the radius of convergence (REVIEW 10.2), sharpen R2?
+
+**Series.** [results/series/bond220.json](results/series/bond220.json): S, μ₀₁, μ₀₂ and μ₂₀ to order 220 from nine 31-bit primes ([analysis/bond220_queue.sh](analysis/bond220_queue.sh)). The largest coefficient (μ₀₂) has 211 bits, as projected from 0.93 bits per term. Eight primes carry it and the ninth verifies. The 200-term series is an exact prefix of all four.
+
+**Cost.** Out of core with `--block 16` and 2048 shards. Block 16 was chosen by a trial at n = 185 ([analysis/block_trial.sh](analysis/block_trial.sh); same prime, identical residues): 1108 s against 1349 s for block 8, with 400 against 714 GiB of disk traffic, but a heap of 1630 against 667 MiB. Peak 688 M states; the largest layer, 105 GB, lives on disk. Each prime moved 7.2 TB through it with a 3.7 GB heap peak and took 4.2–5.7 h on 12 threads, about 45 h of compute in all (two pauses, resumed from checkpoints).
+
+**Unbiased analysis** ([analysis/bond220_analysis.sh](analysis/bond220_analysis.sh)). Same settings as F17, at 206, 211, 216 and 220 terms; the 161–200-term rows are F17's (same coefficients and settings). Full table and drift fits: [results/analysis/bond220_gate_report.md](results/analysis/bond220_gate_report.md).
+
+| Quantity | 200 terms | 211 terms | 220 terms | Jensen 1999 |
+| --- | --- | --- | --- | --- |
+| γ (S) | 2.2777295 | 2.2777318 | 2.2777323 | 2.277730(5) |
+| x_c (S) | 0.6447001848 | 0.6447001858 | 0.6447001859 | 0.644700185(5) |
+| ν∥ (R1) | 1.7338481 | 1.7338494 | 1.7338496 | 1.733847(6) |
+| x_c (R1) | 0.6447001868 | 0.6447001874 | 0.6447001875 | |
+| 2ν⊥ (R2) | 2.1937067 | 2.1937051 | 2.1937048 | 2.193708(4) |
+| x_c (R2) | 0.6447001897 | 0.6447001887 | 0.6447001885 | |
+| γ + 2ν⊥ (μ₂₀) | 4.4714268 | 4.4714278 | 4.4714286 | 4.471425(15) |
+| x_c (μ₂₀) | 0.6447001851 | 0.6447001855 | 0.6447001857 | |
+
+- **Critical points converge further.** The spread of x_c over S, R1, R2 and μ₂₀ fell from 10.7 × 10⁻⁹ at 171 terms, to 4.9 × 10⁻⁹ at 200, to 2.8 × 10⁻⁹ at 220. R2 came down by another 1.2 × 10⁻⁹, and S and μ₂₀ rose by 1.1 and 0.6 × 10⁻⁹.
+- **R2 has started to level off.** Its drift was 1.3–1.5 × 10⁻⁷ per term from 196 to 211 terms, then fell to 5 × 10⁻⁸ and 7 × 10⁻⁹ per term at 216 and 220. The fit over all lengths still does not decay, because of the 196–211 stretch. μ₂₀ now drifts by about 10⁻⁷ per term and carries 200–260 approximants per length, against 33–89 at 186–200.
+- **μ₀₁ and μ₀₂ are no longer usable at these lengths.** Their approximant counts fall to 12–41 at 211–220 terms, and K = 3 often returns nothing. They are left out of the p_c window, as in F17.
+
+**Non-physical singularities** ([analysis/nonphys.py](analysis/nonphys.py) `locate`; results/analysis/bond220_nonphys_loc_*.json). These are zeros of Q_K that most approximants of a series share (K = 2 and 3, 220 terms). Three complex pairs appear in all six series:
+
+| Pair | Position | Modulus | Spread across approximants | Note |
+| --- | --- | --- | --- | --- |
+| A | −0.226098 ± 0.439912i | 0.4946 | 2 × 10⁻⁶ (μ₀₂) | Jensen's pair, −0.226 ± 0.440i; also where the ring zeros cluster (F9) |
+| B | +0.00998 ± 0.47494i | 0.4750 | 1 × 10⁻⁴ | |
+| C | +0.139 ± 0.451i | 0.471 | 1 × 10⁻³ | the nearest to the origin, so it sets the radius of convergence |
+
+Beyond modulus 0.5, the remaining zeros spread along arcs on both sides of the imaginary axis, and different series place them differently. B and C are not in REVIEW's summary of S01 table 1; that table should be checked before claiming them as new.
+
+**Fixing the pairs** ([analysis/bond220_nonphys.sh](analysis/bond220_nonphys.sh)). Q_K is forced to vanish at A, at A and B, or at A, B and C, together with their conjugates. Each pair adds two linear conditions (`da.approximant(fix=...)`), and x_c and the exponent stay free. The results at 220 terms, by K:
+
+| Series | Fixed | K = 2: x_c, exponent | K = 3: x_c, exponent |
+| --- | --- | --- | --- |
+| R2 | none (unbiased, K pooled) | 0.6447001885, 2.1937048 | |
+| R2 | A | 0.6447001887, 2.1937052 | 0.6447001884, 2.1937043 |
+| R2 | A, B | 0.6447001887, 2.1937053 | 0.6447001886, 2.1937049 |
+| R2 | A, B, C | 0.6447001888, 2.1937055 | 0.6447001881, 2.1937035 |
+| μ₂₀ | none (unbiased, K pooled) | 0.6447001857, 4.4714286 | |
+| μ₂₀ | A | 0.6447001850, 4.4714256 | 0.6447001862, 4.4714312 |
+| μ₂₀ | A, B, C | 0.6447001851, 4.4714261 | 0.6447001862, 4.4714312 |
+
+At 196–216 terms the pattern is the same. Fixing the pairs moves the R2 critical point by less than 3 × 10⁻¹⁰ and 2ν⊥ by less than 1.5 × 10⁻⁶, both smaller than the gap between K = 2 and K = 3. It also keeps the R2 drift with T. μ₂₀ keeps its gap between K = 2 and K = 3 (1.2 × 10⁻⁹ in x_c). **So the unbiased approximants already resolve these singularities.** They are not why R2 sits above the other series; the cause is more likely a confluent correction or the ratio's own structure.
+
+**Conformal change of variable** ([analysis/bond220_conformal.sh](analysis/bond220_conformal.sh)). The series were re-expanded in z = x/(1 + bx) with b = 1 and 2. The re-expansion is exact and was checked numerically against the original series. With b = 2, A, B and C move outside |z_c|, but no approximant of R2 or μ₂₀ survived at 200 or 220 terms. The reason is the map itself. It sends C and the arc points near 0.43 ± 0.43i to |z| = 0.30 for b = 2, within 7% of z_c = 0.282 and close to it in angle. With b = 1, C even moves inside z_c (0.385 against 0.392). The map trades the large angular separation that differential approximants use for a small difference in radius. A Möbius map of this kind does not help here.
+
+**Biased estimates** (K = 2, all 220 terms; [results/analysis/bond220_biased.json](results/analysis/bond220_biased.json), [results/analysis/bond220_biased_x.json](results/analysis/bond220_biased_x.json)):
+
+| Quantity | p_c = 0.64470018 | 0.644700185 | 0.64470019 | p_c where it equals Jensen's value (200 terms) |
+| --- | --- | --- | --- | --- |
+| γ (S) | 2.2778541 | 2.2777298 | 2.2777822 | 0.6447001850 (0.6447001844) |
+| ν∥ (R1) | 1.7338159 | 1.7338429 | 1.7338513 | 0.6447001874 (0.6447001860) |
+| γ + 2ν⊥ (μ₂₀) | 4.4713617 | 4.4714253 | 4.4714355 | 0.6447001850 (0.6447001843) |
+| 2ν⊥ (R2) | 2.1936548 | 2.1936920 | 2.1937070 | |
+
+The biased S and R1 ensembles are noisy at 220 terms (half-spreads of 10⁻⁵ to 10⁻⁴ away from 0.644700185), so their crossings carry about 10⁻⁹ of uncertainty. The biased R2 is sharp (half-spread 7 × 10⁻⁸ at 0.64470019), and its steep dependence on p_c (about 3 × 10⁻⁵ per 10⁻⁸) is unchanged.
+
+**Verdict.**
+- **p_c = 0.644700187(2).** This covers the unbiased S, R1, R2 and μ₂₀ critical points at 220 terms (0.6447001857–0.6447001885) and the biased crossings (0.6447001850–0.6447001874). The error is half of F17's. It agrees with Jensen's 0.644700185(5), and sits 2 × 10⁻⁹ above it.
+- **γ = 2.277732(5) and ν∥ = 1.733850(3).** These are the unbiased values, with the p_c window propagated through dγ/dp_c ≈ 2.5 × 10³ and dν∥/dp_c ≈ 1.4 × 10³ (F17). Both agree with Jensen's; ν∥ now has half his error.
+- **2ν⊥ = 2.193698(7), so ν⊥ = 1.096849(4).** Over the p_c window the biased R2 runs from 2.193692 to 2.193703, and the unbiased 2.1937048 at its own x_c is at the top. Jensen's 2.193708(4) lies 1.2 combined standard errors above. Since F17 the estimate has moved steadily down, away from his value.
+- **The non-physical singularities are located but do not help.** A is Jensen's pair, confirmed to six digits. B and C lie closer to the origin and are probably also in S01 table 1. Building them in, either as fixed zeros or through a Möbius map, gives no gain for R2 or μ₂₀. What still limits ν⊥ is the slow settling of R2 itself, which the last two lengths suggest has begun.

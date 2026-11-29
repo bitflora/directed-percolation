@@ -13,7 +13,7 @@ Status, morning of November 22, 2026:
 | M2 analysis and gate | Done. **Gate passed**: ν∥ and ν⊥ improve about 1.6–2× per 10 terms (FINDINGS F5) |
 | M3 engineering | Partly done (F2, F3): shape, mirror, zero-state and window-trimming reductions; mask bounds and exact lower ends for single-source targets; u32 and u16 builds, streaming and block-parallel steps. Out-of-core streaming with pause and resume, in both engines (FINDINGS F7, F15). Not yet done: SIMD, Zbarsky sparsification, and measuring parallel efficiency on an idle machine |
 | M4 compute decision | Out of core, order 200 fits on this laptop: bond to 200 started November 24 (FINDINGS F7) |
-| M5 | Wall series done: direct T to 130 terms with all wall moments; τ₁ = 1.00012(1), so τ₁ = 1 is disfavoured (FINDINGS F14–F16). Bulk bond series to 200 terms, all four moments (FINDINGS F17); 210–230 terms next |
+| M5 | Wall series done: direct T to 130 terms with all wall moments; τ₁ = 1.00012(1), so τ₁ = 1 is disfavoured (FINDINGS F14–F16). Bulk bond series to 220 terms, all four moments: p_c = 0.644700187(2), ν∥ = 1.733850(3), 2ν⊥ = 2.193698(7) (FINDINGS F17, F18). Building in the non-physical singularities (fixed zeros, Möbius map) gives no gain (F18). Site series to 190 next (analysis/site190_queue.sh) |
 | M6 | Started: D-finiteness search (no ODE with (k + 1)(d + 1) ≤ 147); exact ring rational functions up to L = 10 (F6, F9) |
 | M7 | FINDINGS.md kept current; no paper draft yet |
 
