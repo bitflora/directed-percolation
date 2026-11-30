@@ -1,0 +1,11 @@
+  central binomial: linear k=1 d=1                           ok
+  Apery zeta(3): linear k=3 d=2                              ok
+  Apery zeta(3): linear k=2 d=2 must fail                    ok
+  Catalan: algebraic r=2 d=1                                 ok
+  Motzkin: algebraic r=2 d=2                                 ok
+  Riccati y' = 1 + x y^2: dalg k=1 g=2 d=2                   ok
+  Riccati: not linear k=6 at full d (non-D-finite)           ok
+  Apery x Catalan: some linear ODE within k <= 11            ok
+  random series: no linear k=4                               ok
+  random series: no dalg k=2 g=3                             ok
+self-test passed

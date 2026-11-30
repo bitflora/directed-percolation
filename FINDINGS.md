@@ -26,6 +26,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Site to 190 terms (M5, F19).** Nine verified primes in 7.6 h; 158 is an exact prefix. Every site exponent keeps closing on the bond value (gaps halved since 158 terms, now below 8 × 10⁻⁵), and imposing the bond ν∥ and 2ν⊥ gives p_c(site) = 0.70548521(2), against Jensen's 0.70548522(4). The site R2 still drifts linearly, so the exponents still come from the bond lattice.
 - **Bond analysis closed (F20).** Hyperscaling gives β = 0.276484(4) and z = ν∥/ν⊥ = 1.580753(4), both consistent with Jensen. A second ν⊥ estimator, μ₂₀/S, reproduces R2's high critical point, so the 2.8 × 10⁻⁹ gap is not an artefact of the ratio. The non-physical pairs B and C are in Jensen's table 1 (his less accurate set); the 220-term positions are about 10× sharper.
 - **Exact forms (M6, F21).** At 220 terms every published proposal is excluded: S08's rationals by 9–252σ, N08's golden-ratio β by 23σ and τ₁ = 1 by 12σ. A declared search over small rationals and quadratic surds finds only the chance-level number of near matches. The non-physical singularities do carry exact exponents. At the site negative-axis point they are −1/2, 1/2, 3/2 and 1/2 to 2 × 10⁻⁶. Pair A is integer, with logarithms, on both lattices. Pair B is half-integer on both lattices: −13/2, −11/2, −9/2, −11/2, a new result. At every resolved point the four moments step by exactly 1, which is diffusive scaling. The bond negative-axis point is not simple. S01's site pair A has a likely typo in its real part.
+- **No small equation (M6, F22).** None of the bond (220 terms), site (190) or wall (130) series satisfies a linear ODE, an algebraic equation or a polynomial ODE within boxes of up to 211, 181 and 121 unknowns. Every order–degree shape was tested modulo two 62-bit primes, and the tool finds planted D-finite, algebraic and Riccati relations at the same length. As in F6, this is a bounded exclusion, not a proof of non-D-finiteness.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -840,3 +841,36 @@ Every proposal is excluded. ν∥, z, β and τ₁ are now excluded by about twi
 - The non-physical singularities do have exact structure. Site N carries half-integers to 2 × 10⁻⁶; pair A carries integers with logarithms on both lattices; pair B carries half-integers, a new result.
 - At every resolved point the four moments step by exactly 1, which is diffusive scaling. The bond point N is the exception and needs either longer series or approximants built for logarithms.
 - This is the strongest exact structure found in the project. It is a natural target for the strip-haruspicy route (M6), since the ring zeros already cluster at pair A (F9).
+
+## F22. No linear, algebraic or polynomial ODE at 220 terms (M6)
+
+**Question.** F6 excluded small linear ODEs for the 146-term bond series. Does the exclusion grow with the 220-term bond, 190-term site and 130-term wall series? Do the series satisfy an algebraic equation, or a polynomial (non-linear) ODE?
+
+**Method** ([analysis/guess.py](analysis/guess.py), [analysis/guess_all.sh](analysis/guess_all.sh); results/analysis/guess_*.{txt,json}).
+- **The relation.** For each class, a set of basis series g_c built from f, and a relation Σ_c P_c(x) g_c = 0 with deg P_c ≤ d. The classes are:
+  - **linear:** g = f, θf, …, θᵏf, a linear ODE of order k (D-finiteness);
+  - **inhomogeneous:** the linear basis plus 1;
+  - **algebraic:** g = 1, f, …, fʳ, so P(x, f) = 0;
+  - **D-algebraic:** g = every monomial of total degree ≤ g in f, θf, …, θᵏf, so P(x, f, θf, …, θᵏf) = 0, a polynomial ODE.
+- **The solve.** The verified integer series are reduced modulo the two primes below 2⁶². The first m(d + 1) + 10 coefficient equations are solved, so any solution is over-determined by 10 equations. A trivial nullspace for both primes excludes a relation over ℚ.
+- **The shapes.** Every shape is tested at the largest d the data allow: k = 0–110 for the linear classes, r = 1–110 for the algebraic one, and every (k, g) with g ≥ 2 that fits for the D-algebraic one. Together these cover the whole order–degree trade-off (M14). A minimal operator too large for the box can still have a non-minimal left multiple that fits, and the sweep over all orders tests every such multiple.
+- **Self-test** ([results/analysis/guess_selftest.txt](results/analysis/guess_selftest.txt)), at N = 221, the bond length:
+  - every known positive is found at its true size: central binomials (linear 1, 1), Apéry's ζ(3) numbers (linear 3, 2), Catalan (algebraic 2, 1), Motzkin (algebraic 2, 2), and the Riccati series y′ = 1 + xy² (D-algebraic (1, 2), d = 2), which is not D-finite;
+  - the Apéry × Catalan product is found within order 11;
+  - Apéry at (2, 2), the Riccati series as a linear ODE of order 6, and a random series in every class are correctly negative.
+
+**Result: no candidate in any class, for any series.** 5,126 series–shape pairs were tested over bond S, μ₀₁, μ₀₂, μ₂₀ (220 terms), the same four site series (190 terms), and the six wall series T, S, mx1, mx2, mt1, mt2 (130 terms). Every linear ODE with (k + 1)(d + 1) ≤ 211 (bond), 181 (site) or 121 (wall) is excluded, and the same bound holds for every algebraic shape and every D-algebraic monomial count. F6 reached 137. The largest degree excluded, for the bond series (site and wall in brackets):
+
+| Class | Shape → largest degree d excluded |
+| --- | --- |
+| Linear ODE, order k | k = 1: 104 (89, 59); 3: 51 (44, 29); 6: 29 (24, 16); 10: 18 (15, 10); 20: 9 (7, 4); 50: 3 (2, 1) |
+| Inhomogeneous linear | k = 1: 69 (59, 39); 10: 16 (14, 9) |
+| Algebraic, degree r in f | r = 2: 69 (59, 39); 4: 41 (35, 23); 8: 22 (19, 12); 16: 11 (9, 6); 50: 3 (2, 1) |
+| Polynomial ODE, order k, degree g in f and its derivatives | (1, 2): 34 (29, 19); (1, 4): 13 (11, 7); (1, 8): 3 (3, 1); (2, 2): 20 (17, 11); (2, 4): 5 (4, 2); (3, 3): 5 (4, 2); (4, 2): 9 (7, 4); (6, 2): 4 (4, 2); (10, 2): 1 (1, 0) |
+
+**What this does and does not show.**
+- **The exclusion is real but bounded.** It holds for every shape in the box, and only there. Known D-finite lattice series often need operators far outside it: the Ising χ̃⁽⁵⁾ ODE has order 33 (F6), already outside the box at any degree above 5. So this is not evidence that the series are not D-finite. A proof of that needs another route, such as strip haruspicy (S16, plan M6).
+- **The algebraic and polynomial-ODE exclusions are new for DP.** They rule out the kinds of closed form that appear for directed animals, which are algebraic (S17). Any first- or second-order polynomial ODE of modest degree in x is ruled out, Riccati equations included.
+- **Size per term.** The bound grows by about one unknown per added term: 137 at 146 terms, 211 at 220. Doubling the length doubles the box but does not change its character.
+
+**Verdict.** None of the bond, site or wall series satisfies a linear ODE, an algebraic equation or a polynomial ODE within boxes of up to 211 unknowns. The tool finds every planted relation of these kinds at the same length. The exact structure found in this project stays at the non-physical singularities (F21), not in a small closed equation for the series.
