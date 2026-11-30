@@ -25,6 +25,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Bond to 220 terms (M5, F18).** Nine verified primes, about 45 h on 12 threads with block 16. The critical-point spread fell again, to 2.8 × 10⁻⁹, and R2 has started to level off: p_c = 0.644700187(2), γ = 2.277732(5), ν∥ = 1.733850(3), 2ν⊥ = 2.193698(7). p_c and ν∥ now have half Jensen's errors. Three non-physical pairs near modulus 0.47–0.49 are located, including Jensen's −0.226 ± 0.440i to six digits. Building them in (as fixed zeros, or by a Möbius change of variable) does not sharpen R2.
 - **Site to 190 terms (M5, F19).** Nine verified primes in 7.6 h; 158 is an exact prefix. Every site exponent keeps closing on the bond value (gaps halved since 158 terms, now below 8 × 10⁻⁵), and imposing the bond ν∥ and 2ν⊥ gives p_c(site) = 0.70548521(2), against Jensen's 0.70548522(4). The site R2 still drifts linearly, so the exponents still come from the bond lattice.
 - **Bond analysis closed (F20).** Hyperscaling gives β = 0.276484(4) and z = ν∥/ν⊥ = 1.580753(4), both consistent with Jensen. A second ν⊥ estimator, μ₂₀/S, reproduces R2's high critical point, so the 2.8 × 10⁻⁹ gap is not an artefact of the ratio. The non-physical pairs B and C are in Jensen's table 1 (his less accurate set); the 220-term positions are about 10× sharper.
+- **Exact forms (M6, F21).** At 220 terms every published proposal is excluded: S08's rationals by 9–252σ, N08's golden-ratio β by 23σ and τ₁ = 1 by 12σ. A declared search over small rationals and quadratic surds finds only the chance-level number of near matches. The non-physical singularities do carry exact exponents. At the site negative-axis point they are −1/2, 1/2, 3/2 and 1/2 to 2 × 10⁻⁶. Pair A is integer, with logarithms, on both lattices. Pair B is half-integer on both lattices: −13/2, −11/2, −9/2, −11/2, a new result. At every resolved point the four moments step by exactly 1, which is diffusive scaling. The bond negative-axis point is not simple. S01's site pair A has a likely typo in its real part.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -790,3 +791,52 @@ Biased at 220 terms, R3 gives 2.1935587, 2.1936748 and 2.1937055 at p_c = 0.6447
 All three agree with his. B and C are his set 2, not new; at 220 terms they are about 10× sharper than his values. The negative-axis point −0.51670 was outside the F18 search, which kept only zeros with imaginary part above 10⁻³.
 
 **Verdict.** The bond analysis closes with p_c = 0.644700187(2), γ = 2.277732(5), ν∥ = 1.733850(3), ν⊥ = 1.096849(4), β = 0.276484(4) and z = 1.580753(4), all consistent with Jensen's values; p_c, ν∥, β and δ have about half his errors. The open question is the 2.8 × 10⁻⁹ gap between the ν⊥ critical point and the others, which a second estimator confirms is real at 220 terms.
+
+## F21. Exact-form tests at the new precision, and exact exponents at the non-physical singularities (M6)
+
+**Question.** Do any proposed exact values survive the 220-term estimates? Does a simple closed form fit any estimate beyond chance? Are the exponents at the non-physical singularities exactly simple, as S01 §4.3 suggests?
+
+**Published proposals** ([analysis/exact_forms.py](analysis/exact_forms.py); [results/analysis/exact_forms.json](results/analysis/exact_forms.json)). Distances use the F16–F20 errors, and Jensen's in brackets:
+
+| Proposal | Value | This work | Distance (J99) |
+| --- | --- | --- | --- |
+| γ = 41/18 (S08) | 2.2777778 | 2.277732(5) | +9σ (+10σ) |
+| ν⊥ = 79/72 (S08) | 1.0972222 | 1.096849(4) | +93σ (+184σ) |
+| ν∥ = 26/15 (S08) | 1.7333333 | 1.733850(3) | −172σ (−86σ) |
+| z implied by S08, 1872/1185 | 1.5797468 | 1.580753(4) | −252σ (−100σ) |
+| β implied by S08, 199/720 | 0.2763889 | 0.276484(4) | −24σ (−12σ) |
+| β = (1 − 1/√5)/2 (N08) | 0.2763932 | 0.276484(4) | −23σ (−12σ) |
+| p_c = (√5 − 1)/2 (N08) | 0.618034 | 0.644700187(2) | far |
+| τ₁ = 1 (S02) | 1 | 1.00012(1) | −12σ (−7σ) |
+
+Every proposal is excluded. ν∥, z, β and τ₁ are now excluded by about twice as many standard errors as in 1999. ν⊥ is excluded by fewer, because Jensen quoted a smaller error, and γ by about as many. The N08 forms were offered as approximations, and they fail as such.
+
+**Simple-form search.** The class was fixed before matches were inspected: rationals p/q with q ≤ 200, and quadratic surds (a ± b√d)/c with d squarefree, 2 ≤ d ≤ 30, and |a|, b, c ≤ 12. The quantities were γ, ν∥, ν⊥, β, δ, z, τ₁, p_c(bond) and p_c(site). The expected number of chance matches within k standard errors is the class's local density (counted within ±0.01 of each estimate) times 2kσ.
+- At k = 2 the expected total over all nine quantities is 2.4: 0.08–0.41 per exponent per class, and below 10⁻³ for either critical point.
+- One match was found: ν⊥ ≈ (10 + √10)/12 = 1.0968418, at 1.9σ. That is what chance predicts (0.12 expected for ν⊥ in the surd class), and ν⊥ is the estimate most tied to p_c (F20), so it is not a claim.
+- No rational with q ≤ 200 lies within 3σ of any estimate. **No simple closed form in this class fits any bulk exponent, the wall exponent or either critical point beyond chance.**
+
+**Exponents at the non-physical singularities** ([analysis/nonphys_exponents.py](analysis/nonphys_exponents.py), [analysis/nonphys_exponents.sh](analysis/nonphys_exponents.sh); results/analysis/{bond220,site190}_nonphys_exp_*.json). Every approximant of the unbiased ensemble (K = 2, 3; L = 0–10; the last 10 values of M) contributes the zero of Q_K nearest each point of S01 table 1. That zero is refined by Newton's method in complex ball arithmetic and dropped if another zero lies within 0.002. The exponent then comes from the indicial equation at the zero, as for γ. Here λ is quoted in the convention of the physical exponents, f ~ (1 − x/x_s)^(−λ). **S01 quotes these with the opposite sign** (his site S value 1/2 is −1/2 here). Values are ensemble medians with half the 68% spread, K = 3 at the longest length unless noted; Im λ is below 3 × 10⁻⁵ (site) and 2 × 10⁻² (bond) at every resolved point.
+
+| Point | Position (this work) | S | μ₀₁ | μ₀₂ | μ₂₀ |
+| --- | --- | --- | --- | --- | --- |
+| site N | −0.4519521645(10) | −0.4999990(3) | +0.5000020(6) | +1.500003(1) | +0.499995(2) |
+| site A | −0.26627809(2) ± 0.38478114(1)i | −2.99992(9) | −1.99989(4) | −0.99990(4) | −1.9998(5) |
+| site B | −0.05240(1) ± 0.48407(1)i | −6.48(5) | −5.49(3) | −4.51(2) | −5.51(12) |
+| bond A | −0.2260976(10) ± 0.4399122(10)i | −3.01(3) | −2.00(1) | −0.997(5) | −2.03(2) |
+| bond B | +0.0100(1) ± 0.4749(1)i | −6.6(3) | −5.5(2) (200 terms) | −4.4(2) (200 terms) | −5.6(3) |
+| bond N | −0.516707 to −0.516721 | +0.0744(10) | +1.047(2) | +2.026(1) | +1.015(2) |
+
+- **Site N is exact to 2 × 10⁻⁶.** The exponents are −1/2, +1/2, +3/2 and +1/2: S has a square-root zero, (1 − x/x_s)^(1/2), and the moments diverge. S01 had them to 0.1%; at 190 terms they hold to a few parts in 10⁶ and tighten with length (S: −0.499993, −0.499997, −0.499999 at 150, 170 and 190 terms).
+- **Pair A is integer on both lattices: −3, −2, −1, −2.** A non-positive integer λ = −n is a singularity only with a logarithm, so the forms are (1 − x/x_s)^n log(1 − x/x_s) with n = 3, 2, 1, 2. On the site lattice they hold to 1 × 10⁻⁴, with the small offset (all values sit about 10⁻⁴ above the integer) shrinking with length, as expected when approximants imitate a logarithm. The bond values agree to 1%, which confirms S01's remark that the bond pair "seem[s] to be identical" to the site one.
+- **Pair B, new: −13/2, −11/2, −9/2, −11/2 on both lattices.** S01 obtained no exponents for its "set 2" singularities. At 190 site terms they are half-integers to 1% (S −6.48(5), μ₀₁ −5.49(3), μ₀₂ −4.51(2), μ₂₀ −5.51(12)), and the bond values agree within their 5% errors. The ratio series R1 and R2 give −4.50(3) on the site lattice, as they should: a ratio of two series whose singular parts vanish carries the weaker of the two, here μ₀₂'s.
+- **Pair C** is not resolved: its exponent scatters by ±2 or more on both lattices.
+- **One pattern holds at every resolved point, on both lattices.** The exponents of S, μ₀₁, μ₀₂ and μ₂₀ are λ, λ + 1, λ + 2 and λ + 1. Each power of t in a moment adds exactly 1, and the second moment in x also adds exactly 1. In the language of the physical exponents this means "ν∥ = 1 and 2ν⊥ = 1", that is, diffusive scaling with z = 2 at the non-physical singularities, against z = 1.5808 at p_c. *Inference*, not shown: these points behave as if the cluster grows ballistically in time and diffusively in space, so the moments pick up integer and half-integer shifts and no anomalous exponent.
+- **The bond negative-axis point N is not simple.** S gives +0.0744(10), stable from 180 to 220 terms (0.0745, 0.0737–0.0745, 0.0744), so it is not the logarithm (λ = 0) that S01 suggested. μ₀₂ is 2.026(1), 26 spreads from 2. The series also disagree on where the point is: S places it at −0.5167205, μ₀₁ at −0.5167098, and μ₀₂ and μ₂₀ at −0.5167067. That spread is 10× the spread within each series. The steps between series (0.97, 0.98 and 0.94) are close to the pattern's 1. The likeliest reading is a singularity that K ≤ 3 approximants cannot represent exactly, such as logarithmic factors or two singularities close together. S01's −0.51670(3) covers all the positions.
+- **A discrepancy with S01 table 1.** The site pair A is printed there as −0.2661783(4) ± 0.3847813(4)i. The imaginary part agrees with this work's 0.38478114(1), but the real part is 1.0 × 10⁻⁴ away from −0.26627809(2), which is 250 of his error bars. Every site series puts it there, with spreads near 10⁻⁸. The digits 2662781 and 2661783 differ only by a transposition, so this is most likely a typo in the table, or in the HTML text read here (F20). It should be checked against the printed paper before the write-up cites it.
+
+**Verdict.**
+- The physical exponents show no exact structure. Every published proposal is excluded, and a declared search finds only the chance-level number of near matches.
+- The non-physical singularities do have exact structure. Site N carries half-integers to 2 × 10⁻⁶; pair A carries integers with logarithms on both lattices; pair B carries half-integers, a new result.
+- At every resolved point the four moments step by exactly 1, which is diffusive scaling. The bond point N is the exception and needs either longer series or approximants built for logarithms.
+- This is the strongest exact structure found in the project. It is a natural target for the strip-haruspicy route (M6), since the ring zeros already cluster at pair A (F9).
