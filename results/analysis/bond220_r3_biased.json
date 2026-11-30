@@ -1,0 +1,57 @@
+[
+ {
+  "label": "R3 K=2 T=220",
+  "count": 38,
+  "xc": 0.644700188661391,
+  "xc_spread": 9.508299703142598e-11,
+  "exponent": 2.1937057551651256,
+  "exponent_spread": 2.2948634081920716e-07,
+  "series": "R3",
+  "K": 2,
+  "terms": 220,
+  "quantity": "2nu_perp",
+  "kind": "unbiased",
+  "seconds": 106.2
+ },
+ {
+  "label": "R3 K=3 T=220",
+  "count": 38,
+  "xc": 0.644700188435166,
+  "xc_spread": 6.516942541168191e-11,
+  "exponent": 2.1937047866045294,
+  "exponent_spread": 2.254730913087144e-07,
+  "series": "R3",
+  "K": 3,
+  "terms": 220,
+  "quantity": "2nu_perp",
+  "kind": "unbiased",
+  "seconds": 167.9
+ },
+ {
+  "series": "R3",
+  "kind": "biased",
+  "terms": 220,
+  "xc": 0.64470018,
+  "exponent": 2.193558729353319,
+  "spread": 2.881208803140467e-05,
+  "approximants": 154
+ },
+ {
+  "series": "R3",
+  "kind": "biased",
+  "terms": 220,
+  "xc": 0.644700185,
+  "exponent": 2.1936748382236626,
+  "spread": 4.617110397564517e-06,
+  "approximants": 154
+ },
+ {
+  "series": "R3",
+  "kind": "biased",
+  "terms": 220,
+  "xc": 0.64470019,
+  "exponent": 2.1937055405035233,
+  "spread": 1.1553084826587678e-06,
+  "approximants": 154
+ }
+]

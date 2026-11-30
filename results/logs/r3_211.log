@@ -1,0 +1,2 @@
+{"label": "R3 K=2 T=211", "count": 101, "xc": 0.6447001888980302, "xc_spread": 1.5432877198406914e-10, "exponent": 2.1937062474845335, "exponent_spread": 2.7814002945270033e-07, "series": "R3", "K": 2, "terms": 211, "quantity": "2nu_perp", "kind": "unbiased", "seconds": 93.4}
+{"label": "R3 K=3 T=211", "count": 26, "xc": 0.6447001886116395, "xc_spread": 6.476530423071836e-11, "exponent": 2.1937049141853273, "exponent_spread": 2.847650384385503e-07, "series": "R3", "K": 3, "terms": 211, "quantity": "2nu_perp", "kind": "unbiased", "seconds": 148.4}
