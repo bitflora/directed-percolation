@@ -27,6 +27,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Bond analysis closed (F20).** Hyperscaling gives β = 0.276484(4) and z = ν∥/ν⊥ = 1.580753(4), both consistent with Jensen. A second ν⊥ estimator, μ₂₀/S, reproduces R2's high critical point, so the 2.8 × 10⁻⁹ gap is not an artefact of the ratio. The non-physical pairs B and C are in Jensen's table 1 (his less accurate set); the 220-term positions are about 10× sharper.
 - **Exact forms (M6, F21).** At 220 terms every published proposal is excluded: S08's rationals by 9–252σ, N08's golden-ratio β by 23σ and τ₁ = 1 by 12σ. A declared search over small rationals and quadratic surds finds only the chance-level number of near matches. The non-physical singularities do carry exact exponents. At the site negative-axis point they are −1/2, 1/2, 3/2 and 1/2 to 2 × 10⁻⁶. Pair A is integer, with logarithms, on both lattices. Pair B is half-integer on both lattices: −13/2, −11/2, −9/2, −11/2, a new result. At every resolved point the four moments step by exactly 1, which is diffusive scaling. The bond negative-axis point is not simple. S01's site pair A has a likely typo in its real part.
 - **No small equation (M6, F22).** None of the bond (220 terms), site (190) or wall (130) series satisfies a linear ODE, an algebraic equation or a polynomial ODE within boxes of up to 211, 181 and 121 unknowns. Every order–degree shape was tested modulo two 62-bit primes, and the tool finds planted D-finite, algebraic and Riccati relations at the same length. As in F6, this is a bounded exclusion, not a proof of non-D-finiteness.
+- **Haruspicy (M6, F23).** The ring route (F9) costs about ×30 per site, and ring poles cannot carry Rechnitzer's argument anyway. The anisotropic coefficients Hₙ(p) = [qⁿ] S(p, q) can. They are exactly rational with cyclotomic denominators, here computed to n = 20, and a new factor Ψ_k enters at every even n = 2k − 2, the same index as for directed bond animals. If that persists for infinitely many k, which still needs a proof, anisotropic DP is not D-finite.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -874,3 +875,47 @@ Every proposal is excluded. ν∥, z, β and τ₁ are now excluded by about twi
 - **Size per term.** The bound grows by about one unknown per added term: 137 at 146 terms, 211 at 220. Doubling the length doubles the box but does not change its character.
 
 **Verdict.** None of the bond, site or wall series satisfies a linear ODE, an algebraic equation or a polynomial ODE within boxes of up to 211 unknowns. The tool finds every planted relation of these kinds at the same length. The exact structure found in this project stays at the non-physical singularities (F21), not in a small closed equation for the series.
+
+## F23. Haruspicy for anisotropic DP: cyclotomic denominators, with a new order every second term (M6)
+
+**Question.** Can the strip-haruspicy route (S16) be run for DP, and what does it cost? Do the width-restricted generating functions show the pole structure that Rechnitzer's non-D-finiteness argument needs?
+
+**The ring route does not serve, and is expensive.** F9 computed ring functions S_L(p).
+- *Cost* ([analysis/strip_cost.py](analysis/strip_cost.py)). Exact det(I − T_L) up to L = 11 gives degree ≈ 0.70 · N · L and about 0.41 bits per degree, where N is the number of states. The cost per prime is degree × N³/3, about ×30 per site. Assuming 10¹⁰ modular multiply-adds per second on 12 cores, the exact determinants take about 4 h at L = 14, 3 days at 15, 2.5 months at 16 and about a century at 18. Memory and disk are negligible. The F9 "cancellation" is exactly the reflection-antisymmetric sector: S_L sees only states up to rotation and reflection.
+- *Logic.* Rechnitzer's criterion (S16, Theorem 5) concerns an anisotropic expansion f(x, y) = Σₙ Hₙ(x) yⁿ with rational Hₙ. If f is D-finite in y, the union of the poles of all Hₙ has only finitely many accumulation points. Ring functions are finite-size approximations to S, not coefficients of it. Their zeros densifying on curves is generic even for D-finite functions: Fisher zeros of the 2D Ising model on strips fill out circles, yet its free energy is D-finite. So ring poles cannot carry the argument.
+
+**The anisotropic setting** ([analysis/aniso_hn.py](analysis/aniso_hn.py)). Give each site's straight parent bond probability p and its diagonal parent bond probability q; q = p is ordinary bond DP. Write the mean cluster size as S(p, q) = Σₙ Hₙ(p) qⁿ.
+- **Rationality.** Each site contributes q-degree at most 1. A site joins the cluster only through a q bond, so at q-degree n every occupied set lies within positions 0..n of the seed.
+- **The q⁰ transfer matrix.** T₀ (straight bonds only) is a tensor product of [[1, 0], [1 − p, p]] over sites. It acts on f_S(A) = [S ⊆ A] as p^|S|, so (I − T₀)⁻¹ is a Möbius transform, division by 1 − p^|S|, and a zeta transform.
+- **The recursion.** Expanding (I − T(q)) v = |A| in q gives (I − T₀) v_j = Σ_{i≥1} T_i v_{j−i}, and Hₙ = vₙ({0}).
+- **The denominator bound.** So Hₙ is rational, with denominator dividing Π_{k≤n+1} (1 − p^k)^{n+1}. Its poles are roots of unity of order at most n + 1, which is the same structure as directed bond animals (S16).
+
+**Method.** Hₙ is evaluated at 156–720 points modulo two 28-bit primes. T is applied site by site, and each q-order is restricted to the positions it can reach. The function is then rebuilt by rational reconstruction (extended Euclid on the interpolant, with at least 12 spare points), and its denominator is factored into cyclotomic polynomials Ψ_d. The two primes must agree. A slower dense engine (`--engine dense`, explicit transition lists) gives identical results to n = 12.
+
+**Checks.**
+- H₀ = 1/(1 − p).
+- Reflection symmetry S(p, q) = S(q, p): [p^m]Hₙ = [p^n]H_m for all m, n ≤ n_max.
+- An independent forward Domany–Kinzel iteration in two variables agrees through total degree 10.
+- At q = p, Σ Hₙ reproduces the verified bond series through p^{n_max}.
+
+**Result** (results/analysis/aniso_hn{10,12,16,20}.json). Through n = 20 every denominator is
+
+  den Hₙ = Π_{d ≤ ⌊n/2⌋+1} Ψ_d^{n+3−2d} = L₁ L₁ L₂ L₂ L₃ L₃ ⋯ (n + 1 factors), with L_m = lcm(1 − p, …, 1 − p^m),
+
+and the numerator degree is the denominator degree minus 2 (for n ≥ 2):
+
+| n | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| new factor | Ψ₁ | Ψ₂ | Ψ₃ | Ψ₄ | Ψ₅ | Ψ₆ | Ψ₇ | Ψ₈ | Ψ₉ | Ψ₁₀ | Ψ₁₁ |
+| denominator degree | 1 | 4 | 10 | 20 | 36 | 58 | 88 | 128 | 178 | 238 | 312 |
+
+- **A new cyclotomic order enters at every even n.** Ψ_k first appears in H_{2k−2}, as a simple factor, and its multiplicity then grows by 1 with each n. This is exactly the index at which Rechnitzer finds Ψ_k for directed bond animals (S16, Theorem 6).
+- **Cancellation is real.** The a-priori bound allows Ψ_k from H_{k−1} on, with multiplicity up to n + 1. Everything beyond the pattern cancels, for example the 1/(1 − p²) that two strands would give in H₁. So which factors survive is a statement about DP's signs, not about the state space.
+
+**What this gives.**
+- *Conditional theorem.* If Ψ_k survives in some Hₙ for infinitely many k, as it does here for every k ≤ 11, the pole set is dense on |p| = 1. It then has infinitely many accumulation points, and by S16 Theorem 5, S(p, q) is not D-finite in q. By the reflection symmetry, it is not D-finite in p either.
+- *What remains is the proof that Ψ_k does not cancel in H_{2k−2}, for every k.* This is the analogue of Rechnitzer's Theorem 6, and the real mathematics. The data give two hints. The surviving pole is simple at first appearance. It also appears only at q-degree 2(k − 1), twice the k − 1 needed to create k strands. A natural attack is to isolate the configurations that produce the simple pole at a primitive k-th root of unity and show that their residue is nonzero.
+- *Scope.* Like Rechnitzer's result, this concerns the anisotropic function. The isotropic S(p) = S(p, p) is not covered, since a specialization of a non-D-finite function can be D-finite.
+- *Prior art to check.* Guttmann and Enting (PRL 1996; Discrete Math. 2000) proposed this denominator pattern as a numerical solvability test. Whether they or later authors applied it to DP has not been checked.
+
+**Cost.** n = 12 takes 2 s, n = 16 takes 1 min and n = 20 takes 41 min on 10 workers (720 points per prime, 2²¹ states), with a few GB of RAM and no disk. The work grows as about 2ⁿ · n² per point. The dense engine's transition lists grow ×3.3 per n and stop near n = 13.
