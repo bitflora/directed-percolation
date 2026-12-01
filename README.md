@@ -38,6 +38,7 @@ Code and data:
 | [analysis/da.py](analysis/da.py), [gate.py](analysis/gate.py), [gate_report.py](analysis/gate_report.py) | Differential approximants, the analysis ensemble, the gate report |
 | [analysis/dfinite.py](analysis/dfinite.py) | Search for linear ODEs modulo primes (D-finiteness test) |
 | [analysis/aniso_hn.py](analysis/aniso_hn.py) | Haruspicy: exact anisotropic coefficients Hₙ(p) and their cyclotomic denominators (F23) |
+| [analysis/aniso_proof_check.py](analysis/aniso_proof_check.py) | Numerical check of the F24 non-D-finiteness proof (diamond residue) |
 | [analysis/strip_cost.py](analysis/strip_cost.py) | Cost measurements for the ring transfer-matrix route (F23) |
 | [results/series/](results/series/) | Verified exact series (JSON) |
 | [results/analysis/](results/analysis/) | Analysis outputs |

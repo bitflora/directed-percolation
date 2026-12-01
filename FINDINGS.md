@@ -27,7 +27,8 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Bond analysis closed (F20).** Hyperscaling gives β = 0.276484(4) and z = ν∥/ν⊥ = 1.580753(4), both consistent with Jensen. A second ν⊥ estimator, μ₂₀/S, reproduces R2's high critical point, so the 2.8 × 10⁻⁹ gap is not an artefact of the ratio. The non-physical pairs B and C are in Jensen's table 1 (his less accurate set); the 220-term positions are about 10× sharper.
 - **Exact forms (M6, F21).** At 220 terms every published proposal is excluded: S08's rationals by 9–252σ, N08's golden-ratio β by 23σ and τ₁ = 1 by 12σ. A declared search over small rationals and quadratic surds finds only the chance-level number of near matches. The non-physical singularities do carry exact exponents. At the site negative-axis point they are −1/2, 1/2, 3/2 and 1/2 to 2 × 10⁻⁶. Pair A is integer, with logarithms, on both lattices. Pair B is half-integer on both lattices: −13/2, −11/2, −9/2, −11/2, a new result. At every resolved point the four moments step by exactly 1, which is diffusive scaling. The bond negative-axis point is not simple. S01's site pair A has a likely typo in its real part.
 - **No small equation (M6, F22).** None of the bond (220 terms), site (190) or wall (130) series satisfies a linear ODE, an algebraic equation or a polynomial ODE within boxes of up to 211, 181 and 121 unknowns. Every order–degree shape was tested modulo two 62-bit primes, and the tool finds planted D-finite, algebraic and Riccati relations at the same length. As in F6, this is a bounded exclusion, not a proof of non-D-finiteness.
-- **Haruspicy (M6, F23).** The ring route (F9) costs about ×30 per site, and ring poles cannot carry Rechnitzer's argument anyway. The anisotropic coefficients Hₙ(p) = [qⁿ] S(p, q) can. They are exactly rational with cyclotomic denominators, here computed to n = 20, and a new factor Ψ_k enters at every even n = 2k − 2, the same index as for directed bond animals. If that persists for infinitely many k, which still needs a proof, anisotropic DP is not D-finite.
+- **Haruspicy (M6, F23).** The ring route (F9) costs about ×30 per site, and ring poles cannot carry Rechnitzer's argument anyway. The anisotropic coefficients Hₙ(p) = [qⁿ] S(p, q) can. They are exactly rational with cyclotomic denominators, here computed to n = 20, and a new factor Ψ_k enters at every even n = 2k − 2, the same index as for directed bond animals. F24 proves that this persists for every k.
+- **Theorem (M6, F24).** The anisotropic DP mean cluster size S(p, q) is not D-finite in q, nor in p. The proof uses the path-union expansion. Each strand must be both created and absorbed, so Ψ_k first appears at n = 2k − 2. There a single "diamond" graph carries the pole, so nothing can cancel, and Rechnitzer's accumulation criterion applies. The engine confirms the diamond residue for k ≤ 9. The isotropic S(p) remains open.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -914,8 +915,56 @@ and the numerator degree is the denominator degree minus 2 (for n ≥ 2):
 
 **What this gives.**
 - *Conditional theorem.* If Ψ_k survives in some Hₙ for infinitely many k, as it does here for every k ≤ 11, the pole set is dense on |p| = 1. It then has infinitely many accumulation points, and by S16 Theorem 5, S(p, q) is not D-finite in q. By the reflection symmetry, it is not D-finite in p either.
-- *What remains is the proof that Ψ_k does not cancel in H_{2k−2}, for every k.* This is the analogue of Rechnitzer's Theorem 6, and the real mathematics. The data give two hints. The surviving pole is simple at first appearance. It also appears only at q-degree 2(k − 1), twice the k − 1 needed to create k strands. A natural attack is to isolate the configurations that produce the simple pole at a primitive k-th root of unity and show that their residue is nonzero.
+- *What remained was the proof that Ψ_k does not cancel in H_{2k−2}, for every k.* This is the analogue of Rechnitzer's Theorem 6, and it is given in F24. The data give two hints. The surviving pole is simple at first appearance. It also appears only at q-degree 2(k − 1), twice the k − 1 needed to create k strands. A natural attack is to isolate the configurations that produce the simple pole at a primitive k-th root of unity and show that their residue is nonzero.
 - *Scope.* Like Rechnitzer's result, this concerns the anisotropic function. The isotropic S(p) = S(p, p) is not covered, since a specialization of a non-D-finite function can be D-finite.
 - *Prior art to check.* Guttmann and Enting (PRL 1996; Discrete Math. 2000) proposed this denominator pattern as a numerical solvability test. Whether they or later authors applied it to DP has not been checked.
 
 **Cost.** n = 12 takes 2 s, n = 16 takes 1 min and n = 20 takes 41 min on 10 workers (720 points per prime, 2²¹ states), with a few GB of RAM and no disk. The work grows as about 2ⁿ · n² per point. The dense engine's transition lists grow ×3.3 per n and stop near n = 13.
+
+## F24. Proof: the anisotropic DP mean cluster size is not D-finite (M6)
+
+**Theorem.** In bond directed percolation on the directed square lattice, give straight bonds probability p and diagonal bonds probability q. Let S(p, q) = Σₙ Hₙ(p) qⁿ be the mean cluster size of the origin. Then:
+1. every Hₙ is rational, and its denominator divides Π_{d ≤ ⌊n/2⌋+1} Ψ_d^{n+3−2d};
+2. for every k ≥ 1, each primitive k-th root of unity is a simple pole of H_{2k−2}, and
+
+   H_{2k−2}(p) = (−1)^{k−1} p^{k(k−1)} / ((1 − p^k) Π_{j<k} (1 − p^j)²) + (terms whose poles are roots of unity of order < k);
+3. S(p, q) is not D-finite in q over ℚ(p). By the reflection symmetry S(p, q) = S(q, p), it is not D-finite in p either.
+
+The computation in F23 found exactly this structure. It did not show where it comes from; the proof below does.
+
+**Proof.**
+
+*Path-union expansion.* P(0 → x) is the probability that some directed path from 0 to x is open. Inclusion–exclusion over sets of paths gives P(0 → x) = Σ_G d(G) Π_{e∈G} p_e. The sum runs over subgraphs G that are unions of directed paths from 0 to x. By the Satyanarayana–Prabhakar theorem for acyclic directed s–t graphs whose every edge lies on an s–t path, d(G) = (−1)^{c(G)} with c = E − V + 1; this is F1's sign rule. It holds for arbitrary bond probabilities. Summing over x, Hₙ = Σ_G (−1)^{c(G)} p^{s(G)}, over path-union graphs G with exactly n diagonal bonds and any sink. Here s(G) is the number of straight bonds, and the single vertex counts, with weight 1. For each monomial only finitely many G contribute.
+
+*Slices and layers.* Let V_t be G's vertices at time t, j_t = |V_t|, and let layer t (bonds from t to t + 1) have s_t straight and d_t diagonal bonds. Every vertex before the sink has an out-bond, every vertex after the origin has an in-bond, and straight bonds pair vertices in the same column. Hence j_t ≤ s_t + d_t and j_{t+1} ≤ s_t + d_t, with s_t ≤ min(j_t, j_{t+1}), so |j_{t+1} − j_t| ≤ d_t.
+
+*Plain layers.* A layer with d_t = 0 has V_{t+1} = V_t, with every vertex continued straight. Deleting all such layers maps G to a plain-free path-union graph G′ with E ≤ n layers and slices j₀ = 1, …, j_E = 1. Conversely, inserting ℓ_i ≥ 0 plain layers at each slice of G′ recovers every G exactly once. An inserted layer multiplies the weight by p^{j_i} and does not change c. So
+
+  Hₙ = Σ_{G′} (−1)^{c(G′)} p^{s(G′)} Π_{i=0}^{E} 1/(1 − p^{j_i}),
+
+a finite sum, which proves rationality.
+
+*Multiplicity bound.* Ψ_d can come only from slices with j_i ≥ d. Let a and b be the first and last such slices. Rising from j = 1 to d needs at least d − 1 diagonal bonds before a, falling back needs d − 1 after b, and each of the b − a layers between them needs at least one. So the number of such slices is b − a + 1 ≤ n − 2d + 3. Since j_i ≤ n/2 + 1 in every slice, d ≤ ⌊n/2⌋ + 1. This proves part 1.
+
+*The unique extremal graph.* Take n = 2k − 2. A slice with k | j_i needs j_i = k, so the bond budget is tight. There is exactly one slice with j = k, and every layer before it rises and every layer after it falls by exactly d_t.
+- **A tight rising layer** has s_t = j_t and adds the columns D + 1 for some D ⊆ V_t with (D + 1) ∩ V_t = ∅. From V₀ = {0}, induction gives V_t = {0, …, t}: each layer splits only the rightmost strand, with weight p^j q at j strands, sign +1.
+- **A tight falling layer** gives V_{t+1} = V_t ∖ M, where every column in M ends with a single diagonal bond into M + 1 ⊆ V_t ∖ M. Suppose V_{t+1} had a gap. Sets only shrink, and a column c can be removed only while c + 1 is occupied. Then the largest column below the gap and the largest column overall could never be removed, and the graph could never reach its single sink. So V_{t+1} is an interval. Removing a set M from an interval {s, …, k − 1} leaves an interval only if M is a prefix or a suffix. A suffix contains k − 1, whose target k is empty. A prefix of length ≥ 2 contains both s and s + 1. So M = {s}: each layer merges the leftmost strand, with weight p^(j−1) q at j strands, and one vertex of in-degree 2 (sign −1).
+
+So exactly one G′ (the "diamond") has a slice divisible by k. Its slices are 1, 2, …, k, …, 2, 1, its weight is p^{k(k−1)}, and its sign is (−1)^{k−1}. Every other G′ has all slices < k, so its poles are roots of unity of order < k. This gives the displayed formula. At a primitive k-th root of unity ζ, the diamond term has a simple pole with residue proportional to ζ^{k(k−1)} / Π_{j<k}(1 − ζ^j)² ≠ 0, which proves part 2.
+
+*Non-D-finiteness.* By part 2 the poles of the Hₙ include every root of unity, a set dense on |p| = 1. It therefore has infinitely many accumulation points. Rechnitzer's criterion (S16, Theorem 5, quoted there from his earlier work) says that if Σ yⁿ Hₙ(x) is D-finite in y with rational Hₙ, the poles of all the Hₙ have only finitely many accumulation points. That proves part 3. ∎
+
+**Numerical confirmation** ([analysis/aniso_proof_check.py](analysis/aniso_proof_check.py)). For k = 2–9 and both primes:
+- H_{2k−2} has Ψ_k exactly once;
+- H_{2k−2} − Δ_k, with Δ_k the diamond term, has no Ψ_k left, so the diamond alone carries the whole pole;
+- every multiplicity respects the bound n + 3 − 2d.
+
+F23's data (n ≤ 20) show the bound is attained for every d. That equality is proved here only at its first instance, d = k, n = 2k − 2; in general it remains a conjecture.
+
+**Why it is easier than for directed animals.** In the Domany–Kinzel transfer matrix the bound is weaker: Ψ_k could appear from H_{k−1} on, and F23's data show heavy cancellation. In the path-union picture, every graph must reconverge to a single sink. That forces each extra strand to be paid for twice, and at the threshold n = 2k − 2 it leaves a single extremal graph, so nothing can cancel. Rechnitzer's proof for directed bond animals needs a more delicate non-cancellation argument (S16, Theorem 6).
+
+**Scope and caveats.**
+- The result concerns the anisotropic function. The isotropic S(p) = S(p, p) is not covered, and a specialization of a non-D-finite function can be D-finite (S16 makes the same point).
+- *Likely, not checked:* the same argument applies to the moments μ₀₁, μ₀₂ and μ₂₀. Their extra weights raise the pole orders, but the diamond still dominates.
+- *Novelty:* a search (Haruspicy 1–3, Guttmann–Enting and its follow-ups, the Cardy–Colaiori friendly-walker letter) found no earlier proof or claim for DP. It was not exhaustive: the 1996 Guttmann–Enting letter and their 2000 paper were not read in full. Check them before claiming priority.
+- The proof is new here and has not been checked by anyone else. The step most worth an independent reading is the use of S16 Theorem 5 for a series in q whose coefficients are rational in p.
