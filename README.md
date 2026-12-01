@@ -24,7 +24,7 @@ Read these files in order:
 0. [Findings](FINDINGS.md): what has been computed and verified, with evidence.
 1. [Literature review](REVIEW.md): the algorithm, current best values, status of exact-form proposals, competing methods, experiments, novelty, and (section 10) techniques developed since 1999 that could help.
 2. [Research plan](RESEARCH_PLAN.md): milestones M0–M7, with a go/no-go gate at M2 and a compute decision at M4.
-3. [Annotated bibliography](SOURCES.md): 68 records, each with its inspection level.
+3. [Annotated bibliography](SOURCES.md): 71 records, each with its inspection level.
 4. [Search log](SEARCH_LOG.md): queries, citation sweep, access limits, and remaining checks.
 5. [Machine-readable sources](sources.json): the same bibliography.
 

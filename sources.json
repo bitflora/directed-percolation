@@ -201,6 +201,39 @@
       "accessed": "2026-11-21"
     },
     {
+      "id": "S19",
+      "year": 2005,
+      "authors": "Anthony J. Guttmann",
+      "title": "The analytic structure of lattice models — why can't we solve most models?",
+      "venue": "Pramana 64, 829–846 (2005)",
+      "url": "https://www.ias.ac.in/describe/article/pram/064/06/0829-0846",
+      "inspection": "full text (PDF supplied by the user)",
+      "note": "Lists 2D DP among unsolved problems and conjectures it is not D-finite, without computation. Proved cases: bond animals, bond trees, SAPs, directed bond animals. Prior art for F24.",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "S20",
+      "year": 2000,
+      "authors": "A. J. Guttmann",
+      "title": "Indicators of solvability for lattice models",
+      "venue": "Discrete Math. 217, 167–189 (2000)",
+      "url": "https://doi.org/10.1016/S0012-365X(99)00262-9",
+      "inspection": "full text (PDF supplied by the user)",
+      "note": "Section 10 reports Jensen's anisotropic DP H_1-H_23 (in preparation) with a build-up of denominator zeros; no details or proof. Prior art for F23 and F24.",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "S21",
+      "year": 1996,
+      "authors": "A. J. Guttmann and I. G. Enting",
+      "title": "Solvability of some statistical mechanical systems",
+      "venue": "Phys. Rev. Lett. 76, 344–347 (1996)",
+      "url": "https://doi.org/10.1103/PhysRevLett.76.344",
+      "inspection": "abstract only (paywalled)",
+      "note": "Introduces the anisotropic denominator test; abstract covers Ising susceptibility, SAWs, polygons and directed animals, not DP.",
+      "accessed": "2026-11-30"
+    },
+    {
       "id": "M01",
       "year": 1989,
       "authors": "Anthony J. Guttmann",

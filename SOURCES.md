@@ -148,6 +148,30 @@ E. Domany and W. Kinzel. 1984. Phys. Rev. Lett. 53, 311 (1984).
 
 Domany-Kinzel cellular automaton, which contains bond DP via W(0|l,r) = (1-p)^(l+r) and the exactly solvable compact-DP line. Basis of the simple transfer matrix used for M0 checks.
 
+### S19 The analytic structure of lattice models — why can't we solve most models?
+
+Anthony J. Guttmann. 2005. Pramana 64, 829–846.
+
+[Link](https://www.ias.ac.in/describe/article/pram/064/06/0829-0846). Inspection: full text (PDF supplied by the user).
+
+Review of the anisotropic denominator test and Rechnitzer's haruspicy proofs. It lists two-dimensional DP among the unsolved problems and conjectures it is not D-finite, without computing anything for it. Its proved cases are bond animals, bond trees, self-avoiding polygons and directed bond animals. It states the accumulation-point criterion as a theorem of Bousquet-Mélou. Prior art for F24.
+
+### S20 Indicators of solvability for lattice models
+
+A. J. Guttmann. 2000. Discrete Math. 217, 167–189.
+
+[Link](https://doi.org/10.1016/S0012-365X(99)00262-9). Inspection: full text (PDF supplied by the user).
+
+The anisotropic denominator test applied to the Ising susceptibility, staircase and three-choice polygons, hexagonal directed animals, self-avoiding walks and polygons, the eight-vertex model and the 3D Ising model. §10 reports Jensen's anisotropic DP coefficients H₁–H₂₃ ("in preparation") with a build-up of denominator zeros, but gives no details and no proof. §1 argues that dense poles exclude algebraic, D-finite and CDA functions. Prior art for F23 and F24.
+
+### S21 Solvability of some statistical mechanical systems
+
+A. J. Guttmann and I. G. Enting. 1996. Phys. Rev. Lett. 76, 344–347.
+
+[Link](https://doi.org/10.1103/PhysRevLett.76.344). Inspection: abstract only (paywalled).
+
+Introduces the anisotropic denominator test. The abstract reports numerical evidence that the 2D Ising susceptibility, self-avoiding walks and polygons, and directed animals are unsolvable. DP is not mentioned in the abstract.
+
 ## Enumeration, series-analysis and guessing methods
 
 ### M01 Asymptotic analysis of power-series expansions

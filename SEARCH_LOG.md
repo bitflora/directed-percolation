@@ -74,6 +74,8 @@ This is a broad map, not a systematic review with a complete denominator. That n
 - **Paywalled papers.** Several journal versions are paywalled. Where an arXiv version exists, it is linked.
 - **Formatting.** The pdftotext extraction of S01 lost the pictorial symbols in figure 3 and equation 12, so the update rules must be re-derived (RESEARCH_PLAN M0).
 
+- **Guttmann–Enting solvability papers (F24 prior art, November 30, 2026).** PRL 76, 344 (1996): APS subscription only, no arXiv version found. Discrete Math. 217, 167 (2000): free on ScienceDirect, but behind a CAPTCHA. Pramana 64, 829 (2005): open PDF at ias.ac.in, but the host refuses automated fetches and serves the PDF as a download. At first only abstracts could be read. The user then supplied the 2000 and 2005 PDFs (kept out of git), and both were read in full (S19, S20). The 2000 paper reports Jensen's unpublished anisotropic DP coefficients H₁–H₂₃ (§10).
+
 ## Remaining checks before writing a paper
 
 1. Read N04 and N05 (Knežević, 2016 and 2020) in full for their p_c and ν⊥ precision. These are the most recent dedicated 1+1 estimates.
@@ -82,3 +84,4 @@ This is a broad map, not a systematic review with a complete denominator. That n
 4. Verify the five DOIs left unverified (S05, S10, S13, T01, T02) and the S03 table values, which came from a summary.
 5. Confirm via Google Scholar, ADS and arXiv full-text search that no square-lattice DP series beyond 171 terms appeared in a venue Semantic Scholar does not index, such as theses or conference proceedings.
 6. Check the 2016 "Semi-directed percolation in two dimensions" and the 2022 "Direct measurement of correlation length in one-dimensional contact process", both from the citation sweep, for any new 1+1 estimates.
+7. Read the full text of Guttmann–Enting 1996 (S21), and find whether Jensen and Guttmann's anisotropic DP H₁–H₂₃ ("in preparation" in S20) was ever published (F24 novelty).
