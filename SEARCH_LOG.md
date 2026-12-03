@@ -84,4 +84,4 @@ This is a broad map, not a systematic review with a complete denominator. That n
 4. Verify the five DOIs left unverified (S05, S10, S13, T01, T02) and the S03 table values, which came from a summary.
 5. Confirm via Google Scholar, ADS and arXiv full-text search that no square-lattice DP series beyond 171 terms appeared in a venue Semantic Scholar does not index, such as theses or conference proceedings.
 6. Check the 2016 "Semi-directed percolation in two dimensions" and the 2022 "Direct measurement of correlation length in one-dimensional contact process", both from the citation sweep, for any new 1+1 estimates.
-7. Read the full text of Guttmann–Enting 1996 (S21), and find whether Jensen and Guttmann's anisotropic DP H₁–H₂₃ ("in preparation" in S20) was ever published (F24 novelty).
+7. Find whether Jensen and Guttmann's anisotropic DP H₁–H₂₃ ("in preparation" in S20) was ever published (F24 novelty).

@@ -168,9 +168,9 @@ The anisotropic denominator test applied to the Ising susceptibility, staircase 
 
 A. J. Guttmann and I. G. Enting. 1996. Phys. Rev. Lett. 76, 344–347.
 
-[Link](https://doi.org/10.1103/PhysRevLett.76.344). Inspection: abstract only (paywalled).
+[Link](https://doi.org/10.1103/PhysRevLett.76.344). Inspection: full text (PDF supplied by the user, articles/).
 
-Introduces the anisotropic denominator test. The abstract reports numerical evidence that the 2D Ising susceptibility, self-avoiding walks and polygons, and directed animals are unsolvable. DP is not mentioned in the abstract.
+Introduces the anisotropic denominator test, with numerical evidence that the 2D Ising susceptibility, self-avoiding walks and polygons and directed animals are unsolvable. For the Ising susceptibility it links the first appearance of each new root of unity to the first contribution of a new particle term. On DP it gives no results: it lists DP as unsolved, says the method applies to it (Guttmann and Jensen, to be published), and thanks Jensen for preliminary anisotropic DP results.
 
 ## Enumeration, series-analysis and guessing methods
 

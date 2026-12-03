@@ -229,9 +229,9 @@
       "title": "Solvability of some statistical mechanical systems",
       "venue": "Phys. Rev. Lett. 76, 344–347 (1996)",
       "url": "https://doi.org/10.1103/PhysRevLett.76.344",
-      "inspection": "abstract only (paywalled)",
-      "note": "Introduces the anisotropic denominator test; abstract covers Ising susceptibility, SAWs, polygons and directed animals, not DP.",
-      "accessed": "2026-11-30"
+      "inspection": "full text (PDF supplied by the user)",
+      "note": "Introduces the anisotropic denominator test. No DP results: lists DP as unsolved, says the method applies (Guttmann and Jensen, to be published), thanks Jensen for preliminary anisotropic DP results.",
+      "accessed": "2026-12-03"
     },
     {
       "id": "M01",
