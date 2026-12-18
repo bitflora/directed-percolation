@@ -1,0 +1,35 @@
+d=2: formula equals walk recursion for L <= 16: True
+d=3: formula equals walk recursion for L <= 16: True
+d=4: formula equals walk recursion for L <= 16: True
+d=5: formula equals walk recursion for L <= 16: True
+d=6: formula equals walk recursion for L <= 11: True
+d=7: formula equals walk recursion for L <= 11: True
+d=8: formula equals walk recursion for L <= 11: True
+d=9: formula equals walk recursion for L <= 11: True
+d=3: signs by r = +-- (predicted +--), min |S_d(r)| / (2 g(1/2)) = 0.492188, sin(pi/2d) = 0.500000
+d=5: signs by r = +-++- (predicted +-++-), min |S_d(r)| / (2 g(1/2)) = 0.309017, sin(pi/2d) = 0.309017
+d=7: signs by r = +-+--+- (predicted +-+--+-), min |S_d(r)| / (2 g(1/2)) = 0.222521, sin(pi/2d) = 0.222521
+d=9: signs by r = +-+-++-+- (predicted +-+-++-+-), min |S_d(r)| / (2 g(1/2)) = 0.173648, sin(pi/2d) = 0.173648
+d=51: signs by r = +-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+-+-+-+- (predicted +-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+-+-+-+-), min |S_d(r)| / (2 g(1/2)) = 0.030795, sin(pi/2d) = 0.030795
+d=101: signs by r = +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+- (predicted +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-), min |S_d(r)| / (2 g(1/2)) = 0.015552, sin(pi/2d) = 0.015552
+d=3 L=300 (L mod d = 0): sign +, N L^((d^2-1)/2) / d^L / S_d = 15.4741
+d=3 L=301 (L mod d = 1): sign -, N L^((d^2-1)/2) / d^L / S_d = 15.4823
+d=3 L=302 (L mod d = 2): sign -, N L^((d^2-1)/2) / d^L / S_d = 15.5029
+d=3 L=600 (L mod d = 0): sign +, N L^((d^2-1)/2) / d^L / S_d = 15.1715
+d=3 L=601 (L mod d = 1): sign -, N L^((d^2-1)/2) / d^L / S_d = 15.1791
+d=3 L=602 (L mod d = 2): sign -, N L^((d^2-1)/2) / d^L / S_d = 15.1839
+d=5 L=100 (L mod d = 0): sign +, N L^((d^2-1)/2) / d^L / S_d = 2.32101e+10
+d=5 L=101 (L mod d = 1): sign -, N L^((d^2-1)/2) / d^L / S_d = 4.96279e+10
+d=5 L=102 (L mod d = 2): sign +, N L^((d^2-1)/2) / d^L / S_d = 1.43395e+11
+d=5 L=103 (L mod d = 3): sign -, N L^((d^2-1)/2) / d^L / S_d = -1.10802e+11
+d=5 L=104 (L mod d = 4): sign +, N L^((d^2-1)/2) / d^L / S_d = -1.61608e+10
+d=5 L=150 (L mod d = 0): sign -, N L^((d^2-1)/2) / d^L / S_d = -3.7644e+10
+d=5 L=151 (L mod d = 1): sign +, N L^((d^2-1)/2) / d^L / S_d = -3.82283e+10
+d=5 L=152 (L mod d = 2): sign -, N L^((d^2-1)/2) / d^L / S_d = -4.43009e+10
+d=5 L=153 (L mod d = 3): sign -, N L^((d^2-1)/2) / d^L / S_d = -2.58768e+10
+d=5 L=154 (L mod d = 4): sign +, N L^((d^2-1)/2) / d^L / S_d = -3.28846e+10
+d=5 L=200 (L mod d = 0): sign -, N L^((d^2-1)/2) / d^L / S_d = -7.84773e+09
+d=5 L=201 (L mod d = 1): sign +, N L^((d^2-1)/2) / d^L / S_d = -2.38579e+10
+d=5 L=202 (L mod d = 2): sign -, N L^((d^2-1)/2) / d^L / S_d = -7.6552e+10
+d=5 L=203 (L mod d = 3): sign +, N L^((d^2-1)/2) / d^L / S_d = 6.30534e+10
+d=5 L=204 (L mod d = 4): sign -, N L^((d^2-1)/2) / d^L / S_d = 1.04218e+10

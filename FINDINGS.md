@@ -30,6 +30,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Haruspicy (M6, F23).** The ring route (F9) costs about ×30 per site, and ring poles cannot carry Rechnitzer's argument anyway. The anisotropic coefficients Hₙ(p) = [qⁿ] S(p, q) can. They are exactly rational with cyclotomic denominators, here computed to n = 20, and a new factor Ψ_k enters at every even n = 2k − 2, the same index as for directed bond animals. F24 proves that this persists for every k.
 - **Theorem (M6, F24).** The anisotropic DP mean cluster size S(p, q) is not D-finite in q, nor in p. The proof uses the path-union expansion. Each strand must be both created and absorbed, so Ψ_k first appears at n = 2k − 2. There a single "diamond" graph carries the pole, so nothing can cancel, and Rechnitzer's accumulation criterion applies. The engine confirms the diamond residue for k ≤ 9. The isotropic S(p) remains open. Prior art: Jensen computed the same H₁–H₂₃ and observed the build-up (Guttmann 2000), and a 2005 review only conjectures the DP case. The proof appears to be new.
 - **Denominator multiplicities (M6, F25).** The full multiplicity n + 3 − 2d of Ψ_d in Hₙ comes only from "plateau" graphs, which stay at width d between the diamond's rise and fall. Their contribution is explicit, and the bound is attained exactly when a signed count N_d(L) of exclusion-walk moves is nonzero. For even d every term has the same sign, so F23's denominator formula is proved for all even d. For odd d the count oscillates in sign; it is nonzero for every L computed (to 300 for d = 3), but a proof is open and the formula could fail at some large n. Checked against Hₙ to n = 18.
+- **Walk formula (M6, F26).** The plateau walks are free fermions after a gauge transformation. N_d(L) is an SU(d) matrix integral, and exactly a signed sum over Young diagrams of f^μ times a GL(d − 1) dimension. For odd d the central elements of SU(d) give N_d(L) ~ K_d L^(−(d²−1)/2) d^L S_d(L mod d), and S_d(r) is proved never zero, with sign (−1)^r sign cos(πr/d). So for each odd d, N_d(L) ≠ 0 at large L (Laplace step not yet rigorous). This is confirmed for d = 3 to L = 602 and for d = 5 from L = 400 to L = 604. A finite window, long for d ≥ 5, remains open.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -1020,3 +1021,38 @@ Here W_{d,L}(p) = Σ (−1)^(rungs) p^(d·rungs + (d−1)·shifts), summed over 
 **Numerical confirmation** ([analysis/aniso_multiplicity.py](analysis/aniso_multiplicity.py); [results/analysis/aniso_multiplicity18.txt](results/analysis/aniso_multiplicity18.txt)). For every n ≤ 18, every d ≥ 2 with L ≥ 0, and both 28-bit primes (162 pairs), Hₙ − T_{n,d} has Ψ_d with multiplicity strictly below the bound. Hₙ attains the bound exactly where N_d(L) ≠ 0, which is everywhere in range. This tests the explicit form of T_{n,d}, not just its leading coefficient. The run takes about 3 min on 10 workers.
 
 **Verdict.** F23's denominator formula, den Hₙ = Π_{d ≤ ⌊n/2⌋+1} Ψ_d^(n+3−2d), is now proved for every even d. For odd d ≥ 3 it is equivalent to N_d(L) ≠ 0, an explicit signed walk count. That count is nonzero wherever it has been computed, but it changes sign and comes close to zero, so the equality for odd d could fail at some large n. F24's non-D-finiteness theorem does not depend on any of this.
+
+## F26. An exact formula for the plateau walk count, and why odd d oscillates (M6)
+
+**Question.** F25 reduced the odd-d case of F23's denominator formula to N_d(L) ≠ 0. Is the walk model solvable, and does an exact form settle the sign?
+
+**Exact formula** ([analysis/walk_formula.py](analysis/walk_formula.py); [results/analysis/walk_formula.txt](results/analysis/walk_formula.txt)):
+
+  N_d(L) = Σ_{μ ⊢ L, ℓ(μ) ≤ d} (−1)^(L − d·μ_d) · f^μ · dim_GL(d−1)(μ₁ − μ_d, …, μ_{d−1} − μ_d),
+
+where f^μ is the number of standard Young tableaux of shape μ and dim_GL(d−1) is the Weyl dimension. It equals the walk recursion for d ≤ 9 (L ≤ 16 for d ≤ 5, L ≤ 11 above).
+
+*Derivation.* Each step is checked numerically, and the derivation is not yet written out rigorously.
+1. **Bethe ansatz.** The rung rule is the free hopping equation with the boundary condition P(…, y, y, …) = −P(…, y, y + 1, …). Plane waves Σ_σ A_σ Π w_{σ(i)}^{x_i} satisfy it with A_σ = sgn σ Π_i (1 + w_{σ(i)})^(−i), since the two-body factor −(1 + w_b)/(1 + w_a) factorises. So the model is free fermions after a gauge transformation, and its propagator is P_L(x | y) = Σ_{k₁+⋯+k_d = L} (L; k) det[C(j − i, y_j + k_j − x_i)]. This matches the walk recursion for d = 2, 3 and L ≤ 7.
+2. **SU(d).** Summing over the end interval imposes Π w_j = 1. Symmetrising turns the Vandermonde factor into |Δ|², and the Weyl integration formula gives N_d(L) = ∫_{SU(d)} (tr U)^L det(1 + U⁻¹)^(−(d−1)) dU, with the determinant expanded in powers of U⁻¹.
+3. **Schur functions.** Expand (tr U)^L = Σ f^μ s_μ(U), and det(1 + U⁻¹)^(−(d−1)) by the dual Cauchy identity, Σ_λ (−1)^|λ| s_λ(1^(d−1)) s_λ(U⁻¹). By orthogonality on SU(d), μ pairs only with μ minus its full columns. That gives the formula.
+
+**Consequences.**
+- **Even d.** (−1)^(d·μ_d) = 1, so every term has sign (−1)^L. This is a second proof of F25's corollary. For d = 2 it gives N₂(L) = (−1)^L × (number of tableaux with at most two rows) = (−1)^L C(L, ⌊L/2⌋).
+- **Odd d.** N_d(L) = (−1)^L Σ_μ (−1)^(μ_d) f^μ dim(μ̄). Shapes with an odd number of full columns enter with the opposite sign. This is the cancellation F25 saw, now as an explicit alternating sum.
+
+**Asymptotics for odd d.** |tr U| reaches its maximum d only at the centre ω^k·I of SU(d), with ω = e^(2πi/d). For odd d the weight det(1 + U⁻¹)^(−(d−1)) is analytic there, so the Laplace method gives
+
+  N_d(L) ~ K_d · L^(−(d²−1)/2) · d^L · S_d(L mod d),  S_d(r) = Σ_k ω^(kr) (1 + ω^(−k))^(−d(d−1)),
+
+where K_d > 0 is the same for every central element.
+- **S_d(r) is never zero, with a closed-form sign. This step is proved.** For odd d, d(d − 1) is even and (d − 1)k is even, so every term is real and positive up to the cosine: S_d(r) = Σ_k cos(2πkr/d) |2 cos(πk/d)|^(−d(d−1)). The pair k = (d ± 1)/2 contributes 2g·(−1)^r cos(πr/d), with g = (2 sin(π/2d))^(−d(d−1)) and |cos(πr/d)| ≥ sin(π/2d) ≥ 1/d. Every other term is at most g·2^(−d(d−1)) in size, because sin(3x)/sin x = 3 − 4 sin²x ≥ 2 for x ≤ π/6. There are d − 2 of them, and (d − 2)·2^(−d(d−1)) < 2/d. So sign S_d(r) = (−1)^r sign cos(πr/d). The check runs over odd d ≤ 101 (for example d = 3: + − −; d = 5: + − + + −).
+- **Checked for d = 3.** N₃(L)·L⁴/3^L/S₃(L mod 3) = 15.47, 15.48 and 15.50 at L = 300–302, and 15.17, 15.18 and 15.18 at L = 600–602. Every residue class gives the same constant, and the signs follow (+, −, −) by L mod 3.
+- **d = 5 converges slowly.** At L = 150–300 the signs do not yet follow S₅. From L = 400 on, all five residues carry S₅'s signs (+ − + + −), and the normalised ratios close in: 1.7–7.4 × 10⁹ at L = 400–404, then 2.0–2.5 × 10⁹ at L = 600–604 ([results/analysis/walk_formula_d5.txt](results/analysis/walk_formula_d5.txt)).
+
+**Why the window is long, and where zeros could hide.** The weight is singular where U has an eigenvalue −1, and that set gets close to the maximum of |tr U|: about √5 ≈ 2.236 for d = 3 and about 4.76 for d = 5 (random search), against d − 1 = 2 and 4. Those regions give oscillating contributions growing like (d − O(1/d))^L. They hold out against the central term d^L·L^(−(d²−1)/2) until L ≈ 60 for d = 3 but past L ≈ 400 for d = 5. The near-misses of F25 (d = 5, L = 88) lie in this window.
+
+**Status.**
+- *Proved:* the exact formula (modulo writing out steps 1–3); the even-d case a second time; S_d(r) ≠ 0 with its sign for every odd d.
+- *Asymptotic, rigour not written:* for each odd d, N_d(L) ≠ 0 for all L ≥ L₀(d). This needs the Laplace step with error control around the singular set, where the weight is a distribution (poles of order d − 1 in each eigenvalue at −1) and has to be handled after shifting the contour to |v| > 1.
+- *Open:* the finite window L < L₀(d) for each odd d ≥ 3, and an effective L₀(d). For d = 3 the asymptotic regime is reached by L ≈ 100 and N₃ is nonzero through L = 300 (F25), so an explicit error bound would close d = 3. For d ≥ 5 the window is long and grows with d. A uniform proof needs a different idea, or the conjecture is false at some large n.

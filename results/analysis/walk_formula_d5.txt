@@ -1,0 +1,15 @@
+d=5 L=300 (L mod d = 0): sign +, N L^((d^2-1)/2) / d^L / S_d = 7.62765e+09
+d=5 L=301 (L mod d = 1): sign -, N L^((d^2-1)/2) / d^L / S_d = 3.38141e+09
+d=5 L=302 (L mod d = 2): sign -, N L^((d^2-1)/2) / d^L / S_d = -9.99384e+09
+d=5 L=303 (L mod d = 3): sign +, N L^((d^2-1)/2) / d^L / S_d = 2.48274e+10
+d=5 L=304 (L mod d = 4): sign -, N L^((d^2-1)/2) / d^L / S_d = 1.15426e+10
+d=5 L=400 (L mod d = 0): sign +, N L^((d^2-1)/2) / d^L / S_d = 4.60693e+09
+d=5 L=401 (L mod d = 1): sign -, N L^((d^2-1)/2) / d^L / S_d = 3.88764e+09
+d=5 L=402 (L mod d = 2): sign +, N L^((d^2-1)/2) / d^L / S_d = 1.66366e+09
+d=5 L=403 (L mod d = 3): sign +, N L^((d^2-1)/2) / d^L / S_d = 7.38108e+09
+d=5 L=404 (L mod d = 4): sign -, N L^((d^2-1)/2) / d^L / S_d = 5.17152e+09
+d=5 L=600 (L mod d = 0): sign +, N L^((d^2-1)/2) / d^L / S_d = 2.27105e+09
+d=5 L=601 (L mod d = 1): sign -, N L^((d^2-1)/2) / d^L / S_d = 2.20039e+09
+d=5 L=602 (L mod d = 2): sign +, N L^((d^2-1)/2) / d^L / S_d = 1.98477e+09
+d=5 L=603 (L mod d = 3): sign +, N L^((d^2-1)/2) / d^L / S_d = 2.531e+09
+d=5 L=604 (L mod d = 4): sign -, N L^((d^2-1)/2) / d^L / S_d = 2.31605e+09
