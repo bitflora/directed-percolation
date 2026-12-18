@@ -29,6 +29,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **No small equation (M6, F22).** None of the bond (220 terms), site (190) or wall (130) series satisfies a linear ODE, an algebraic equation or a polynomial ODE within boxes of up to 211, 181 and 121 unknowns. Every order–degree shape was tested modulo two 62-bit primes, and the tool finds planted D-finite, algebraic and Riccati relations at the same length. As in F6, this is a bounded exclusion, not a proof of non-D-finiteness.
 - **Haruspicy (M6, F23).** The ring route (F9) costs about ×30 per site, and ring poles cannot carry Rechnitzer's argument anyway. The anisotropic coefficients Hₙ(p) = [qⁿ] S(p, q) can. They are exactly rational with cyclotomic denominators, here computed to n = 20, and a new factor Ψ_k enters at every even n = 2k − 2, the same index as for directed bond animals. F24 proves that this persists for every k.
 - **Theorem (M6, F24).** The anisotropic DP mean cluster size S(p, q) is not D-finite in q, nor in p. The proof uses the path-union expansion. Each strand must be both created and absorbed, so Ψ_k first appears at n = 2k − 2. There a single "diamond" graph carries the pole, so nothing can cancel, and Rechnitzer's accumulation criterion applies. The engine confirms the diamond residue for k ≤ 9. The isotropic S(p) remains open. Prior art: Jensen computed the same H₁–H₂₃ and observed the build-up (Guttmann 2000), and a 2005 review only conjectures the DP case. The proof appears to be new.
+- **Denominator multiplicities (M6, F25).** The full multiplicity n + 3 − 2d of Ψ_d in Hₙ comes only from "plateau" graphs, which stay at width d between the diamond's rise and fall. Their contribution is explicit, and the bound is attained exactly when a signed count N_d(L) of exclusion-walk moves is nonzero. For even d every term has the same sign, so F23's denominator formula is proved for all even d. For odd d the count oscillates in sign; it is nonzero for every L computed (to 300 for d = 3), but a proof is open and the formula could fail at some large n. Checked against Hₙ to n = 18.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -961,7 +962,7 @@ So exactly one G′ (the "diamond") has a slice divisible by k. Its slices are 1
 - H_{2k−2} − Δ_k, with Δ_k the diamond term, has no Ψ_k left, so the diamond alone carries the whole pole;
 - every multiplicity respects the bound n + 3 − 2d.
 
-F23's data (n ≤ 20) show the bound is attained for every d. That equality is proved here only at its first instance, d = k, n = 2k − 2; in general it remains a conjecture.
+F23's data (n ≤ 20) show the bound is attained for every d. That equality is proved here only at its first instance, d = k, n = 2k − 2. F25 proves it for every even d and reduces odd d to the non-vanishing of an explicit signed walk count.
 
 **Why it is easier than for directed animals.** In the Domany–Kinzel transfer matrix the bound is weaker: Ψ_k could appear from H_{k−1} on, and F23's data show heavy cancellation. In the path-union picture, every graph must reconverge to a single sink. That forces each extra strand to be paid for twice, and at the threshold n = 2k − 2 it leaves a single extremal graph, so nothing can cancel. Rechnitzer's proof for directed bond animals needs a more delicate non-cancellation argument (S16, Theorem 6).
 
@@ -978,3 +979,44 @@ F23's data (n ≤ 20) show the bound is attained for every d. That equality is p
   - **No Ising-type inversion relation.** S20 and S21 obtain the Ising free energy from an inversion relation (H_n(1/x) = ±x^a H_n(x), seen as palindromic numerators) together with the x ↔ y symmetry. None of the DP numerators for n = 2–12 is palindromic or antipalindromic, and their coefficients change sign, unlike the Ising ones. So DP has no relation of that simple form, and the inversion route to an implicit solution is closed.
   - **Still open:** whether Jensen's H₁–H₂₃ ever appeared.
 - The proof is new here and has not been checked by anyone else. The step most worth an independent reading is the use of S16 Theorem 5 for a series in q whose coefficients are rational in p.
+
+## F25. When the denominator bound is attained: proved for even d, and a counting problem for odd d (M6)
+
+**Question.** F24 proves that the multiplicity of Ψ_d in den Hₙ is at most n + 3 − 2d. It proves equality only at d = k, n = 2k − 2. F23's data show equality for every d and n ≤ 20. Does it hold in general?
+
+**Theorem.** Let d ≥ 2, n ≥ 2d − 2 and L = n − 2d + 2. Then
+
+  Hₙ(p) = T_{n,d}(p) + (terms in which Ψ_d has multiplicity at most n + 2 − 2d),
+
+  T_{n,d}(p) = (−1)^(d−1) p^(d(d−1)) W_{d,L}(p) / ((1 − p^d)^(L+1) Π_{j<d} (1 − p^j)²).
+
+Here W_{d,L}(p) = Σ (−1)^(rungs) p^(d·rungs + (d−1)·shifts), summed over the *plateau walks* defined below. So Ψ_d attains the bound n + 3 − 2d in Hₙ if and only if the integer N_d(L) = W_{d,L}(1) is nonzero.
+
+*Plateau walks.* Put d particles on ℤ at positions 0, 1, …, d − 1, at most one per site. At each of L steps choose one particle. If its right-hand site is free, it hops there: a **shift**, weight +1. If that site is occupied, nothing moves: a **rung**, weight −1. N_d(L) is the total weight of the walks that end on an interval {s, …, s + d − 1}.
+
+**Proof.** We use F24's notation: plain-free graphs G′, slices j_i, and a and b, the first and last slices with j_i ≥ d.
+- *Only plateau graphs reach the bound.* Ψ_d comes only from slices with d | j_i. F24's count gives at most n + 3 − 2d of them, all in [a, b]. Equality forces a tight budget: d − 1 diagonal bonds before a, d − 1 after b, and exactly one in each of the L = b − a layers between. In those layers |Δj| ≤ 1 and j ≥ d. Since every one of the L + 1 slices must be divisible by d, and the multiples of d next to d (0 and 2d) cannot be reached in one step, every slice in [a, b] has width exactly d.
+- *Rise and fall.* By F24, the tight rise from {0} gives V_a = {0, …, d − 1}. The tight fall ends at a single sink only from an interval, and from an interval it is unique.
+- *Plateau layers.* A layer with one diagonal bond and j_t = j_{t+1} = d has s_t ≥ d − 1 straight bonds. With s_t = d, every strand continues and the diagonal c → c + 1 must land on an occupied column. That vertex then has two incoming bonds: a rung, weight p^d q, sign −1. With s_t = d − 1, one strand c leaves by its diagonal alone and c + 1 must be empty, or the width would drop: a shift, weight p^(d−1) q, sign +1. Strands cannot cross, so these are the particle moves above. V_b must be an interval.
+- *Weights.* The rising layers contribute p^(1+⋯+(d−1)) qᵈ⁻¹. The falling layers contribute (−1)^(d−1) p^(1+⋯+(d−1)) qᵈ⁻¹. The 2(d − 1) slices of width below d give Π_{j<d}(1 − p^j)^(−2), and the L + 1 plateau slices give (1 − p^d)^(−(L+1)). Summing over plateau walks gives T_{n,d}. Every other G′ has at most n + 2 − 2d slices divisible by d.
+- *At a primitive d-th root ζ.* A walk ending at {s, …, s + d − 1} moves each particle s times, so it has sd shifts. Its exponent d·rungs + (d − 1)sd is ≡ 0 (mod d), so W_{d,L}(ζ) = W_{d,L}(1) = N_d(L). The other factors of T are finite and nonzero at ζ. ∎
+
+**Corollary (even d).** The shift count sd is even, so every plateau walk has sign (−1)^L. The walk made only of rungs has total weight (−(d − 1))^L, so |N_d(L)| ≥ (d − 1)^L > 0. **For every even d and every n ≥ 2d − 2, Ψ_d has exactly the multiplicity n + 3 − 2d in Hₙ.** For d = 2 the gap between the two particles performs a ±1 walk on ℕ with a loop of weight −1 at 0, so N₂(L) = (−1)^L C(L, ⌊L/2⌋).
+
+**Odd d: reduced, not proved.** Here sd has the parity of s, so walks with an odd number of shift cycles carry the opposite sign, and the sum genuinely cancels ([results/analysis/aniso_walks.txt](results/analysis/aniso_walks.txt)):
+
+| d | L checked | zeros | sign changes against (−1)^L | min \|N_d(L)\| / (d − 1)^L | largest 2-adic valuation |
+| --- | --- | --- | --- | --- | --- |
+| 3 | ≤ 300 | none | 149 | 0.0098 | 8 |
+| 5 | ≤ 120 | none | 52 | 0.0013 | 8 |
+| 7 | ≤ 60 | none | 12 | 0.0010 | 6 |
+| 9 | ≤ 36 | none | 0 so far | 0.95 | 24 |
+
+- N₃ runs 1, −2, 4, −7, 10, −9, −3, 31, −56, 5, 247, −675, …; N₅ ≈ (−4)^L until L ≈ 80, and then N₅/(−4)^L oscillates through 0.026 at L = 88.
+- For every odd d the walks that leave the interval eventually outgrow the rung-only walk and N_d(L) oscillates in sign. No fixed-sign argument works, and neither does a 2-adic one, since the valuation is unbounded.
+- Whether N_d(L) is ever exactly zero is a Skolem-type question for an explicit integer sequence. A zero at (d, L) would make the multiplicity fall short of the bound at n = 2d − 2 + L. Near misses such as d = 5, L = 88 (n = 96) lie far beyond any computed Hₙ. The conjecture is now this statement and nothing more.
+- *Untested route.* The particle model looks integrable: the rung rule is the boundary condition P(…, y, y, …) = −P(…, y, y + 1, …), and its two-body factor −(1 + w₂)/(1 + w₁) factorises, which suggests a free-fermion (determinant) formula for N_d(L). This has not been checked.
+
+**Numerical confirmation** ([analysis/aniso_multiplicity.py](analysis/aniso_multiplicity.py); [results/analysis/aniso_multiplicity18.txt](results/analysis/aniso_multiplicity18.txt)). For every n ≤ 18, every d ≥ 2 with L ≥ 0, and both 28-bit primes (162 pairs), Hₙ − T_{n,d} has Ψ_d with multiplicity strictly below the bound. Hₙ attains the bound exactly where N_d(L) ≠ 0, which is everywhere in range. This tests the explicit form of T_{n,d}, not just its leading coefficient. The run takes about 3 min on 10 workers.
+
+**Verdict.** F23's denominator formula, den Hₙ = Π_{d ≤ ⌊n/2⌋+1} Ψ_d^(n+3−2d), is now proved for every even d. For odd d ≥ 3 it is equivalent to N_d(L) ≠ 0, an explicit signed walk count. That count is nonzero wherever it has been computed, but it changes sign and comes close to zero, so the equality for odd d could fail at some large n. F24's non-D-finiteness theorem does not depend on any of this.
