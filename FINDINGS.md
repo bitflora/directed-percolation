@@ -31,6 +31,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Theorem (M6, F24).** The anisotropic DP mean cluster size S(p, q) is not D-finite in q, nor in p. The proof uses the path-union expansion. Each strand must be both created and absorbed, so Ψ_k first appears at n = 2k − 2. There a single "diamond" graph carries the pole, so nothing can cancel, and Rechnitzer's accumulation criterion applies. The engine confirms the diamond residue for k ≤ 9. The isotropic S(p) remains open. Prior art: Jensen computed the same H₁–H₂₃ and observed the build-up (Guttmann 2000), and a 2005 review only conjectures the DP case. The proof appears to be new.
 - **Denominator multiplicities (M6, F25).** The full multiplicity n + 3 − 2d of Ψ_d in Hₙ comes only from "plateau" graphs, which stay at width d between the diamond's rise and fall. Their contribution is explicit, and the bound is attained exactly when a signed count N_d(L) of exclusion-walk moves is nonzero. For even d every term has the same sign, so F23's denominator formula is proved for all even d. For odd d the count oscillates in sign; it is nonzero for every L computed (to 300 for d = 3), but a proof is open and the formula could fail at some large n. Checked against Hₙ to n = 18.
 - **Walk formula (M6, F26).** The plateau walks are free fermions after a gauge transformation. N_d(L) is an SU(d) matrix integral, and exactly a signed sum over Young diagrams of f^μ times a GL(d − 1) dimension. For odd d the central elements of SU(d) give N_d(L) ~ K_d L^(−(d²−1)/2) d^L S_d(L mod d), and S_d(r) is proved never zero, with sign (−1)^r sign cos(πr/d). So for each odd d, N_d(L) ≠ 0 at large L (Laplace step not yet rigorous). This is confirmed for d = 3 to L = 602 and for d = 5 from L = 400 to L = 604. A finite window, long for d ≥ 5, remains open.
+- **d = 3 (M6, F27).** N₃(L) satisfies a guessed order-6 recurrence, exact for L ≤ 394. Its characteristic roots are 3ω^k (the SU(3) centre), −1 ± 2i (modulus √5, the singular set) and −1. Run forward, N₃(L) ≠ 0 for every L ≤ 4000. A proof needs the recurrence certified and effective asymptotics, which needs SageMath/ore_algebra or Mathematica.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -1056,3 +1057,24 @@ where K_d > 0 is the same for every central element.
 - *Proved:* the exact formula (modulo writing out steps 1–3); the even-d case a second time; S_d(r) ≠ 0 with its sign for every odd d.
 - *Asymptotic, rigour not written:* for each odd d, N_d(L) ≠ 0 for all L ≥ L₀(d). This needs the Laplace step with error control around the singular set, where the weight is a distribution (poles of order d − 1 in each eigenvalue at −1) and has to be handled after shifting the contour to |v| > 1.
 - *Open:* the finite window L < L₀(d) for each odd d ≥ 3, and an effective L₀(d). For d = 3 the asymptotic regime is reached by L ≈ 100 and N₃ is nonzero through L = 300 (F25), so an explicit error bound would close d = 3. For d ≥ 5 the window is long and grows with d. A uniform proof needs a different idea, or the conjecture is false at some large n.
+
+## F27. d = 3: a recurrence for N₃(L), and what a full proof still needs (M6)
+
+**Question.** Can the odd-d gap left by F26 be closed for d = 3, the first case?
+
+**A recurrence** ([analysis/n3_recurrence.py](analysis/n3_recurrence.py); [results/analysis/n3_recurrence.json](results/analysis/n3_recurrence.json), [.txt](results/analysis/n3_recurrence.txt)). N₃(L) satisfies Σ_{i=0}^{6} P_i(L) N₃(L + i) = 0, with deg P_i ≤ 7 and integer coefficients:
+- It was found by a nullspace search modulo a 62-bit prime and is unique up to scale. No recurrence of order below 6 exists within the searched degrees, and the order–degree trade-off is (6, 7), (7, 5), (8, 4), (10, 3).
+- It holds exactly for every L ≤ 394, against the walk recursion. It is **guessed, not proved**.
+- The leading coefficient is P₆(L) = −(L + 7)(L + 8)²(1820L⁴ + 32371L³ + 208742L² + 574569L + 566442), which has no root at L ≥ 0, so the recurrence determines N₃ from its first six values.
+- Run forward exactly to L = 4000, every division is exact and **N₃(L) has no zero for L ≤ 4000**.
+
+**Characteristic roots.** The characteristic polynomial is −1820 (x − 3)(x² + 3x + 9)(x² + 2x + 5)(x + 1), with roots:
+- **3, 3ω, 3ω²**: the three central elements of SU(3), F26's d^L·S₃(L mod 3) term;
+- **−1 ± 2i**, of modulus √5: exactly the maximum of |tr U| on the singular set (eigenvalue −1) that F26 found by random search. These are the oscillating terms that delay the asymptotics;
+- **−1**: (−1)^L is an exact (hypergeometric) solution of the recurrence. It is the only hypergeometric solution with linear-factor certificates.
+
+There is no root at d − 1 = 2, so the rung-only walks (−2)^L are absorbed into the other terms. Small moduli give no shortcut: no modulus below 288 avoids every N₃(L) with L ≤ 4000. The generating function is not algebraic of degree ≤ 8 in G. It is probably D-finite with logarithmic singularities at t = 1/(3ω^k), consistent with the integer exponent −4.
+
+**Status for d = 3.** The structure is completely explained, but the proof is not closed. Two steps remain, and both are standard but need a computer-algebra system that is not installed here (SageMath with ore_algebra, or Mathematica with HolonomicFunctions):
+1. **Certify the recurrence**, by creative telescoping on F26's double sum or on its SU(3) constant-term form.
+2. **Effective asymptotics.** Use rigorous numerical analytic continuation of the D-finite generating function, as in Melczer–Mezzarobba's positivity method, or an explicit Levinson bound on the step-3 system, whose eigenvalues are 27 (three times), 11 ± 2i and −1. Either gives an explicit L₀ with N₃(L) ≠ 0 for L ≥ L₀. The check up to L₀ is then finite, and N₃ is already nonzero to L = 4000.
