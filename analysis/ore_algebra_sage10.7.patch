@@ -1,0 +1,26 @@
+diff --git a/src/ore_algebra/ore_algebra.py b/src/ore_algebra/ore_algebra.py
+index 8c09a2e..11f77d1 100644
+--- a/src/ore_algebra/ore_algebra.py
++++ b/src/ore_algebra/ore_algebra.py
+@@ -1691,7 +1691,7 @@ class OreAlgebra_generic(UniqueRepresentation, Parent):
+             try:
+                 from sage.rings.polynomial.multi_polynomial_libsingular import MPolynomialRing_libsingular
+                 R = self._commutative_ring = MPolynomialRing_libsingular(self.base_ring(), 1, self.variable_names())
+-            except ImportError:
++            except Exception:
+                 pass
+         return R
+ 
+diff --git a/src/ore_algebra/ore_operator_1_1.py b/src/ore_algebra/ore_operator_1_1.py
+index bc240e2..74b4820 100644
+--- a/src/ore_algebra/ore_operator_1_1.py
++++ b/src/ore_algebra/ore_operator_1_1.py
+@@ -305,7 +305,7 @@ class UnivariateOreOperatorOverUnivariateRing(UnivariateOreOperator):
+             if p.degree() == 1:
+                 try:
+                     d = max(d, ZZ(-p[0]/p[1]))
+-                except (TypeError, ValueError):
++                except (TypeError, ValueError, ArithmeticError):
+                     pass
+ 
+         return d

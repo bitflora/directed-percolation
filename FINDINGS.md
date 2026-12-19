@@ -32,6 +32,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Denominator multiplicities (M6, F25).** The full multiplicity n + 3 − 2d of Ψ_d in Hₙ comes only from "plateau" graphs, which stay at width d between the diamond's rise and fall. Their contribution is explicit, and the bound is attained exactly when a signed count N_d(L) of exclusion-walk moves is nonzero. For even d every term has the same sign, so F23's denominator formula is proved for all even d. For odd d the count oscillates in sign; it is nonzero for every L computed (to 300 for d = 3), but a proof is open and the formula could fail at some large n. Checked against Hₙ to n = 18.
 - **Walk formula (M6, F26).** The plateau walks are free fermions after a gauge transformation. N_d(L) is an SU(d) matrix integral, and exactly a signed sum over Young diagrams of f^μ times a GL(d − 1) dimension. For odd d the central elements of SU(d) give N_d(L) ~ K_d L^(−(d²−1)/2) d^L S_d(L mod d), and S_d(r) is proved never zero, with sign (−1)^r sign cos(πr/d). So for each odd d, N_d(L) ≠ 0 at large L (Laplace step not yet rigorous). This is confirmed for d = 3 to L = 602 and for d = 5 from L = 400 to L = 604. A finite window, long for d ≥ 5, remains open.
 - **d = 3 (M6, F27).** N₃(L) satisfies a guessed order-6 recurrence, exact for L ≤ 394. Its characteristic roots are 3ω^k (the SU(3) centre), −1 ± 2i (modulus √5, the singular set) and −1. Run forward, N₃(L) ≠ 0 for every L ≤ 4000. A proof needs the recurrence certified and effective asymptotics, which needs SageMath/ore_algebra or Mathematica.
+- **d = 3 proved (M6, F28).** N₃(L) ≠ 0 for every L, so F23's denominator formula holds for d = 3 as well as every even d. The proof is computer-assisted: creative telescoping on the boundary-free constant-term form proves an order-7 ODE for G(t), which implies F27's order-6 recurrence. That gives exact values to L = 3000, and rigorous singularity analysis covers every L ≥ 200. Open: odd d ≥ 5.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -1078,3 +1079,32 @@ There is no root at d − 1 = 2, so the rung-only walks (−2)^L are absorbed in
 **Status for d = 3.** The structure is completely explained, but the proof is not closed. Two steps remain, and both are standard but need a computer-algebra system that is not installed here (SageMath with ore_algebra, or Mathematica with HolonomicFunctions):
 1. **Certify the recurrence**, by creative telescoping on F26's double sum or on its SU(3) constant-term form.
 2. **Effective asymptotics.** Use rigorous numerical analytic continuation of the D-finite generating function, as in Melczer–Mezzarobba's positivity method, or an explicit Levinson bound on the step-3 system, whose eigenvalues are 27 (three times), 11 ± 2i and −1. Either gives an explicit L₀ with N₃(L) ≠ 0 for L ≥ L₀. The check up to L₀ is then finite, and N₃ is already nonzero to L = 4000.
+
+## F28. Proof for d = 3: N₃(L) ≠ 0 for every L (M6)
+
+**Theorem.** N₃(L) ≠ 0 for every L ≥ 0. For L ≥ 200 its sign is +, −, − according to L mod 3. Hence, by F25, Ψ₃ has exactly the multiplicity n + 3 − 2·3 = n − 3 in den Hₙ for every n ≥ 4. Together with the even-d theorem of F25, F23's denominator formula is proved for d = 3 and for every even d. The open cases are odd d ≥ 5.
+
+The proof is computer-assisted, with four steps.
+
+1. **A boundary-free representation** (F27, checked to L = 6 and implied by F26's Bethe propagator). N₃(L) = CT_w[R(w)·Λ(w)^L], with Λ = 1/w₀ + 1/w₁ + 1/w₂ and R = (w₁ − w₀)(w₂ − w₀)(w₂ − w₁) / ((1 + w₀)²(1 + w₁)·w₁w₂²·(1 − w₀w₁w₂)). So G(t) = Σ N₃(L)tᴸ = res_w[R / ((1 − tΛ)·w₀w₁w₂)].
+2. **An ODE for G, by creative telescoping** ([analysis/n3_certify.sage](analysis/n3_certify.sage); ODE in [results/analysis/n3_ode.json](results/analysis/n3_ode.json)).
+   - ore_algebra's `ideal.ct` eliminates w₀, w₁ and w₂ in turn (13 s, 113 s, 578 s), leaving one telescoper: an ODE of order 7 and degree 20 annihilating G.
+   - *Rigour.* Every expansion lives in the field ℚ((w₂))((w₁))((w₀))((t)). Every nonzero polynomial is invertible there, the expansion of the integrand is the one that defines N₃, and the w_j⁻¹-coefficient of any ∂_{w_j}-derivative vanishes. So each telescoper annihilates the residue, with no boundary terms.
+   - *Check.* The ODE annihilates the exact series to all 476 orders available from 480 exact terms.
+3. **The order-6 recurrence of F27 is now a theorem** ([analysis/n3_rec_proof.sage](analysis/n3_rec_proof.sage)).
+   - The ODE gives a recurrence of order 17, which equals Q·rec₆ exactly (right division with zero remainder), with Q of order 11.
+   - Q's leading coefficient has integer roots only at −14 to −17. Since rec₆(N₃) vanishes for L ≤ 394, it vanishes identically.
+   - rec₆'s own leading coefficient vanishes only at L = −7 and −8. So running it forward from exact values ([analysis/n3_forward.py](analysis/n3_forward.py)) gives exact N₃(L), nonzero for every L ≤ 3000.
+4. **Rigorous asymptotics** ([analysis/n3_bound.sage](analysis/n3_bound.sage), [analysis/n3_lower_bound.py](analysis/n3_lower_bound.py); [results/analysis/n3_bound_11_200.txt](results/analysis/n3_bound_11_200.txt), [n3_lower_bound.txt](results/analysis/n3_lower_bound.txt)).
+   - Melczer–Mezzarobba singularity analysis (ore_algebra `bound_coefficients`, order 11, 200-bit balls) gives, for n ≥ 200,
+
+     N₃(n) ∈ Σ_ρ ρ^(−n) [Σ_{k=4}^{11} c_{ρ,k} n^(−k) + E_ρ log n · n^(−12)],  ρ ∈ {1/3, 1/(3ω), 1/(3ω²)},
+
+     with c_{1/3,4} = 0.23259…, c_{1/(3ω),4} = 14.8858… (ratio 64, exactly S₃'s weights), and |E_ρ| ≤ 6.5 × 10¹⁶.
+   - The singular points of the ODE inside |t| < 1/3 (t = 0, the degree-9 factor's roots at 0.0949 and 0.227) are declared analytic. This is justified because |N₃(L)| ≤ 3^L.
+   - In exact rationals: |N₃(n)|·n⁴/3ⁿ ≥ |A_r| − (remainder), with |A₀| ≥ 30.004, |A₁| = |A₂| ≥ 14.653, and remainder ≤ 2.148 at n = 200. Every remainder term decreases in n, so this holds for all n ≥ 200.
+   - Steps 3 and 4 overlap on 200 ≤ L ≤ 3000, and agree there: for example |N₃| n⁴/3ⁿ = 14.83, 14.74 and 30.12 at L = 1000, 2000 and 3000.
+
+**What the proof rests on.** ore_algebra's creative telescoping and its rigorous singularity analysis. The individual certificates were not re-checked independently; the ODE was checked against 476 exact terms. Local setup: SageMath 10.7 in WSL (Ubuntu 24.04), ore_algebra at commit a9bce94, with two exception-handling fixes needed under Sage 10.7 and Cython 3.0.12 ([analysis/ore_algebra_sage10.7.patch](analysis/ore_algebra_sage10.7.patch)).
+
+**The rest of the structure.** The characteristic roots −1 ± 2i (F27) are singularities at |t| = 1/√5 ≈ 0.447. They and t = −1 contribute only to the error term. A further pair of points of the ODE at |t| ≈ 0.337, just outside the dominant circle, lies within the contour chosen by `bound_coefficients`. It inflates the error constants, but the order-11 expansion absorbs them by n = 200.

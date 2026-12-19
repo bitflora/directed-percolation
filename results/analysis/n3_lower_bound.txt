@@ -1,0 +1,4 @@
+n = 200, residue 0: |A_r| >= 30.004352, remainder <= 2.147685, margin 27.856668
+n = 200, residue 1: |A_r| >= 14.653288, remainder <= 2.147685, margin 12.505604
+n = 200, residue 2: |A_r| >= 14.653288, remainder <= 2.147685, margin 12.505604
+Proved: N_3(n) != 0 for every n >= 200 (and sign N_3(n) = sign A_{n mod 3}: +, -, -).
