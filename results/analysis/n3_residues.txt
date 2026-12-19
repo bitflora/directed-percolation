@@ -1,0 +1,19 @@
+H2 = A + B s computed; deg num A 8  deg num B 4
+L=0: residue check True
+L=1: residue check True
+L=2: residue check True
+L=3: residue check True
+L=4: residue check True
+L=5: residue check True
+L=6: residue check True
+stage-2 residue verified on t^0..t^6
+P(H2) computed
+C3(H2) computed
+P(H2) - D_w2(C3(H2)) == 0 : True
+PROVED: P annihilates G = res_w2 res_w1 res_w0 H (stages 1-2 by explicit residues).
+Exception raised by child process with pid=8766:
+Traceback (most recent call last):
+  File "sage/interfaces/sagespawn.pyx", line 272, in sage.interfaces.sagespawn.SagePtyProcess.terminate_async (build/cythonized/sage/interfaces/sagespawn.c:6414)
+    sleep(interval)
+  File "cysignals/signals.pyx", line 355, in cysignals.signals.python_check_interrupt
+SystemExit

@@ -33,6 +33,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Walk formula (M6, F26).** The plateau walks are free fermions after a gauge transformation. N_d(L) is an SU(d) matrix integral, and exactly a signed sum over Young diagrams of f^μ times a GL(d − 1) dimension. For odd d the central elements of SU(d) give N_d(L) ~ K_d L^(−(d²−1)/2) d^L S_d(L mod d), and S_d(r) is proved never zero, with sign (−1)^r sign cos(πr/d). So for each odd d, N_d(L) ≠ 0 at large L (Laplace step not yet rigorous). This is confirmed for d = 3 to L = 602 and for d = 5 from L = 400 to L = 604. A finite window, long for d ≥ 5, remains open.
 - **d = 3 (M6, F27).** N₃(L) satisfies a guessed order-6 recurrence, exact for L ≤ 394. Its characteristic roots are 3ω^k (the SU(3) centre), −1 ± 2i (modulus √5, the singular set) and −1. Run forward, N₃(L) ≠ 0 for every L ≤ 4000. A proof needs the recurrence certified and effective asymptotics, which needs SageMath/ore_algebra or Mathematica.
 - **d = 3 proved (M6, F28).** N₃(L) ≠ 0 for every L, so F23's denominator formula holds for d = 3 as well as every even d. The proof is computer-assisted: creative telescoping on the boundary-free constant-term form proves an order-7 ODE for G(t), which implies F27's order-6 recurrence. That gives exact values to L = 3000, and rigorous singularity analysis covers every L ≥ 200. Open: odd d ≥ 5.
+- **Independent check (M6, F29).** Explicit residues H₁ (rational) and H₂ = A + B√Δ, plus an exact check of the stage-3 certificate identity, prove the d = 3 ODE without the stage-1 and stage-2 ideals.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -1105,6 +1106,20 @@ The proof is computer-assisted, with four steps.
    - In exact rationals: |N₃(n)|·n⁴/3ⁿ ≥ |A_r| − (remainder), with |A₀| ≥ 30.004, |A₁| = |A₂| ≥ 14.653, and remainder ≤ 2.148 at n = 200. Every remainder term decreases in n, so this holds for all n ≥ 200.
    - Steps 3 and 4 overlap on 200 ≤ L ≤ 3000, and agree there: for example |N₃| n⁴/3ⁿ = 14.83, 14.74 and 30.12 at L = 1000, 2000 and 3000.
 
-**What the proof rests on.** ore_algebra's creative telescoping and its rigorous singularity analysis. The individual certificates were not re-checked independently; the ODE was checked against 476 exact terms. Local setup: SageMath 10.7 in WSL (Ubuntu 24.04), ore_algebra at commit a9bce94, with two exception-handling fixes needed under Sage 10.7 and Cython 3.0.12 ([analysis/ore_algebra_sage10.7.patch](analysis/ore_algebra_sage10.7.patch)).
+**What the proof rests on.** ore_algebra's creative telescoping and its rigorous singularity analysis. The ODE was checked against 476 exact terms, and F29 verifies it independently of the first two telescoping stages, by explicit residues and an exact certificate identity. That leaves `bound_coefficients` as the only unchecked ingredient. Local setup: SageMath 10.7 in WSL (Ubuntu 24.04), ore_algebra at commit a9bce94, with two exception-handling fixes needed under Sage 10.7 and Cython 3.0.12 ([analysis/ore_algebra_sage10.7.patch](analysis/ore_algebra_sage10.7.patch)).
 
 **The rest of the structure.** The characteristic roots −1 ± 2i (F27) are singularities at |t| = 1/√5 ≈ 0.447. They and t = −1 contribute only to the error term. A further pair of points of the ODE at |t| ≈ 0.337, just outside the dominant circle, lies within the contour chosen by `bound_coefficients`. It inflates the error constants, but the order-11 expansion absorbs them by n = 200.
+
+## F29. Independent check of the d = 3 ODE through explicit residues (M6)
+
+**Question.** F28's ODE rests on ore_algebra's creative telescoping at three stages. Can it be checked without trusting the stage-1 and stage-2 telescoper ideals?
+
+**Method** ([analysis/n3_residues.sage](analysis/n3_residues.sage), [analysis/n3_residue_h1_check.sage](analysis/n3_residue_h1_check.sage); [results/analysis/n3_residues.txt](results/analysis/n3_residues.txt)). In the field ℚ((w₂))((w₁))((w₀))((t)), each variable is infinitesimal relative to every power of the next. A residue in w_j is therefore the sum of the residues at the poles that tend to 0 as t → 0, and the intermediate functions can be written down.
+- **H₁ = res_{w₀}H is rational.** H's only small w₀-pole is the root w₀ = t·w₁w₂/(w₁w₂ − t(w₁ + w₂)) of w₀w₁w₂(1 − tΛ). Its other poles, at w₀ = −1 and 1/(w₁w₂), are not small.
+- **H₂ = res_{w₁}H₁ = A + B·s,** with s² = Δ = (w₂ − t)² − 4t²w₂³ and A, B ∈ ℚ(t, w₂). It has two contributions:
+  - a double pole at the root of t·w₁w₂ − t·w₁ − t·w₂ + w₁w₂;
+  - the one small root of the quadratic t·w₂²w₁² + (t − w₂)w₁ + t·w₂, which brings in s (the other root is ≈ 1/(t·w₂), large).
+- **Cross-checks.** [tᴸ]H₁ = res_{w₀=0}[tᴸ]H and [tᴸ]H₂ = res_{w₁=0}[tᴸ]H₁ were confirmed exactly for L ≤ 6, by Laurent expansion independent of the residue formulas.
+- **The proof step.** P(H₂) = ∂_{w₂}(C₃·H₂) holds exactly in ℚ(t, w₂)[s]/(s² − Δ). P is the order-7 telescoper and C₃ the stage-3 certificate. The operators are applied by hand-written differentiation, using s′ = s·Δ′/(2Δ), not by ore_algebra's operator arithmetic. The identity holds for both branches of s, so it holds in the field, and taking res_{w₂} gives **P(G) = 0**.
+
+**Result.** The ODE of F28 is verified independently of the stage-1 and stage-2 ideals and their certificates. Only the final telescoper and certificate are used, and they are checked by an explicit identity. The d = 3 proof (F28) now depends on ore_algebra only through `bound_coefficients`, the rigorous singularity analysis for L ≥ 200.
