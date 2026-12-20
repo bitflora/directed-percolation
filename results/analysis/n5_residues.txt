@@ -1,0 +1,22 @@
+H1: num deg 22, den deg 41 (0s)
+  factor of w1-degree 1 ^3: 0 small roots
+  factor of w1-degree 1 ^4: 1 small roots
+  factor of w1-degree 2 ^1: 1 small roots
+H2 = A + B s: A num/den deg 51/61, B num/den deg 27/41, Delta deg 11 (2s)
+Delta = (-1) * (4*t^2*w2^3*w3^3*w4^3 - t^2*w2^2*w3^2 - 2*t^2*w2^2*w3*w4 - 2*t^2*w2*w3^2*w4 + 2*t*w2^2*w3^2*w4 - t^2*w2^2*w4^2 - 2*t^2*w2*w3*w4^2 + 2*t*w2^2*w3*w4^2 - t^2*w3^2*w4^2 + 2*t*w2*w3^2*w4^2 - w2^2*w3^2*w4^2)
+L=0: stage-2 residue check True (31s)
+L=1: stage-2 residue check True (31s)
+L=2: stage-2 residue check True (31s)
+L=3: stage-2 residue check True (31s)
+L=0: res_{w2,w3,w4} [t^L] H2 = 1, N_5 = 1
+L=1: res_{w2,w3,w4} [t^L] H2 = -4, N_5 = -4
+L=2: res_{w2,w3,w4} [t^L] H2 = 16, N_5 = 16
+L=3: res_{w2,w3,w4} [t^L] H2 = -64, N_5 = -64
+stage-1 and stage-2 residues verified against N_5(L), L <= 3 (868s)
+saved /mnt/c/Users/timja/AppData/Local/Temp/claude/07e605c88d385be6/3c847f89-a0f5-404e-aae6-7ce3f8647bae/scratchpad/n5_H2.sobj
+--- telescoping of the remainder (n5_ct_H2.sage), both parts, stopped after 2 h 49 min:
+Output ideal will belong to Multivariate Ore algebra in Dt, Dw3, Dw4 over Fraction Field of Multivariate Polynomial Ring in t, w3, w4 over Integer Ring
+Constructing coupled system...
+Sat Dec 19 23:46:50 2026: Uncoupling coupled system...
+Initiating FGLM-like iteration...
+next monomial: 1
