@@ -1182,3 +1182,27 @@ The proof is computer-assisted, with four steps.
 - an a priori bound on the order and degree of G's minimal ODE. A constant term of a rational function in five variables is D-finite, and the 482 extra equations would then certify the guess.
 
 The rigorous part also trusts ore_algebra's `bound_coefficients`, now with two local patches in its path handling.
+
+## F31. d = 5: explicit residues reach stage 2, then the integral turns elliptic (M6)
+
+**Question.** Can F29's explicit residues carry the d = 5 certificate past the stage where creative telescoping stalled (F30)?
+
+**Stages 1 and 2 explicitly** ([analysis/n5_residues.sage](analysis/n5_residues.sage); [results/analysis/n5_residues.txt](results/analysis/n5_residues.txt)). These use the field K = ℚ((w₄))((w₃))((w₂))((w₁))((w₀))((t)). A root of a polynomial in w_j is small, and contributes to the residue, iff its t-adic valuation is positive; this is read off the Newton polygon.
+- **H₁ = res_{w₀} H is rational.** There is one small simple pole, from 1 − tΛ.
+- **H₂ = res_{w₁} H₁ = A + B·s,** with s² = Δ and A, B ∈ ℚ(t, w₂, w₃, w₄). There is no pole at w₁ = 0. The small poles are a 4-fold linear one, which gives a rational residue, and one small root of a quadratic, which brings in s.
+- **Δ** is, up to sign, W²(1 − tΛ′)² − 4t²W³, with W = w₂w₃w₄ and Λ′ = 1/w₂ + 1/w₃ + 1/w₄. This is the exact analogue of F29's (w₂ − t)² − 4t²w₂³.
+- **Size.** A has numerator/denominator total degree 51/61, and B has 27/41.
+- **Checks.**
+  - [tᴸ]H₂ = res_{w₁=0}[tᴸ]H₁ by independent Laurent expansion, for L ≤ 4.
+  - The iterated residues of [tᴸ]H₂ in w₂, w₃, w₄ give N₅(L) = 1, −4, 16, −64 for L ≤ 3.
+
+**Why explicit residues stop here.** As a polynomial in w₂, Δ is a cubic. Two of its roots are small: they split the small double root of W(1 − tΛ′) by about t^(5/2). The third root is large. So B·s, as a function of w₂, lives on an elliptic curve with a small vanishing cycle. Its w₂-residue is a period around that cycle, a D-finite but non-algebraic function of (t, w₃, w₄). So there is no algebraic stage-3 function and no field-extension degree to track. For d = 3 the same cubic sat at the last stage, where its period is G itself (F29).
+
+**Telescoping the rest** ([analysis/n5_ct_H2.sage](analysis/n5_ct_H2.sage)).
+- A and B·s are each hyperexponential in (t, w₂, w₃, w₄), since (B·s)′/(B·s) = B′/B + Δ′/(2Δ). So the LCLM of their telescopers would annihilate G.
+- ore_algebra `ct` in w₂, run on each part, uncoupled its system but did not finish the first FGLM step ("next monomial: 1") in 2 h 49 min. It used 4–5 GB per part. Both runs were stopped.
+- Removing two of the five integrations is therefore not enough with this tool.
+
+**Result.** Stages 1–2 are now explicit and checked, which leaves a four-variable problem in place of six. The d = 5 ODE remains uncertified. The remaining routes are:
+- a reduction-based telescoper (Griffiths–Dwork, or Lairez's periods algorithm) applied to B·s, which is a period of an elliptic fibration in (w₃, w₄);
+- an a priori order/degree bound, which would let the 482 extra equations of F30 certify the guess.
