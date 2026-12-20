@@ -1,0 +1,6 @@
+n = 10000, r = 0: Re A_r in [2.40974e+13, 2.40974e+13] (sign +), remainder <= 1.32432e+12, margin 2.27731e+13
+n = 10000, r = 1: Re A_r in [-1.94952e+13, -1.94952e+13] (sign -), remainder <= 1.32432e+12, margin 1.81709e+13
+n = 10000, r = 2: Re A_r in [7.44651e+12, 7.44651e+12] (sign +), remainder <= 1.32432e+12, margin 6.1222e+12
+n = 10000, r = 3: Re A_r in [7.44651e+12, 7.44651e+12] (sign +), remainder <= 1.32432e+12, margin 6.1222e+12
+n = 10000, r = 4: Re A_r in [-1.94952e+13, -1.94952e+13] (sign -), remainder <= 1.32432e+12, margin 1.81709e+13
+Proved (given the ODE): N_5(n) != 0 for every n >= 10000

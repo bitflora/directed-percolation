@@ -1,3 +1,33 @@
+diff --git a/src/ore_algebra/analytic/singularity_analysis.py b/src/ore_algebra/analytic/singularity_analysis.py
+index ccf548d..c28bd7f 100644
+--- a/src/ore_algebra/analytic/singularity_analysis.py
++++ b/src/ore_algebra/analytic/singularity_analysis.py
+@@ -1386,7 +1386,12 @@ def numerical_sol_big_circle(deq, ini, dominant_sing, rad, halfside):
+             # interval (0, hub) may still contain apparent singularities
+             raise NotImplementedError
+         hub = hub.squash()
+-        tmat_hub = deq.numerical_transition_matrix([0, hub], eps,
++        # Local patch: detour off the ray (0, hub), which may pass exactly
++        # through singular points where the function is known to be analytic
++        # (e.g. apparent ones); the path stays in the disk of analyticity
++        # except for its last step, so the result is unchanged.
++        mid = (hub/2*(I*RBF(0.07)).exp()).squash()
++        tmat_hub = deq.numerical_transition_matrix([0, mid, hub], eps,
+                                                    assume_analytic=True)
+         ini_hub = tmat_hub*vector(ini)
+ 
+@@ -1401,7 +1406,10 @@ def numerical_sol_big_circle(deq, ini, dominant_sing, rad, halfside):
+             squares = [[(hub*(side*halfarc*k/np*I).exp()).add_error(halfside)]
+                        for k in range(np+1)]
+             path = [hub] + squares
+-            pairs += deq.numerical_solution(ini_hub, path, eps)
++            # Local patch: direct summation. The d&c summation returns tiny
++            # nonzero log components at ordinary points, which meet log(0) on
++            # covering balls centred at a path vertex and give NaN.
++            pairs += deq.numerical_solution(ini_hub, path, eps, algorithm="naive")
+ 
+     clock.toc()
+     logger.info("...done, %s", clock)
 diff --git a/src/ore_algebra/ore_algebra.py b/src/ore_algebra/ore_algebra.py
 index 8c09a2e..11f77d1 100644
 --- a/src/ore_algebra/ore_algebra.py

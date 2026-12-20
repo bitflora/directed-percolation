@@ -34,6 +34,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **d = 3 (M6, F27).** N₃(L) satisfies a guessed order-6 recurrence, exact for L ≤ 394. Its characteristic roots are 3ω^k (the SU(3) centre), −1 ± 2i (modulus √5, the singular set) and −1. Run forward, N₃(L) ≠ 0 for every L ≤ 4000. A proof needs the recurrence certified and effective asymptotics, which needs SageMath/ore_algebra or Mathematica.
 - **d = 3 proved (M6, F28).** N₃(L) ≠ 0 for every L, so F23's denominator formula holds for d = 3 as well as every even d. The proof is computer-assisted: creative telescoping on the boundary-free constant-term form proves an order-7 ODE for G(t), which implies F27's order-6 recurrence. That gives exact values to L = 3000, and rigorous singularity analysis covers every L ≥ 200. Open: odd d ≥ 5.
 - **Independent check (M6, F29).** Explicit residues H₁ (rational) and H₂ = A + B√Δ, plus an exact check of the stage-3 certificate identity, prove the d = 3 ODE without the stage-1 and stage-2 ideals.
+- **d = 5 (M6, F30).** Fast exact values (Toeplitz determinants) to L = 1500, and an ODE of order 11 and degree 83 guessed with 482 checks to spare. Its singularities are the SU(5) centre ω^k/5, the singular-set points |x| = 4.76 and a degree-58 factor of apparent points. Run forward, N₅(L) ≠ 0 for L ≤ 10000, and rigorous singularity analysis covers L ≥ 10000. So **given the ODE, N₅(L) ≠ 0 for every L**. Creative telescoping does not finish at d = 5, so the ODE remains unproved.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -1123,3 +1124,61 @@ The proof is computer-assisted, with four steps.
 - **The proof step.** P(H₂) = ∂_{w₂}(C₃·H₂) holds exactly in ℚ(t, w₂)[s]/(s² − Δ). P is the order-7 telescoper and C₃ the stage-3 certificate. The operators are applied by hand-written differentiation, using s′ = s·Δ′/(2Δ), not by ore_algebra's operator arithmetic. The identity holds for both branches of s, so it holds in the field, and taking res_{w₂} gives **P(G) = 0**.
 
 **Result.** The ODE of F28 is verified independently of the stage-1 and stage-2 ideals and their certificates. Only the final telescoper and certificate are used, and they are checked by an explicit identity. The d = 3 proof (F28) now depends on ore_algebra only through `bound_coefficients`, the rigorous singularity analysis for L ≥ 200.
+
+## F30. d = 5: exact values, a guessed ODE, and non-vanishing given the ODE (M6)
+
+**Question.** Does the d = 3 pipeline of F27–F28 (recurrence, ODE, creative telescoping, rigorous asymptotics) carry over to d = 5, the first open case?
+
+**Fast exact values** ([analysis/walk_toeplitz.py](analysis/walk_toeplitz.py); [results/analysis/n5_values1500.json](results/analysis/n5_values1500.json)).
+- F26's SU(d) integral is a sum of U(d) integrals with a factor det(U)^k. Heine's identity turns each into a d × d Toeplitz determinant of power series in x, giving the exponential generating function Σ N_d(L) x^L/L! = Σ_{k≤0} det[g_k(i − j)], with g_k(n) = Σ_e a_{k+e−n} x^e/e! and a_m = (−1)^m C(m + d − 2, d − 2).
+- Only k ≤ 0 contributes: in the Schur expansion the k-th term needs a partition with d rows, and s_λ(1^(d−1)) kills it unless k = −μ_d. The script checks that the k = 1, 2 terms vanish.
+- Everything runs modulo 62-bit primes, with CRT under the bound |N_d(L)| ≤ d^L. The result matches F26's Young-diagram formula for d ≤ 5 (L ≤ 24, and L ≤ 60 for d = 5) and F28's exact N₃ to L = 300.
+- **N₅(L) exactly for L ≤ 1500** (59 primes, 10 min on 12 cores). No zeros.
+
+**The constant-term form generalizes.** N_d(L) = CT_w[R_d Λ^L], with Λ = Σ_j 1/w_j and R_d = Π_{i<j}(w_j − w_i) / (Π_j (1 + w_j)^(d−1−j) w_j^j · (1 − Π_j w_j)). For d = 3 this is F28's R. It is checked against N_d(L) for d = 3 and 5, L ≤ 6.
+
+**Recurrences** ([analysis/n5_guess.py](analysis/n5_guess.py), [analysis/n5_operators.py](analysis/n5_operators.py)). These are nullspace searches mod p on 1200 terms.
+- There is no recurrence of order ≤ 14. The minimal order is 15, with degree 64, unique up to scale.
+- The order–degree trade-off is (15, 64), (16, 37), (17, 28), (18, 23), (19, 20), (21, 17), (22, 16), (25, 14), (28, 13), (33, 12).
+- The order-25, degree-14 recurrence was reconstructed exactly by multi-modular nullspaces and CRT (120 primes; coefficients up to 3321 bits; [results/analysis/n5_rec.json](results/analysis/n5_rec.json)). It holds on all 1476 rows.
+
+**An ODE, guessed** ([results/analysis/n5_ode.json](results/analysis/n5_ode.json); structure in [analysis/n5_structure.sage](analysis/n5_structure.sage), [results/analysis/n5_structure.txt](results/analysis/n5_structure.txt)).
+- G(t) = Σ N₅(L)t^L satisfies an ODE of **order 11 and degree 83**, with integer coefficients of at most 237 bits. Order 10 has none with degree ≤ 130.
+- It has 1008 unknowns and holds on all 1490 equations from the 1501 exact terms, so 482 checks are to spare. It is **guessed, not proved**.
+- Its leading coefficient factors as t^10 (t − 1)(3t + 1)(5t − 1)(625t⁴ + 125t³ + 25t² + 5t + 1)(13t² + 6t + 1)(19t² + 7t + 1)(257t⁴ + 4t³ + 6t² + 4t + 1) × (degree 58).
+- **Dominant singularities:** t = ω^k/5, the five central elements of SU(5). Locally G has a (t − 1/5)^11 log(t − 1/5) term, which gives F26's n^(−12).
+- **The singular set:** 257t⁴ + … corresponds to (x + 1)⁴ + 256 in x = 1/t. Its roots have modulus 4.7599, exactly the maximum of |tr U| on the singular set that F26 found numerically (≈ 4.76). The others are √13, √19, 3 and 1. This is the d = 5 version of F27's −1 ± 2i.
+- **The degree-58 factor is apparent:** at each root checked, the local solutions are log-free power series with distinct nonnegative integer exponents. Eight of these points lie in the annulus 1/5 < |t| < 0.2101, one only 0.0037 from ω²/5.
+
+**No zero to L = 10000** ([analysis/n5_forward.sage](analysis/n5_forward.sage); [results/analysis/n5_forward.txt](results/analysis/n5_forward.txt)).
+- The ODE's recurrence has order 73. Its leading coefficient vanishes only at L = −79, …, −73, so it determines N₅ from 73 initial values.
+- Run forward exactly, it reproduces all 1501 independent values and gives **N₅(L) ≠ 0 for every L ≤ 10000**.
+- At L ≈ 10000 the signs are +, −, +, +, − by L mod 5, as S₅ predicts (F26). N₅·L¹²/5^L is still drifting slowly (3.17, 2.68, 2.54 × 10¹³ at L = 2000, 5000, 10000 for r = 0), because the corrections are large.
+
+**Creative telescoping does not scale** ([analysis/n5_certify.sage](analysis/n5_certify.sage)). The same ore_algebra `ct` pipeline on R₅ (six variables) did not finish even the first stage (w₀) in 2 hours. For d = 3 that stage took 13 s. So the ODE stays a guess.
+
+**Rigorous asymptotics, given the ODE** ([analysis/n5_bound.sage](analysis/n5_bound.sage), [analysis/n5_lower_bound.py](analysis/n5_lower_bound.py)). Melczer–Mezzarobba `bound_coefficients` needed four workarounds at this size:
+- **The outer radius.** ore_algebra's rule [DMM, (11)] compares the degree-58 roots exactly in QQbar, which did not finish in hours. The same rule, evaluated numerically, gives rad = 0.20277197. It is passed explicitly.
+- **The path to the hub.** The path from 0 to the hub at angle π runs exactly through the apparent point t = −0.0414 and fails. A local ore_algebra patch detours through a point off the ray ([analysis/ore_algebra_sage10.7.patch](analysis/ore_algebra_sage10.7.patch)). The detour stays inside |t| < 1/5, where G is analytic, so the value is unchanged.
+- **The circle covering.** The circle passes 0.0017 from apparent points, so it needs half-side 1.7 × 10⁻⁴ (about 3700 rigorous evaluations, about 2.5 h). Coarser coverings are rejected for passing too close.
+- **NaN on the circle.** At ordinary points the divide-and-conquer summation returns tiny nonzero log components, about ±10⁻¹⁷⁸. These meet log(0) on covering balls centred at a path vertex, and every circle value came out NaN. A second local patch switches the circle evaluations to ore_algebra's direct ("naive") summation, which is also faster here (0.75 s per square).
+- The known-analytic points are those inside |t| < 1/5, justified by |N₅(L)| ≤ 5^L, plus the eight apparent points in the annulus.
+
+- **The expansion.** For n ≥ 10000, the ODE gives N₅(n) = Σ_ρ ρ^(−n)[Σ_{k=12}^{16} c_{ρ,k} n^(−k) + E_ρ log n · n^(−17)], with ρ = ω^j/5 ([results/analysis/n5_bound_16_10000.txt](results/analysis/n5_bound_16_10000.txt), log in [n5_bound_log_16_10000.txt](results/analysis/n5_bound_log_16_10000.txt)).
+  - The leading coefficients are c_{1/5,12} = 759.605…, c_{ω^(±1)/5,12} = 52654.4… and c_{ω^(±2)/5,12} = 1.20487… × 10¹³, in the proportions of S₅'s weights |2cos(πk/5)|^(−20).
+  - The error constants are |E_ρ| ≤ 2.4 × 10²⁸ (the ω^(±2) pair).
+  - The circle term is max |G − singular parts| ≤ 2.12 × 10¹⁶ on |t| = 0.20277. That contributes at most 3.8 × 10²³ to E_{1/5}. Every circle point is recorded in [n5_circle_16_10000.txt](results/analysis/n5_circle_16_10000.txt).
+- **The lower bound.** In exact rationals and interval arithmetic ([results/analysis/n5_lower_bound.txt](results/analysis/n5_lower_bound.txt)), |N₅(n)|·n¹²/5ⁿ ≥ |A_r| − (remainder), with:
+  - A₀ = 2.410 × 10¹³, A₁ = A₄ = −1.950 × 10¹³, A₂ = A₃ = 7.447 × 10¹²;
+  - remainder ≤ 1.33 × 10¹² at n = 10000.
+  - Every remainder term decreases in n, so this holds for **every n ≥ 10000**.
+  - At n = 10000 the actual values (2.54, −2.06, 0.785, 0.785, −2.06 × 10¹³) lie within the remainder of A_r.
+
+**Result.** **If the guessed order-11 ODE holds, then N₅(L) ≠ 0 for every L.** Exact values settle L ≤ 10000, independently of the ODE for L ≤ 1500, and the rigorous expansion settles L ≥ 10000. For L ≥ 10000 the signs are +, −, +, +, − by L mod 5. By F25, the ODE would then give F23's formula for d = 5: Ψ₅ has multiplicity exactly n − 7 in den Hₙ for every n ≥ 8.
+
+**What is missing for a proof.** A certificate for the ODE. Creative telescoping in six variables is out of reach as run here. Possible routes:
+- the explicit-residue approach of F29, carried two more stages;
+- a reduction-based telescoper (Griffiths–Dwork or Lairez's periods algorithm) on R₅/(1 − tΛ);
+- an a priori bound on the order and degree of G's minimal ODE. A constant term of a rational function in five variables is D-finite, and the 482 extra equations would then certify the guess.
+
+The rigorous part also trusts ore_algebra's `bound_coefficients`, now with two local patches in its path handling.
