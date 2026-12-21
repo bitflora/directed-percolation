@@ -1227,6 +1227,6 @@ The rigorous part also trusts ore_algebra's `bound_coefficients`, now with two l
 
 - For s ≤ 0, T_s = e^(−x)·Q_s(x) with Q_s a cubic.
 - For s > 0, T_s = e^(−x)Q_s(x) minus its Taylor polynomial of degree < s, with Q_s still cubic and its coefficients polynomial in s.
-- So every term is a Wronskian of "exponential-polynomial tails". This is a one-variable route to an annihilator of the EGF that avoids integration over five variables, but it is not yet worked out.
+- So every term is a Wronskian of "exponential-polynomial tails". The identity was checked exactly against N₅(L) for L ≤ 16. This is a one-variable route to an annihilator of the EGF that avoids integration over five variables, but it is not yet worked out.
 
 **Result.** No feasible a priori bound is available, so the d = 5 ODE stays uncertified: generic bounds overshoot the data by about 20 orders of magnitude, and the geometric refinements need the same local analysis that a proof would. The Wronskian form of the EGF is the most concrete remaining lead.
