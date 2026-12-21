@@ -1206,3 +1206,27 @@ The rigorous part also trusts ore_algebra's `bound_coefficients`, now with two l
 **Result.** Stages 1–2 are now explicit and checked, which leaves a four-variable problem in place of six. The d = 5 ODE remains uncertified. The remaining routes are:
 - a reduction-based telescoper (Griffiths–Dwork, or Lairez's periods algorithm) applied to B·s, which is a period of an elliptic fibration in (w₃, w₄);
 - an a priori order/degree bound, which would let the 482 extra equations of F30 certify the guess.
+
+## F32. d = 5: the a priori bound route is out of reach (M6)
+
+**Question.** F30's guessed ODE P (order 11, degree 83) holds on 1490 equations, 482 more than its 1008 unknowns. Could an a priori bound on G's annihilators turn this into a proof?
+
+**What a proof would need.** If some L with L(G) = 0 has order ≤ r and degree ≤ δ, then P(G) satisfies an operator M of order ≤ r derived from P and L. P(G) = O(t^1501) then forces P(G) = 0 only if 1501 exceeds every integer root of M's indicial polynomial at 0. So two bounds are needed: one on (r, δ), and one on those integer roots, which depends on coefficient heights and not only on order and degree.
+
+**The general bounds** (Bostan–Lairez–Salvy 2013, for a/f^m integrated over n variables, with f of degree d in them). Telescopers have order ≤ dⁿ and degree O(e·d^(3n)).
+- Here the squarefree denominator of H has w-degree d = 19: the five w_j, (1 + w_j) for j < 4, 1 − Πw, and Πw − t·e₄(w). The number of variables is n = 5.
+- The order bound is 19⁵ ≈ 2.5 × 10⁶, and the degree bound is about 10¹⁹. Checking against these would take more than 10²⁵ terms, against 1501 now.
+- Sharper bounds go through the geometry:
+  - the holonomic rank is at most |χ| of the complement;
+  - Fuchs' relation bounds the number of apparent singularities, given rigorous local exponents at every true singular point and at ∞.
+- The second is exactly the hard part: the guessed P has 58 apparent points, and rigorous exponents would need a local monodromy computation for the integral at each point of the singular set.
+
+**A structural fact found on the way** (immediate from F30's Toeplitz form). Write T_s(x) = Σ_{m≥0} (−1)^m C(m + 3, 3) x^(m+s)/(m + s)!. Then T_s′ = T_{s−1}, so each Toeplitz determinant is a Wronskian:
+
+  Σ_L N₅(L) x^L/L! = Σ_{K≥0} W(T_K, T_{K+1}, …, T_{K+4})(x).
+
+- For s ≤ 0, T_s = e^(−x)·Q_s(x) with Q_s a cubic.
+- For s > 0, T_s = e^(−x)Q_s(x) minus its Taylor polynomial of degree < s, with Q_s still cubic and its coefficients polynomial in s.
+- So every term is a Wronskian of "exponential-polynomial tails". This is a one-variable route to an annihilator of the EGF that avoids integration over five variables, but it is not yet worked out.
+
+**Result.** No feasible a priori bound is available, so the d = 5 ODE stays uncertified: generic bounds overshoot the data by about 20 orders of magnitude, and the geometric refinements need the same local analysis that a proof would. The Wronskian form of the EGF is the most concrete remaining lead.
