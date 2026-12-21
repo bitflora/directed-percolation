@@ -1,0 +1,4 @@
+d = 2: L <= 8; propagator on 66 configurations, boundary rule on 4, Toeplitz form for each s, N_d and Young sum: all exact
+d = 3: L <= 7; propagator on 220 configurations, boundary rule on 50, Toeplitz form for each s, N_d and Young sum: all exact
+d = 4: L <= 5; propagator on 330 configurations, boundary rule on 648, Toeplitz form for each s, N_d and Young sum: all exact
+d = 5: L <= 5; propagator on 792 configurations, boundary rule on 0, Toeplitz form for each s, N_d and Young sum: all exact

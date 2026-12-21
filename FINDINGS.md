@@ -35,6 +35,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **d = 3 proved (M6, F28).** N₃(L) ≠ 0 for every L, so F23's denominator formula holds for d = 3 as well as every even d. The proof is computer-assisted: creative telescoping on the boundary-free constant-term form proves an order-7 ODE for G(t), which implies F27's order-6 recurrence. That gives exact values to L = 3000, and rigorous singularity analysis covers every L ≥ 200. Open: odd d ≥ 5.
 - **Independent check (M6, F29).** Explicit residues H₁ (rational) and H₂ = A + B√Δ, plus an exact check of the stage-3 certificate identity, prove the d = 3 ODE without the stage-1 and stage-2 ideals.
 - **d = 5 (M6, F30).** Fast exact values (Toeplitz determinants) to L = 1500, and an ODE of order 11 and degree 83 guessed with 482 checks to spare. Its singularities are the SU(5) centre ω^k/5, the singular-set points |x| = 4.76 and a degree-58 factor of apparent points. Run forward, N₅(L) ≠ 0 for L ≤ 10000, and rigorous singularity analysis covers L ≥ 10000. So **given the ODE, N₅(L) ≠ 0 for every L**. Creative telescoping does not finish at d = 5 (F30–F31), but **the ODE is now proved (F33)**. The EGF is a sum of Wronskians (F32), whose K-sum telescopes to an order-15 ODE. So **N₅(L) ≠ 0 for every L**, and F23's formula holds for d = 5. Open: odd d ≥ 7.
+- **Walk formulas proved (M6, F34).** The determinantal propagator, the constant-term form, the Toeplitz form and the Young-diagram sum are now proved in full, for every d. This closes the one gap shared by the d = 3 and d = 5 proofs.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -1036,7 +1037,7 @@ Here W_{d,L}(p) = Σ (−1)^(rungs) p^(d·rungs + (d−1)·shifts), summed over 
 
 where f^μ is the number of standard Young tableaux of shape μ and dim_GL(d−1) is the Weyl dimension. It equals the walk recursion for d ≤ 9 (L ≤ 16 for d ≤ 5, L ≤ 11 above).
 
-*Derivation.* Each step is checked numerically, and the derivation is not yet written out rigorously.
+*Derivation.* Each step is checked numerically, and F34 gives a complete proof of the formula.
 1. **Bethe ansatz.** The rung rule is the free hopping equation with the boundary condition P(…, y, y, …) = −P(…, y, y + 1, …). Plane waves Σ_σ A_σ Π w_{σ(i)}^{x_i} satisfy it with A_σ = sgn σ Π_i (1 + w_{σ(i)})^(−i), since the two-body factor −(1 + w_b)/(1 + w_a) factorises. So the model is free fermions after a gauge transformation, and its propagator is P_L(x | y) = Σ_{k₁+⋯+k_d = L} (L; k) det[C(j − i, y_j + k_j − x_i)]. This matches the walk recursion for d = 2, 3 and L ≤ 7.
 2. **SU(d).** Summing over the end interval imposes Π w_j = 1. Symmetrising turns the Vandermonde factor into |Δ|², and the Weyl integration formula gives N_d(L) = ∫_{SU(d)} (tr U)^L det(1 + U⁻¹)^(−(d−1)) dU, with the determinant expanded in powers of U⁻¹.
 3. **Schur functions.** Expand (tr U)^L = Σ f^μ s_μ(U), and det(1 + U⁻¹)^(−(d−1)) by the dual Cauchy identity, Σ_λ (−1)^|λ| s_λ(1^(d−1)) s_λ(U⁻¹). By orthogonality on SU(d), μ pairs only with μ minus its full columns. That gives the formula.
@@ -1057,7 +1058,7 @@ where K_d > 0 is the same for every central element.
 **Why the window is long, and where zeros could hide.** The weight is singular where U has an eigenvalue −1, and that set gets close to the maximum of |tr U|: about √5 ≈ 2.236 for d = 3 and about 4.76 for d = 5 (random search), against d − 1 = 2 and 4. Those regions give oscillating contributions growing like (d − O(1/d))^L. They hold out against the central term d^L·L^(−(d²−1)/2) until L ≈ 60 for d = 3 but past L ≈ 400 for d = 5. The near-misses of F25 (d = 5, L = 88) lie in this window.
 
 **Status.**
-- *Proved:* the exact formula (modulo writing out steps 1–3); the even-d case a second time; S_d(r) ≠ 0 with its sign for every odd d.
+- *Proved:* the exact formula (F34); the even-d case a second time; S_d(r) ≠ 0 with its sign for every odd d.
 - *Asymptotic, rigour not written:* for each odd d, N_d(L) ≠ 0 for all L ≥ L₀(d). This needs the Laplace step with error control around the singular set, where the weight is a distribution (poles of order d − 1 in each eigenvalue at −1) and has to be handled after shifting the contour to |v| > 1.
 - *Open:* the finite window L < L₀(d) for each odd d ≥ 3, and an effective L₀(d). For d = 3 the asymptotic regime is reached by L ≈ 100 and N₃ is nonzero through L = 300 (F25), so an explicit error bound would close d = 3. For d ≥ 5 the window is long and grows with d. A uniform proof needs a different idea, or the conjecture is false at some large n.
 
@@ -1088,7 +1089,7 @@ There is no root at d − 1 = 2, so the rung-only walks (−2)^L are absorbed in
 
 The proof is computer-assisted, with four steps.
 
-1. **A boundary-free representation** (F27, checked to L = 6 and implied by F26's Bethe propagator). N₃(L) = CT_w[R(w)·Λ(w)^L], with Λ = 1/w₀ + 1/w₁ + 1/w₂ and R = (w₁ − w₀)(w₂ − w₀)(w₂ − w₁) / ((1 + w₀)²(1 + w₁)·w₁w₂²·(1 − w₀w₁w₂)). So G(t) = Σ N₃(L)tᴸ = res_w[R / ((1 − tΛ)·w₀w₁w₂)].
+1. **A boundary-free representation** (F27, proved in F34). N₃(L) = CT_w[R(w)·Λ(w)^L], with Λ = 1/w₀ + 1/w₁ + 1/w₂ and R = (w₁ − w₀)(w₂ − w₀)(w₂ − w₁) / ((1 + w₀)²(1 + w₁)·w₁w₂²·(1 − w₀w₁w₂)). So G(t) = Σ N₃(L)tᴸ = res_w[R / ((1 − tΛ)·w₀w₁w₂)].
 2. **An ODE for G, by creative telescoping** ([analysis/n3_certify.sage](analysis/n3_certify.sage); ODE in [results/analysis/n3_ode.json](results/analysis/n3_ode.json)).
    - ore_algebra's `ideal.ct` eliminates w₀, w₁ and w₂ in turn (13 s, 113 s, 578 s), leaving one telescoper: an ODE of order 7 and degree 20 annihilating G.
    - *Rigour.* Every expansion lives in the field ℚ((w₂))((w₁))((w₀))((t)). Every nonzero polynomial is invertible there, the expansion of the integrand is the one that defines N₃, and the w_j⁻¹-coefficient of any ∂_{w_j}-derivative vanishes. So each telescoper annihilates the residue, with no boundary terms.
@@ -1243,7 +1244,7 @@ By F25, F23's denominator formula therefore holds for d = 5: Ψ₅ has multiplic
 
   E(x) = Σ N₅(L)x^L/L! = Σ_{K≥0} W_K(x), W_K = Wronskian(T_K, …, T_{K+4}).
 
-This is the same footing as d = 3: F28 starts from F27's constant-term form, which is also derived from F26's Bethe propagator and checked numerically.
+This is the same footing as d = 3: F28 starts from F27's constant-term form, and F34 proves both forms.
 
 **Step 1: W_K lives in a rank-6 module** ([analysis/n5_wronskian.sage](analysis/n5_wronskian.sage)).
 - The coefficients of T_s satisfy a two-term recurrence for every e ≥ 0. Hence f = T_{K+4} satisfies x f″ + (x − K − 3) f′ − K f = 0.
@@ -1270,9 +1271,26 @@ This is the same footing as d = 3: F28 starts from F27's constant-term form, whi
 - **The guessed ODE.** `annihilator_of_associate` gives an operator A (order 54, degree 3186) that annihilates P_g(G). The indicial polynomial of A at 0 has **no integer roots**. So A has no nonzero power-series solution, and the power series P_g(G) is 0. Independently, P_g(G) = O(t^1499) from the exact values.
 
 **What the d = 5 proof rests on.**
-- F26's integral formula, which is also the starting point for d = 3.
+- The Wronskian form of the EGF, proved in F34.
 - Exact linear algebra and an exact identity check in ℚ(K, x). The telescoper and certificate are stored, and the identity is rechecked in seconds.
 - ore_algebra's operator arithmetic, used for `annihilator_of_associate` and the indicial polynomial.
 - ore_algebra's `bound_coefficients`, with F30's two local patches. As for d = 3, this is the main unchecked ingredient.
 
 Creative telescoping over five integration variables, which stalled in F30–F31, is avoided entirely: the Wronskian form leaves one sum and one derivative.
+
+## F34. The walk formulas proved in full (M6)
+
+**Question.** The d = 3 proof (F28) starts from the constant-term form of N_d(L), and the d = 5 proof (F33) from the Toeplitz form. F26 derived both only in outline. Can the derivation be made complete?
+
+**Yes, for every d.** The full proof is Proposition 4 of [paper/dp_paper.tex](paper/dp_paper.tex). In outline, with ψ_ij(y) = CT_w[w^(y−i) (1 + w)^(i−j) e^(z/w)]:
+1. **Propagator.** Σ_L P_L(y) z^L/L! = det[ψ_ij(y_j)].
+   - ∂_z ψ_ij(y) = ψ_ij(y − 1) gives the free hopping equation.
+   - ψ_{i,j+1}(a) + ψ_{i,j+1}(a + 1) = ψ_ij(a) gives the rung rule, through two equal columns.
+   - At z = 0 the entries are C(i − j, i − y). The first or last column vanishes unless y = (0, …, d − 1), where the matrix is unitriangular.
+2. **Constant-term form.** Set y_j = s + j and sum over s ≥ 0.
+3. **Toeplitz form.** Averaging over permutations of the variables turns det[ψ_ij(s + j)] and det[T_{s+j−i}] into the same symmetric constant term, for each s separately. No SU(d) integral or contour argument is needed.
+4. **Young-diagram sum.** Cauchy's identity and Schur orthogonality.
+
+**Check** ([analysis/walk_proof_check.py](analysis/walk_proof_check.py); [results/analysis/walk_proof_check.txt](results/analysis/walk_proof_check.txt)). Steps 1, 3 and 4 and the final counts agree exactly with brute-force walks for d = 2–5 (L ≤ 8, 7, 5, 5). That covers every ordered end configuration in a box, unreachable ones included. The boundary rule was tested for d = 2–4.
+
+**What the d = 3 and d = 5 proofs still rest on.** Only computer algebra: ore_algebra's rigorous singularity analysis for both, and its operator arithmetic for d = 5. The Laplace asymptotics of F26 for general odd d remain heuristic and are not used.

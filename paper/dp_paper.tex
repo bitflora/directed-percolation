@@ -46,7 +46,7 @@ Below $p_c$, $S = \mu_{00} \sim (p_c - p)^{-\gamma}$, $\mu_{0l} \sim (p_c-p)^{-(
 
 \paragraph{Wall.} For DP next to an impenetrable wall, Jensen derived the exponent $\tau_1$ of the mean cluster length $T = \sum_t P(t)$ from a scaling relation and asked for a direct series \cite{Jensen1999b}. A second engine keeps every row state of the path-union expansion and obtains $P(t)$ by inclusion--exclusion over the wet sites of row $t$.
 
-\paragraph{Verification.} The bulk engine agrees to order 15 (bond and site) with three independent exact methods: inclusion--exclusion over path sets, the Domany--Kinzel transfer matrix, and the path-union expansion. The wall engine agrees to order 30 with the last two. Each shorter production series is an exact prefix of the longer ones, and the 171- and 158-term series reproduce Jensen's. The wall series reproduces every entry of the 67-term table of \cite{EGJT1996}, including the coefficients above order 49 that rested on a conjectured closed form.
+\paragraph{Verification.} The bulk engine agrees to order 15 (bond and site) with three independent exact methods: inclusion--exclusion over path sets, the Domany--Kinzel transfer matrix, and the path-union expansion. The wall engine agrees to order 30 with the last two. Each shorter production series is an exact prefix of the longer ones, and our analysis at 171 and 158 terms reproduces Jensen's estimates. The wall series reproduces every entry of the 67-term table of \cite{EGJT1996}, including the coefficients above order 49 that rested on a conjectured closed form.
 
 \begin{table}[h]
 \centering
@@ -65,7 +65,7 @@ Wall, 6 series  & 130 & 6 & $3.4\times10^8$ & 16 GB & 1.8--2.2 h \\
 
 \section{Analysis}\label{sec:analysis}
 
-We use first-order inhomogeneous differential approximants \cite{GuttmannJoyce1972} with $K = 2, 3$ and the same ensembles as \cite{Jensen1999a}, applied to $S$, $\mu_{20}$ and the ratios $R_1 = \mu_{02}/\mu_{01}$ (exponent $\npar$) and $R_2 = \mu_{20}\mu_{02}/\mu_{01}^2$ (exponent $2\nperp$). Biased approximants fix $p_c$. Table~\ref{tab:estimates} summarises the results.
+We use inhomogeneous differential approximants \cite{GuttmannJoyce1972} of order $K = 2, 3$ and the same ensembles as \cite{Jensen1999a}, applied to $S$, $\mu_{20}$ and the ratios $R_1 = \mu_{02}/\mu_{01}$ (exponent $\npar$) and $R_2 = \mu_{20}\mu_{02}/\mu_{01}^2$ (exponent $2\nperp$). Biased approximants fix $p_c$. Table~\ref{tab:estimates} summarises the results.
 
 \paragraph{Bond.} From 171 to 220 terms the spread of the critical points of $S$, $R_1$, $R_2$ and $\mu_{20}$ fell from $10.7$ to $2.8\times10^{-9}$, giving $p_c = 0.644700187(2)$. The exponent errors propagate this window through the biased scans ($d\gamma/dp_c \approx 2.5\times10^3$, $d\npar/dp_c \approx 1.4\times10^3$). The critical point of $R_2$ sits $1$--$3\times10^{-9}$ above the others; the second estimator $\mu_{20}/S$ of $2\nperp$ agrees with $R_2$ to $3\times10^{-10}$, so the offset is not an artefact of the ratio. It is the main limit on $\nperp$.
 
@@ -119,7 +119,7 @@ bond $A$ & $-0.2260976 \pm 0.4399122i$ & $-3.01(3)$ & $-2.00(1)$ & $-0.997(5)$ &
 bond $B$ & $0.0100 \pm 0.4749i$ & $-6.6(3)$ & $-5.5(2)$ & $-4.4(2)$ & $-5.6(3)$ \\
 \bottomrule
 \end{tabular}
-\caption{Exponents $\lambda$ at the non-physical singularities (site 190 terms, bond 220).}
+\caption{Exponents $\lambda$ at the non-physical singularities (site 190 terms, bond 220; bond $B$ for $\mu_{01}$ and $\mu_{02}$ at 200).}
 \label{tab:nonphys}
 \end{table}
 
@@ -185,28 +185,56 @@ For every even $d$, (\ref{eq:den}) holds for $\Psi_d$ for all $n$.
 For even $d$ the shift count $sd$ is even, so every walk has sign $(-1)^L$, and the walk made only of rungs gives $|N_d(L)| \ge (d-1)^L$.
 \end{proof}
 
-For odd $d$ the sum cancels genuinely: $N_3(L) = 1, -2, 4, -7, 10, -9, -3, 31, -56, 5, 247, \dots$ changes sign irregularly. The walk is a free-fermion model after a gauge transformation. The hop with the rung rule is the free equation with boundary condition $P(\dots, y, y, \dots) = -P(\dots, y, y+1, \dots)$, and the coordinate Bethe ansatz \cite{Schutz1997} with amplitudes $A_\sigma = \operatorname{sgn}\sigma \prod_i (1 + w_{\sigma(i)})^{-i}$ satisfies it. Summing over final intervals imposes $\prod_j w_j = 1$, which leads to the following representation.
+For odd $d$ the sum cancels genuinely: $N_3(L) = 1, -2, 4, -7, 10, -9, -3, 31, -56, 5, 247, \dots$ changes sign irregularly. The walk is, however, a free-fermion model in disguise. All constant terms $\CT_w$ below are taken in $\Q((w_{d-1}))\cdots((w_0))$, indices run over $0, \dots, d-1$, and $V(w) = \prod_{i<j}(w_j - w_i)$.
 
-\begin{lemma}\label{lem:ct}
-With $\Lambda = \sum_{j=0}^{d-1} w_j^{-1}$ and
+\begin{proposition}\label{prop:walk}
+Let $P_L(y)$ be the total weight of the $L$-step walks from $(0, \dots, d-1)$ to $y_0 < \dots < y_{d-1}$. Then
+\begin{enumerate}
+\item $\displaystyle \sum_{L} P_L(y) \frac{z^L}{L!} = \det\bigl[\psi_{ij}(y_j)\bigr]$, with $\psi_{ij}(y) = \CT_w\bigl[ w^{y-i} (1+w)^{i-j} e^{z/w} \bigr]$;
+\item $\displaystyle N_d(L) = \CT_w\bigl[R_d(w) \Lambda^L\bigr]$, with $\Lambda = \sum_j w_j^{-1}$ and
 \[
-R_d(w) = \frac{\prod_{i<j}(w_j - w_i)}{\prod_{j}(1+w_j)^{d-1-j}\, w_j^{\,j} \cdot \bigl(1 - \prod_j w_j\bigr)},
+R_d(w) = \frac{V(w)}{\prod_j (1+w_j)^{d-1-j} w_j^{\,j} \cdot \bigl(1 - \prod_j w_j\bigr)};
 \]
-$N_d(L) = \CT_w\bigl[R_d(w)\Lambda^L\bigr]$, the constant term being taken in $\Q((w_{d-1}))\cdots((w_0))$.
-\end{lemma}
+\item $\displaystyle \sum_L N_d(L) \frac{z^L}{L!} = \sum_{s \ge 0} \det\bigl[T_{s+j-i}(z)\bigr]$, with $\displaystyle T_s(z) = \sum_{m \ge \max(0,-s)} (-1)^m \binom{m+d-2}{d-2} \frac{z^{m+s}}{(m+s)!}$;
+\item $\displaystyle N_d(L) = \sum_{\mu \vdash L,\ \ell(\mu) \le d} (-1)^{L - d\mu_d}\, f^\mu\, \dim_{GL(d-1)}(\mu_1 - \mu_d, \dots, \mu_{d-1} - \mu_d)$, where $f^\mu$ is the number of standard Young tableaux of shape $\mu$.
+\end{enumerate}
+\end{proposition}
 
-We have derived Lemma~\ref{lem:ct} from the Bethe propagator only in outline, and checked it exactly for $d = 3, 5$ and $L \le 6$; this derivation is the one ingredient of Theorems~\ref{thm:d3} and~\ref{thm:d5} that is not written out here in full. Through the Weyl integration formula and Schur expansions the same derivation gives $N_d(L) = \int_{SU(d)} (\operatorname{tr} U)^L \det(1 + U^{-1})^{-(d-1)}\, dU$ and the explicit sum
+\begin{proof}
+\emph{Part 1.} This is a coordinate Bethe ansatz, as in \cite{Schutz1997}. Let $D(y)$ be the determinant, defined for all $y \in \mathbb{Z}^d$, and let $e_j$ be the $j$-th unit vector. Since $\partial_z \psi_{ij}(y) = \psi_{ij}(y-1)$,
+\begin{equation}\label{eq:free}
+\partial_z D(y) = \sum_j D(y - e_j).
+\end{equation}
+Since $\psi_{i,j+1}(a) + \psi_{i,j+1}(a+1) = \psi_{ij}(a)$, adding the determinants with $(y_j, y_{j+1}) = (a,a)$ and $(a,a+1)$ gives one with two equal columns, so
+\begin{equation}\label{eq:bc}
+D(\dots, a, a, \dots) = -D(\dots, a, a+1, \dots).
+\end{equation}
+Let $y$ be strictly increasing. If $y - e_{j+1}$ is not, then $y_{j+1} = y_j + 1$, and by (\ref{eq:bc}) its term in (\ref{eq:free}) is $-D(y)$: exactly the rung of particle $j$. So on strictly increasing $y$, (\ref{eq:free}) is the recursion for $P_L$. It remains to check $z = 0$, where $\psi_{ij}(y) = \binom{i-j}{i-y}$. This vanishes if $y > i$, and also if $i \ge j$ and $y < j$. If $y_{d-1} > d-1$, the last column is zero; otherwise $y_j \le j$ for all $j$. If $y_0 < 0$, the first column is zero; otherwise $y_j \ge j$ for all $j$. So $D(y) = 0$ unless $y = (0, \dots, d-1)$, where the matrix $\binom{i-j}{i-j}$ is unitriangular and $D = 1$.
+
+\emph{Part 2.} The final intervals are $y_j = s+j$ with $s \ge 0$, as particles only move right. Taking row $i$ in the variable $w_i$,
 \[
-N_d(L) = \sum_{\mu \vdash L,\ \ell(\mu) \le d} (-1)^{L - d\mu_d}\, f^\mu\, \dim_{GL(d-1)}(\mu_1 - \mu_d, \dots, \mu_{d-1} - \mu_d),
+\det[\psi_{ij}(s+j)] = \CT_w \Bigl[ e^{z\Lambda} \prod_i w_i^s\, v_i^{-i} \cdot \det[v_i^{\,j}] \Bigr], \qquad v_i = \frac{w_i}{1+w_i},
 \]
-checked against the walks for $d \le 9$. For odd $d$, the Laplace method at the centre of $SU(d)$ predicts $N_d(L) \sim K_d L^{-(d^2-1)/2} d^L S_d(L \bmod d)$, and $S_d(r) = \sum_k \cos(2\pi k r/d)\,|2\cos(\pi k/d)|^{-d(d-1)}$ is provably nonzero with sign $(-1)^r \operatorname{sign}\cos(\pi r/d)$. Points of $SU(d)$ with an eigenvalue $-1$, where $|\operatorname{tr} U|$ reaches $\sqrt5$ for $d = 3$ and $4.76$ for $d = 5$, give competing oscillating terms, so the asymptotic regime sets in late.
+and $\det[v_i^{\,j}] = V(v) = V(w) / \prod_i (1+w_i)^{d-1}$.
+Summing over $s$ gives part 2; for each $L$ only finitely many $s$ contribute.
+
+\emph{Part 3.} For fixed $s$ and each power of $z$, the bracket above is a Laurent series in $w_0, \dots, w_{d-1}$ jointly, so its constant term is unchanged by permuting the variables. Averaging over permutations replaces $\prod_i v_i^{-i}$ by $\frac{1}{d!}\det[v_i^{-j}] = \frac{1}{d!}V(1/w)$, because $1/v_i = 1 + 1/w_i$. Hence
+\begin{equation}\label{eq:sym}
+\det[\psi_{ij}(s+j)] = \frac{1}{d!} \CT_w \Bigl[ e^{z\Lambda} V(w) V(1/w) \prod_i \frac{w_i^s}{(1+w_i)^{d-1}} \Bigr].
+\end{equation}
+As $T_s = \CT_w[w^s (1+w)^{-(d-1)} e^{z/w}]$, the same averaging applied to $\det[T_{s+j-i}]$, whose integrand contains $\prod_i w_i^{-i} \det[w_i^{\,j}]$, gives the right side of (\ref{eq:sym}) too.
+
+\emph{Part 4.} In (\ref{eq:sym}) expand $\Lambda^L = \sum_\mu f^\mu s_\mu(1/w)$ and, by Cauchy's identity, $\prod_i (1+w_i)^{-(d-1)} = \sum_\lambda (-1)^{|\lambda|} s_\lambda(1^{d-1}) s_\lambda(w)$, where $\lambda$ has at most $d-1$ rows. Schur functions are orthonormal for $\frac{1}{d!}\CT_w[\,\cdot\,V(w)V(1/w)]$, and $\prod_i w_i^s\, s_\lambda = s_{\lambda + (s^d)}$. So $\mu = \lambda + (s^d)$, $s = \mu_d$ and $|\lambda| = L - d\mu_d$.
+\end{proof}
+
+Summed over $s$, (\ref{eq:sym}) is formally the integral $\int_{SU(d)} (\operatorname{tr} U)^L \det(1 + U^{-1})^{-(d-1)}\, dU$. For odd $d$, the Laplace method at the centre of $SU(d)$ predicts $N_d(L) \sim K_d L^{-(d^2-1)/2} d^L S_d(L \bmod d)$, and $S_d(r) = \sum_k \cos(2\pi k r/d)\,|2\cos(\pi k/d)|^{-d(d-1)}$ is provably nonzero with sign $(-1)^r \operatorname{sign}\cos(\pi r/d)$. Points of $SU(d)$ with an eigenvalue $-1$, where $|\operatorname{tr} U|$ reaches $\sqrt5$ for $d = 3$ and $4.76$ for $d = 5$, give competing oscillating terms, so the asymptotic regime sets in late. We use this only as a guide.
 
 \begin{theorem}\label{thm:d3}
 $N_3(L) \neq 0$ for every $L \ge 0$; for $L \ge 200$ its sign is $+, -, -$ according to $L \bmod 3$. Hence (\ref{eq:den}) holds for $\Psi_3$ for every $n$.
 \end{theorem}
 
 \begin{proof}
-\emph{An ODE.} By Lemma~\ref{lem:ct}, $G(t) = \sum_L N_3(L)t^L$ is the iterated residue of the rational function $H = R_3/((1 - t\Lambda) w_0 w_1 w_2)$. Creative telescoping \cite{Chyzak2000} in ore\_algebra \cite{Kauers2015} eliminates $w_0, w_1, w_2$ in turn and yields an ODE of order 7 and degree 20 annihilating $G$. All expansions lie in $\Q((w_2))((w_1))((w_0))((t))$, where every nonzero polynomial is invertible and the residue of a derivative vanishes, so no boundary terms arise. Independently of the first two stages, the residues $H_1 = \operatorname{res}_{w_0} H$ (rational) and $H_2 = \operatorname{res}_{w_1} H_1 = A + B\sqrt{\Delta}$, $\Delta = (w_2 - t)^2 - 4t^2w_2^3$, can be written down explicitly, and the identity $P(H_2) = \partial_{w_2}(C_3 H_2)$ for the final telescoper $P$ and certificate $C_3$ holds exactly in $\Q(t, w_2)[s]/(s^2 - \Delta)$.
+\emph{An ODE.} By Proposition~\ref{prop:walk}(2), $G(t) = \sum_L N_3(L)t^L$ is the iterated residue of the rational function $H = R_3/((1 - t\Lambda) w_0 w_1 w_2)$. Creative telescoping \cite{Chyzak2000} in ore\_algebra \cite{Kauers2015} eliminates $w_0, w_1, w_2$ in turn and yields an ODE of order 7 and degree 20 annihilating $G$. All expansions lie in $\Q((w_2))((w_1))((w_0))((t))$, where every nonzero polynomial is invertible and the residue of a derivative vanishes, so no boundary terms arise. Independently of the first two stages, the residues $H_1 = \operatorname{res}_{w_0} H$ (rational) and $H_2 = \operatorname{res}_{w_1} H_1 = A + B\sqrt{\Delta}$, $\Delta = (w_2 - t)^2 - 4t^2w_2^3$, can be written down explicitly, and the identity $P(H_2) = \partial_{w_2}(C_3 H_2)$ for the final telescoper $P$ and certificate $C_3$ holds exactly in $\Q(t, w_2)[s]/(s^2 - \Delta)$.
 
 \emph{Exact values.} The ODE gives a recurrence of order 17 that factors as $Q \cdot \mathrm{rec}_6$, with $\mathrm{rec}_6$ of order 6. The leading coefficient of $Q$ has no nonnegative integer roots and $\mathrm{rec}_6$ holds for $L \le 394$, so $\mathrm{rec}_6$ holds for all $L$. Its leading coefficient vanishes only at $L = -7, -8$, and running it forward gives $N_3(L) \neq 0$ for $L \le 3000$. Its characteristic roots are $3\omega^k$ ($\omega = e^{2\pi i/3}$), $-1 \pm 2i$ and $-1$.
 
@@ -219,7 +247,7 @@ $N_5(L) \neq 0$ for every $L \ge 0$; for $L \ge 10000$ its sign is $+,-,+,+,-$ a
 \end{theorem}
 
 \begin{proof}
-\emph{A Wronskian sum.} Heine's identity turns the $SU(5)$ integral into a sum of Toeplitz determinants, and these are Wronskians: with $T_s(x) = \sum_{m\ge0} (-1)^m \binom{m+3}{3} x^{m+s}/(m+s)!$, which satisfies $T_s' = T_{s-1}$,
+\emph{A Wronskian sum.} For $d = 5$, $T_s(x) = \sum_{m} (-1)^m \binom{m+3}{3} x^{m+s}/(m+s)!$ satisfies $T_s' = T_{s-1}$, so the determinants in Proposition~\ref{prop:walk}(3) are Wronskians:
 \[
 E(x) = \sum_{L\ge0} N_5(L)\frac{x^L}{L!} = \sum_{K\ge0} W_K(x), \qquad W_K = W(T_K, T_{K+1}, \dots, T_{K+4}).
 \]
@@ -232,14 +260,14 @@ an identity in $\Q(K,x)^6$ that is checked exactly. Hence $P W_K = U_{K+1} - U_K
 
 \emph{The ODE.} Exact values $N_5(L)$ for $L \le 1500$ had determined, by linear algebra, a candidate operator $P_g$ of order 11 and degree 83 for $G_5(t) = \sum_L N_5(L)t^L$, with 482 equations to spare. The coefficients of $P(E) = 0$ give a recurrence for $N_5$, hence an operator annihilating $G_5$. From it we compute, in ore\_algebra, an operator of order 54 annihilating $P_g(G_5)$. Its indicial polynomial at $0$ has no integer roots, so it has no nonzero power-series solution, and $P_g(G_5) = 0$.
 
-\emph{Conclusion.} The recurrence of $P_g$, run forward exactly, gives $N_5(L) \neq 0$ for $L \le 10000$. The dominant singularities of $P_g$ are $\omega^k/5$, with $\omega = e^{2\pi i/5}$; a factor of degree 58 in its leading coefficient consists of apparent singularities, and $G_5$ is analytic for $|t| < 1/5$ because $|N_5(L)| \le 5^L$. Rigorous singularity analysis \cite{DMM2022,MelczerMezzarobba2022}, with two local changes to the path handling in ore\_algebra, gives $|N_5(n)|\, n^{12} 5^{-n} \ge |A_{n \bmod 5}| - 1.4\times10^{12}$ for $n \ge 10000$, with all $|A_r| \ge 7.4\times10^{12}$.
+\emph{Conclusion.} The recurrence of $P_g$, run forward exactly, gives $N_5(L) \neq 0$ for $L \le 10000$. The dominant singularities of $P_g$ are $\omega^k/5$, with $\omega = e^{2\pi i/5}$; a factor of degree 58 in its leading coefficient consists of apparent singularities, and $G_5$ is analytic for $|t| < 1/5$ because $|N_5(L)| \le 5^L$. Rigorous singularity analysis \cite{DMM2022,MelczerMezzarobba2022}, with two local changes to ore\_algebra (a detour around an apparent singularity, and direct summation on the outer circle), gives $|N_5(n)|\, n^{12} 5^{-n} \ge |A_{n \bmod 5}| - 1.4\times10^{12}$ for $n \ge 10000$, with all $|A_r| \ge 7.4\times10^{12}$.
 \end{proof}
 
 \section{Discussion}
 
 A single desktop extends the 1999 series by 49 and 32 terms. The gain in precision is a factor of about two for $p_c$, $\npar$ and $\beta$; $\nperp$ is limited by a $1$--$3\times10^{-9}$ offset between the critical point of the $\nperp$ ratio and the others, which is shrinking but not yet gone. The direct wall series settles $\tau_1 \neq 1$. Exact structure appears not at $p_c$ but at the non-physical singularities, whose exponents are integers or half-integers and whose moments step diffusively.
 
-On the exact side, Theorem~\ref{thm:main} proves that anisotropic DP has the natural-boundary behaviour seen in other unsolved models. Two questions remain: the isotropic function $S(p)$, which Theorem~\ref{thm:main} does not reach since a specialisation of a non-D-finite function can be D-finite; and the denominator formula~(\ref{eq:den}) for odd $d \ge 7$, which is equivalent to $N_d(L) \neq 0$ for all $L$. A complete write-up of the Bethe-ansatz step behind Lemma~\ref{lem:ct} would make Theorems~\ref{thm:d3} and~\ref{thm:d5} independent of the checks reported here.
+On the exact side, Theorem~\ref{thm:main} proves that anisotropic DP has the natural-boundary behaviour seen in other unsolved models. Two questions remain: the isotropic function $S(p)$, which Theorem~\ref{thm:main} does not reach since a specialisation of a non-D-finite function can be D-finite; and the denominator formula~(\ref{eq:den}) for odd $d \ge 7$, which is equivalent to $N_d(L) \neq 0$ for all $L$.
 
 \paragraph{Data and code.} The exact series, the enumeration engines (Rust), the analysis scripts and the computer-algebra certificates are available at\\ \url{https://github.com/bitflora/directed-percolation}.
 
