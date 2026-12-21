@@ -25,7 +25,7 @@ series to 220 terms and a non-D-finiteness theorem}
 \maketitle
 
 \begin{abstract}
-We extend the low-density series for directed percolation on the directed square lattice for the first time since 1999: bond to 220 terms and site to 190 terms (from 171 and 158), for the moments $S$, $\mu_{01}$, $\mu_{02}$ and $\mu_{20}$ of the pair connectedness, and give a new direct 130-term series for the mean cluster length next to a wall. Differential approximants give $p_c = 0.644700187(2)$, $\gamma = 2.277732(5)$, $\npar = 1.733850(3)$, $\nperp = 1.096849(4)$, $p_c^{\rm site} = 0.70548521(2)$ and, next to a wall, $\tau_1 = 1.00012(1)$, which excludes the conjecture $\tau_1 = 1$. Every published exact proposal for the bulk exponents is excluded, and none of the series satisfies a linear, algebraic or polynomial ODE within boxes of up to 211 unknowns. The non-physical singularities, in contrast, carry exact integer and half-integer exponents, with the moments stepping as in diffusive scaling. For the anisotropic model with straight and diagonal bond probabilities $p$ and $q$, we prove that the mean cluster size $S(p,q)$ is not D-finite in either variable: a primitive $k$-th root of unity first appears as a pole of $[q^{2k-2}]S$, carried by a single extremal graph. The exact multiplicity of every cyclotomic factor reduces to the non-vanishing of a signed count of exclusion walks, which we prove for even orders and for order 3, and show for order 5 conditional on a guessed ODE.
+We extend the low-density series for directed percolation on the directed square lattice for the first time since 1999: bond to 220 terms and site to 190 terms (from 171 and 158), for the moments $S$, $\mu_{01}$, $\mu_{02}$ and $\mu_{20}$ of the pair connectedness, and give a new direct 130-term series for the mean cluster length next to a wall. Differential approximants give $p_c = 0.644700187(2)$, $\gamma = 2.277732(5)$, $\npar = 1.733850(3)$, $\nperp = 1.096849(4)$, $p_c^{\rm site} = 0.70548521(2)$ and, next to a wall, $\tau_1 = 1.00012(1)$, which excludes the conjecture $\tau_1 = 1$. Every published exact proposal for the bulk exponents is excluded, and none of the series satisfies a linear, algebraic or polynomial ODE within boxes of up to 211 unknowns. The non-physical singularities, in contrast, carry exact integer and half-integer exponents, with the moments stepping as in diffusive scaling. For the anisotropic model with straight and diagonal bond probabilities $p$ and $q$, we prove that the mean cluster size $S(p,q)$ is not D-finite in either variable: a primitive $k$-th root of unity first appears as a pole of $[q^{2k-2}]S$, carried by a single extremal graph. The exact multiplicity of every cyclotomic factor reduces to the non-vanishing of a signed count of exclusion walks, which we prove for even orders and, with computer assistance, for orders 3 and 5.
 \end{abstract}
 
 \section{Introduction}
@@ -195,7 +195,7 @@ R_d(w) = \frac{\prod_{i<j}(w_j - w_i)}{\prod_{j}(1+w_j)^{d-1-j}\, w_j^{\,j} \cdo
 $N_d(L) = \CT_w\bigl[R_d(w)\Lambda^L\bigr]$, the constant term being taken in $\Q((w_{d-1}))\cdots((w_0))$.
 \end{lemma}
 
-We have derived Lemma~\ref{lem:ct} from the Bethe propagator only in outline, and checked it exactly for $d = 3, 5$ and $L \le 6$; it is the one ingredient of Theorem~\ref{thm:d3} that is not written out here in full. Through the Weyl integration formula and Schur expansions the same derivation gives $N_d(L) = \int_{SU(d)} (\operatorname{tr} U)^L \det(1 + U^{-1})^{-(d-1)}\, dU$ and the explicit sum
+We have derived Lemma~\ref{lem:ct} from the Bethe propagator only in outline, and checked it exactly for $d = 3, 5$ and $L \le 6$; this derivation is the one ingredient of Theorems~\ref{thm:d3} and~\ref{thm:d5} that is not written out here in full. Through the Weyl integration formula and Schur expansions the same derivation gives $N_d(L) = \int_{SU(d)} (\operatorname{tr} U)^L \det(1 + U^{-1})^{-(d-1)}\, dU$ and the explicit sum
 \[
 N_d(L) = \sum_{\mu \vdash L,\ \ell(\mu) \le d} (-1)^{L - d\mu_d}\, f^\mu\, \dim_{GL(d-1)}(\mu_1 - \mu_d, \dots, \mu_{d-1} - \mu_d),
 \]
@@ -214,13 +214,32 @@ $N_3(L) \neq 0$ for every $L \ge 0$; for $L \ge 200$ its sign is $+, -, -$ accor
 $N_3(n) = \sum_{\rho} \rho^{-n} \bigl[\sum_{k=4}^{11} c_{\rho,k} n^{-k} + E_\rho \log n \cdot n^{-12}\bigr]$ over $\rho \in \{1/3, 1/(3\omega), 1/(3\omega^2)\}$, with $|E_\rho| \le 6.5\times10^{16}$; $G$ is analytic at the singular points of the ODE inside $|t| < 1/3$, because $|N_3(L)| \le 3^L$. In exact arithmetic $|N_3(n)|\, n^4 3^{-n} \ge |A_{n \bmod 3}| - 2.15$ for $n \ge 200$, with $|A_0| \ge 30.0$ and $|A_1| = |A_2| \ge 14.6$.
 \end{proof}
 
-\paragraph{$d = 5$.} A Toeplitz-determinant form of the $SU(5)$ integral (Heine's identity) gives $N_5(L)$ exactly for $L \le 1500$, with no zeros; it agrees with the Young-diagram sum for $L \le 60$. These values determine a guessed ODE of order 11 and degree 83 for $G_5(t) = \sum_L N_5(L)t^L$, with 482 equations to spare. Its dominant singularities are $\omega^k/5$, the singular-set points $(1/t + 1)^4 + 256 = 0$ have modulus $1/4.7599$, and a degree-58 factor consists of apparent singularities. Running its recurrence forward gives $N_5(L) \ne 0$ for $L \le 10000$, and rigorous singularity analysis covers $L \ge 10000$, with signs $+,-,+,+,-$ by $L \bmod 5$. \emph{Hence, if the guessed ODE holds, (\ref{eq:den}) holds for $\Psi_5$ for every $n$.} Creative telescoping in six variables did not finish. Explicit residues reduce the problem to four variables, but the third residue is then a period of an elliptic curve, and generic a priori bounds on telescoper size \cite{BLS2013} exceed the available data by about twenty orders of magnitude.
+\begin{theorem}\label{thm:d5}
+$N_5(L) \neq 0$ for every $L \ge 0$; for $L \ge 10000$ its sign is $+,-,+,+,-$ according to $L \bmod 5$. Hence (\ref{eq:den}) holds for $\Psi_5$ for every $n$.
+\end{theorem}
+
+\begin{proof}
+\emph{A Wronskian sum.} Heine's identity turns the $SU(5)$ integral into a sum of Toeplitz determinants, and these are Wronskians: with $T_s(x) = \sum_{m\ge0} (-1)^m \binom{m+3}{3} x^{m+s}/(m+s)!$, which satisfies $T_s' = T_{s-1}$,
+\[
+E(x) = \sum_{L\ge0} N_5(L)\frac{x^L}{L!} = \sum_{K\ge0} W_K(x), \qquad W_K = W(T_K, T_{K+1}, \dots, T_{K+4}).
+\]
+
+\emph{Telescoping in $K$.} The function $f = T_{K+4}$ satisfies $x f'' + (x-K-3) f' - K f = 0$, and the other $T_s$ in $W_K$ are its derivatives. So $W_K = c(K,x) \cdot V$, where $V = (f^r f'^{\,5-r})_{0 \le r \le 5}$, and both $d/dx$ and $K \to K+1$ act on $V$ by explicit $6 \times 6$ matrices $M_D$ and $M_S$. We found an operator $P = \sum_{i\le 15} p_i(x)\, d^i/dx^i$ of degree 64 and a certificate $u \in \Q[K,x]^6$ with
+\[
+u(K+1) M_S(K) - u(K) = \sum_i p_i(x)\, c_i(K,x), \qquad c_0 = c, \quad c_{i+1} = \partial_x c_i + c_i M_D ,
+\]
+an identity in $\Q(K,x)^6$ that is checked exactly. Hence $P W_K = U_{K+1} - U_K$ with $U_K = u(K,x)\cdot V$. Since $u(0,x) = 0$ and $U_K \to 0$ as formal power series, summing over $K$ gives $P(E) = 0$.
+
+\emph{The ODE.} Exact values $N_5(L)$ for $L \le 1500$ had determined, by linear algebra, a candidate operator $P_g$ of order 11 and degree 83 for $G_5(t) = \sum_L N_5(L)t^L$, with 482 equations to spare. The coefficients of $P(E) = 0$ give a recurrence for $N_5$, hence an operator annihilating $G_5$. From it we compute, in ore\_algebra, an operator of order 54 annihilating $P_g(G_5)$. Its indicial polynomial at $0$ has no integer roots, so it has no nonzero power-series solution, and $P_g(G_5) = 0$.
+
+\emph{Conclusion.} The recurrence of $P_g$, run forward exactly, gives $N_5(L) \neq 0$ for $L \le 10000$. The dominant singularities of $P_g$ are $\omega^k/5$, with $\omega = e^{2\pi i/5}$; a factor of degree 58 in its leading coefficient consists of apparent singularities, and $G_5$ is analytic for $|t| < 1/5$ because $|N_5(L)| \le 5^L$. Rigorous singularity analysis \cite{DMM2022,MelczerMezzarobba2022}, with two local changes to the path handling in ore\_algebra, gives $|N_5(n)|\, n^{12} 5^{-n} \ge |A_{n \bmod 5}| - 1.4\times10^{12}$ for $n \ge 10000$, with all $|A_r| \ge 7.4\times10^{12}$.
+\end{proof}
 
 \section{Discussion}
 
 A single desktop extends the 1999 series by 49 and 32 terms. The gain in precision is a factor of about two for $p_c$, $\npar$ and $\beta$; $\nperp$ is limited by a $1$--$3\times10^{-9}$ offset between the critical point of the $\nperp$ ratio and the others, which is shrinking but not yet gone. The direct wall series settles $\tau_1 \neq 1$. Exact structure appears not at $p_c$ but at the non-physical singularities, whose exponents are integers or half-integers and whose moments step diffusively.
 
-On the exact side, Theorem~\ref{thm:main} proves that anisotropic DP has the natural-boundary behaviour seen in other unsolved models. Two questions remain: the isotropic function $S(p)$, which Theorem~\ref{thm:main} does not reach since a specialisation of a non-D-finite function can be D-finite; and the denominator formula~(\ref{eq:den}) for odd $d \ge 5$, which is equivalent to $N_d(L) \neq 0$ for all $L$. A complete write-up of the Bethe-ansatz step behind Lemma~\ref{lem:ct} would make Theorem~\ref{thm:d3} independent of the checks reported here.
+On the exact side, Theorem~\ref{thm:main} proves that anisotropic DP has the natural-boundary behaviour seen in other unsolved models. Two questions remain: the isotropic function $S(p)$, which Theorem~\ref{thm:main} does not reach since a specialisation of a non-D-finite function can be D-finite; and the denominator formula~(\ref{eq:den}) for odd $d \ge 7$, which is equivalent to $N_d(L) \neq 0$ for all $L$. A complete write-up of the Bethe-ansatz step behind Lemma~\ref{lem:ct} would make Theorems~\ref{thm:d3} and~\ref{thm:d5} independent of the checks reported here.
 
 \paragraph{Data and code.} The exact series, the enumeration engines (Rust), the analysis scripts and the computer-algebra certificates are available at\\ \url{https://github.com/bitflora/directed-percolation}.
 
@@ -263,8 +282,6 @@ On the exact side, Theorem~\ref{thm:main} proves that anisotropic DP has the nat
 \bibitem{DMM2022} R. Dong, S. Melczer and M. Mezzarobba, Computing error bounds for asymptotic expansions of regular P-recursive sequences, preprint (2022).
 
 \bibitem{MelczerMezzarobba2022} S. Melczer and M. Mezzarobba, Sequence positivity through numeric analytic continuation: uniqueness of the Canham model for biomembranes, \emph{Combinatorial Theory} \textbf{2} (2022).
-
-\bibitem{BLS2013} A. Bostan, P. Lairez and B. Salvy, Creative telescoping for rational functions using the Griffiths--Dwork method, in \emph{Proc. ISSAC 2013} (ACM, 2013) 93.
 
 \end{thebibliography}
 
