@@ -19,6 +19,8 @@ Main findings from the literature search (computed results are in [FINDINGS.md](
 - The 1+1 experiments are Couette and pipe flow. The liquid-crystal experiments are 2+1. All measure exponents to about two digits.
 - With the 1999 algorithm, this 16 GB machine would reach only about order 179. The new engine needs roughly 6× less memory for the same series, which put order 171 within reach locally: about 12 min per prime for S, μ₀₁, μ₀₂ (u32, `--no-x`, 2.2 GB) and about 23 min per prime for all moments (u16, 2.1 GB working set, while another job used every core). Out-of-core streaming (`--spill`) then took the series past 171 on a single desktop: bond 220 took about 45 h on 12 threads with a 3.7 GB heap, its largest layer (105 GB) on disk (F18).
 
+A short paper draft for submission is in [paper/dp_paper.tex](paper/dp_paper.tex).
+
 Read these files in order:
 
 0. [Findings](FINDINGS.md): what has been computed and verified, with evidence.

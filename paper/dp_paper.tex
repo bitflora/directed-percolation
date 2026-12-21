@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\npar}{\nu_\parallel}
+\newcommand{\nperp}{\nu_\perp}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\CT}{\operatorname{CT}}
+
+\title{Directed percolation on the square lattice:\\
+series to 220 terms and a non-D-finiteness theorem}
+\author{Tim Jasko}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the low-density series for directed percolation on the directed square lattice for the first time since 1999: bond to 220 terms and site to 190 terms (from 171 and 158), for the moments $S$, $\mu_{01}$, $\mu_{02}$ and $\mu_{20}$ of the pair connectedness, and give a new direct 130-term series for the mean cluster length next to a wall. Differential approximants give $p_c = 0.644700187(2)$, $\gamma = 2.277732(5)$, $\npar = 1.733850(3)$, $\nperp = 1.096849(4)$, $p_c^{\rm site} = 0.70548521(2)$ and, next to a wall, $\tau_1 = 1.00012(1)$, which excludes the conjecture $\tau_1 = 1$. Every published exact proposal for the bulk exponents is excluded, and none of the series satisfies a linear, algebraic or polynomial ODE within boxes of up to 211 unknowns. The non-physical singularities, in contrast, carry exact integer and half-integer exponents, with the moments stepping as in diffusive scaling. For the anisotropic model with straight and diagonal bond probabilities $p$ and $q$, we prove that the mean cluster size $S(p,q)$ is not D-finite in either variable: a primitive $k$-th root of unity first appears as a pole of $[q^{2k-2}]S$, carried by a single extremal graph. The exact multiplicity of every cyclotomic factor reduces to the non-vanishing of a signed count of exclusion walks, which we prove for even orders and for order 3, and show for order 5 conditional on a guessed ODE.
+\end{abstract}
+
+\section{Introduction}
+
+Directed percolation (DP) is the generic universality class of transitions into an absorbing state \cite{Hinrichsen2000}, and in $1+1$ dimensions it has been observed in turbulent Couette and pipe flow \cite{Lemoult2016}. No exponent is known exactly. The most precise estimates come from low-density series for bond and site DP on the directed square lattice, computed by Jensen in 1999 to 171 and 158 terms \cite{Jensen1999a} with a transfer-matrix algorithm whose cost grows as $2^{n/8}$. Those series have not been extended since.
+
+This paper reports three results. First, an independent reimplementation of Jensen's algorithm, with symmetry reductions, tighter bounds and out-of-core storage, extends both series on a single desktop machine (section~\ref{sec:series}). Second, at the new length the physical exponents show no exact structure, while the non-physical singularities do (section~\ref{sec:analysis}). Third, we prove that the anisotropic mean cluster size is not D-finite (section~\ref{sec:aniso}). Jensen computed the anisotropic coefficients in 1995 and saw the build-up of roots of unity typical of unsolved models \cite{GuttmannEnting1996,Guttmann2000}, and Guttmann conjectured that two-dimensional DP is not D-finite \cite{Guttmann2005}; no proof has appeared. The isotropic function $S(p) = S(p,p)$ remains open.
+
+\section{Series}\label{sec:series}
+
+Let $C(x,t)$ be the probability that site $(x,t)$ is connected to the origin, and $\mu_{kl} = \sum_{x,t} x^k t^l C(x,t)$. Below $p_c$, $S = \mu_{00} \sim (p_c - p)^{-\gamma}$, $\mu_{0l} \sim (p_c-p)^{-(\gamma + l\npar)}$ and $\mu_{20} \sim (p_c-p)^{-(\gamma+2\nperp)}$.
+
+\paragraph{Algorithm.} We follow Jensen's non-nodal path-union transfer matrix \cite{Jensen1999a}: $C(x,t)$ is a signed sum over unions of directed paths from the origin, with sign $(-1)^{c}$, $c$ the number of vertices with two incoming bonds. The update rules were re-derived independently. The new engine adds (i) translation reduction, with positions carried as three moment polynomials; (ii) mirror reduction; (iii) per-state coefficient windows from an interval-cover lower bound on the bonds already placed, trimmed to their nonzero range after every step; (iv) block-parallel column steps; and (v) out-of-core streaming, so the largest layer lives on disk. Items (i)--(iii) reduce memory per prime by about a factor of 6 at fixed order; the growth rate stays $2^{1/8}$ per term. Coefficients are computed modulo 31-bit primes and combined by the Chinese remainder theorem, with one prime beyond what the coefficient size requires as a check.
+
+\paragraph{Wall.} For DP next to an impenetrable wall, Jensen derived the exponent $\tau_1$ of the mean cluster length $T = \sum_t P(t)$ from a scaling relation and asked for a direct series \cite{Jensen1999b}. A second engine keeps every row state of the path-union expansion and obtains $P(t)$ by inclusion--exclusion over the wet sites of row $t$.
+
+\paragraph{Verification.} The bulk engine agrees to order 15 (bond and site) with three independent exact methods: inclusion--exclusion over path sets, the Domany--Kinzel transfer matrix, and the path-union expansion. The wall engine agrees to order 30 with the last two. Each shorter production series is an exact prefix of the longer ones, and the 171- and 158-term series reproduce Jensen's. The wall series reproduces every entry of the 67-term table of \cite{EGJT1996}, including the coefficients above order 49 that rested on a conjectured closed form.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Series & Terms & Primes & Peak states & Largest layer & Time per prime \\
+\midrule
+Bond, 4 moments & 220 & 9 & $6.9\times10^8$ & 105 GB & 4.2--5.7 h \\
+Site, 4 moments & 190 & 9 & $1.7\times10^8$ & 25 GB & 0.8--0.9 h \\
+Wall, 6 series  & 130 & 6 & $3.4\times10^8$ & 16 GB & 1.8--2.2 h \\
+\bottomrule
+\end{tabular}
+\caption{New series. Times are for 12 threads on a 12-core desktop (Ryzen 9 9900X, 32 GB). The bond run used a 3.7 GB heap and moved 7.2 TB through disk per prime.}
+\label{tab:series}
+\end{table}
+
+\section{Analysis}\label{sec:analysis}
+
+We use first-order inhomogeneous differential approximants \cite{GuttmannJoyce1972} with $K = 2, 3$ and the same ensembles as \cite{Jensen1999a}, applied to $S$, $\mu_{20}$ and the ratios $R_1 = \mu_{02}/\mu_{01}$ (exponent $\npar$) and $R_2 = \mu_{20}\mu_{02}/\mu_{01}^2$ (exponent $2\nperp$). Biased approximants fix $p_c$. Table~\ref{tab:estimates} summarises the results.
+
+\paragraph{Bond.} From 171 to 220 terms the spread of the critical points of $S$, $R_1$, $R_2$ and $\mu_{20}$ fell from $10.7$ to $2.8\times10^{-9}$, giving $p_c = 0.644700187(2)$. The exponent errors propagate this window through the biased scans ($d\gamma/dp_c \approx 2.5\times10^3$, $d\npar/dp_c \approx 1.4\times10^3$). The critical point of $R_2$ sits $1$--$3\times10^{-9}$ above the others; the second estimator $\mu_{20}/S$ of $2\nperp$ agrees with $R_2$ to $3\times10^{-10}$, so the offset is not an artefact of the ratio. It is the main limit on $\nperp$.
+
+\paragraph{Site.} Every site exponent at 190 terms lies within $8\times10^{-5}$ of the bond value and is still approaching it. Imposing the bond $\npar$ and $2\nperp$ on biased site approximants gives $p_c^{\rm site}$.
+
+\paragraph{Wall.} Biased approximants for $T$ at $p_c$ give $\tau_1 = 1.000124$, $1.000118$ and $1.000120$ for $K = 2$, 3 and 4 at 130 terms (a spread of $4\times10^{-5}$ at 120 terms), and $K = 3$ has moved by $2\times10^{-6}$ since 120 terms. Hence $\tau_1 = 1.00012(1)$, against $1.00014(2)$ from Jensen's scaling relation \cite{Jensen1999b}. The conjecture $\tau_1 = 1$ lies 12 standard errors away.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Quantity & This work & Jensen 1999 \\
+\midrule
+$p_c$ (bond) & 0.644700187(2) & 0.644700185(5) \\
+$p_c$ (site) & 0.70548521(2) & 0.70548522(4) \\
+$\gamma$ & 2.277732(5) & 2.277730(5) \\
+$\npar$ & 1.733850(3) & 1.733847(6) \\
+$\nperp$ & 1.096849(4) & 1.096854(4) \\
+$\beta = (\npar + \nperp - \gamma)/2$ & 0.276484(4) & 0.276486(8) \\
+$z = \npar/\nperp$ & 1.580753(4) & 1.580745(10) \\
+$\tau_1$ (wall) & 1.00012(1), direct & 1.00014(2), scaling \\
+\bottomrule
+\end{tabular}
+\caption{Estimates from 220 bond, 190 site and 130 wall terms, with Jensen's values \cite{Jensen1999a,Jensen1999b}.}
+\label{tab:estimates}
+\end{table}
+
+\paragraph{Exact forms.} The rational conjecture of Essam, Guttmann and De'Bell \cite{EGD1988}, $\gamma = 41/18$, $\nperp = 79/72$, $\npar = 26/15$, is excluded by 9, 93 and 172 standard errors; the golden-ratio value $\beta = (1 - 1/\sqrt5)/2$ \cite{Sire2002} by 23. We also searched a class fixed in advance: rationals with denominator at most 200 and surds $(a \pm b\sqrt{d})/c$ with $2 \le d \le 30$ squarefree and $|a|, b, c \le 12$, against $\gamma$, $\npar$, $\nperp$, $\beta$, $\delta$, $z$, $\tau_1$ and both critical points. Chance predicts 2.4 matches within two standard errors; one was found, $\nperp \approx (10+\sqrt{10})/12$ at $1.9\sigma$.
+
+\paragraph{No small equation.} Modulo two 62-bit primes, with ten equations to spare, none of the bond, site or wall series satisfies a linear ODE, an inhomogeneous linear ODE, an algebraic equation or a polynomial ODE $P(x, f, f', \dots, f^{(k)}) = 0$ with at most 211 (bond), 181 (site) or 121 (wall) unknown coefficients, for every order--degree shape. At the same length the method finds planted examples of each class, including a Riccati series that is not D-finite. The exclusion is bounded: known D-finite lattice series, such as the Ising $\tilde\chi^{(5)}$, need operators outside these boxes \cite{Bostan2009}.
+
+\paragraph{Non-physical singularities.} Approximant zeros locate three complex pairs near modulus $0.47$--$0.49$ on the bond lattice, $A = -0.2260976(10) \pm 0.4399122(10)i$, $B = 0.0100(1) \pm 0.4749(1)i$ and $C = 0.139 \pm 0.451i$, in agreement with \cite{Jensen1999a} and about ten times sharper for $B$ and $C$. Building them into the approximants as fixed zeros, or by a M\"obius change of variable, does not sharpen $R_2$. Table~\ref{tab:nonphys} lists the exponents, from the indicial equation at each zero refined in ball arithmetic, in the convention $f \sim (1 - x/x_s)^{-\lambda}$, opposite to that of \cite{Jensen1999a}. Three patterns hold.
+\begin{itemize}
+\item At the site negative-axis point $N$ the exponents are $-\tfrac12, \tfrac12, \tfrac32, \tfrac12$ to $2\times10^{-6}$.
+\item Pair $A$ is integer on both lattices, $-3, -2, -1, -2$, so the singularities are $(1-x/x_s)^n \log(1-x/x_s)$.
+\item Pair $B$, for which no exponents were known, is half-integer on both lattices: $-\tfrac{13}{2}, -\tfrac{11}{2}, -\tfrac92, -\tfrac{11}{2}$.
+\end{itemize}
+At every resolved point the exponents of $S$, $\mu_{01}$, $\mu_{02}$, $\mu_{20}$ are $\lambda, \lambda+1, \lambda+2, \lambda+1$: formally $\npar = 1$ and $2\nperp = 1$, diffusive scaling with $z = 2$. The bond point $N \approx -0.51671$ is the exception, with $S$ exponent $0.0744(10)$, stable from 180 to 220 terms. We also find the real part of the site pair $A$ to be $-0.26627809(2)$; the value printed in \cite{Jensen1999a}, $-0.2661783(4)$, differs by a transposition of digits.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+Point & Position & $S$ & $\mu_{01}$ & $\mu_{02}$ & $\mu_{20}$ \\
+\midrule
+site $N$ & $-0.4519521645(10)$ & $-0.4999990(3)$ & $0.5000020(6)$ & $1.500003(1)$ & $0.499995(2)$ \\
+site $A$ & $-0.26627809 \pm 0.38478114i$ & $-2.99992(9)$ & $-1.99989(4)$ & $-0.99990(4)$ & $-1.9998(5)$ \\
+site $B$ & $-0.05240 \pm 0.48407i$ & $-6.48(5)$ & $-5.49(3)$ & $-4.51(2)$ & $-5.51(12)$ \\
+bond $A$ & $-0.2260976 \pm 0.4399122i$ & $-3.01(3)$ & $-2.00(1)$ & $-0.997(5)$ & $-2.03(2)$ \\
+bond $B$ & $0.0100 \pm 0.4749i$ & $-6.6(3)$ & $-5.5(2)$ & $-4.4(2)$ & $-5.6(3)$ \\
+\bottomrule
+\end{tabular}
+\caption{Exponents $\lambda$ at the non-physical singularities (site 190 terms, bond 220).}
+\label{tab:nonphys}
+\end{table}
+
+\section{Anisotropic DP}\label{sec:aniso}
+
+Give each straight bond (from $(x,t)$ to $(x,t+1)$) probability $p$ and each diagonal bond (to $(x+1,t+1)$) probability $q$; $q = p$ is bond DP. Write the mean cluster size as $S(p,q) = \sum_{n\ge0} H_n(p)\, q^n$. Let $\Psi_d$ denote the $d$-th cyclotomic polynomial.
+
+\subsection{Non-D-finiteness}
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item Each $H_n$ is rational, and its denominator divides $\prod_{d \le \lfloor n/2\rfloor + 1} \Psi_d^{\,n+3-2d}$.
+\item For every $k \ge 1$,
+\[
+H_{2k-2}(p) = \frac{(-1)^{k-1} p^{k(k-1)}}{(1-p^k)\prod_{j<k}(1-p^j)^2} + (\text{terms with poles only at roots of unity of order} < k),
+\]
+so every primitive $k$-th root of unity is a simple pole of $H_{2k-2}$.
+\item $S(p,q)$ is not D-finite in $q$ over $\Q(p)$, and, since $S(p,q) = S(q,p)$, not D-finite in $p$ over $\Q(q)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Path-union expansion.} By inclusion--exclusion over sets of open paths, $P(0 \to v) = \sum_G (-1)^{c(G)} \prod_{e \in G} p_e$, summed over unions $G$ of directed paths from $0$ to $v$, with $c = E - V + 1$ \cite{SatyanarayanaProbhakar1978}; this holds for arbitrary bond probabilities. Summing over $v$, $H_n = \sum_G (-1)^{c(G)} p^{s(G)}$ over path-union graphs with $n$ diagonal and $s(G)$ straight bonds; finitely many contribute to each monomial.
+
+\emph{Slices.} Let $j_t$ be the number of vertices of $G$ at time $t$, and $d_t$ the number of diagonal bonds from time $t$ to $t+1$. Every vertex but the sink has an out-bond and every vertex but the origin an in-bond, and straight bonds stay in their column, so $|j_{t+1} - j_t| \le d_t$. A layer with $d_t = 0$ continues every vertex straight. Deleting such plain layers maps $G$ to a plain-free graph $G'$ with slices $j_0 = 1, \dots, j_E = 1$, $E \le n$; reinserting $\ell_i \ge 0$ plain layers at slice $i$ multiplies the weight by $p^{j_i \ell_i}$ and leaves $c$ unchanged. Hence
+\begin{equation}\label{eq:plainfree}
+H_n = \sum_{G'} (-1)^{c(G')} p^{s(G')} \prod_{i=0}^{E} \frac{1}{1 - p^{j_i}},
+\end{equation}
+a finite sum, so $H_n$ is rational.
+
+\emph{Bound.} $\Psi_d$ comes only from slices with $j_i \ge d$; let $a \le b$ be the first and last. Rising from 1 to $d$ costs $d-1$ diagonal bonds before $a$, falling costs $d - 1$ after $b$, and each of the $b - a$ layers between costs at least one. So at most $n - 2d + 3$ slices have $j_i \ge d$, and $d \le \lfloor n/2 \rfloor + 1$. This proves part 1.
+
+\emph{The diamond.} Let $n = 2k-2$. A slice with $k \mid j_i$ then forces the budget to be tight: one slice of width $k$, every earlier layer rising and every later layer falling by exactly $d_t$. A tight rising layer keeps every column and adds new columns to the right of existing ones, so from $\{0\}$ the slices are $\{0, \dots, t\}$: each layer splits the rightmost strand, with sign $+1$. In a tight falling layer each removed column ends with a single diagonal bond into an occupied column. If a slice had a gap, the largest column below the gap and the largest column overall could never be removed, and no single sink would be reached; so slices stay intervals, and removing a set from an interval leaves an interval only if the set is a prefix or suffix. A suffix contains the last column, whose diagonal target is empty; a prefix of length $\ge 2$ removes a column whose target is also removed. So each falling layer merges the leftmost strand, creating one vertex of in-degree two. Exactly one $G'$ therefore has a slice divisible by $k$: slices $1, 2, \dots, k, \dots, 2, 1$, weight $p^{k(k-1)}$, sign $(-1)^{k-1}$. All other $G'$ have slices $< k$. At a primitive $k$-th root $\zeta$ the diamond's residue is a nonzero multiple of $\zeta^{k(k-1)}/\prod_{j<k}(1-\zeta^j)^2$. This proves part 2.
+
+\emph{Part 3.} By part 2 the poles of the $H_n$ include all roots of unity, which have infinitely many accumulation points. By Rechnitzer's criterion \cite{Rechnitzer2006}, if $\sum_n H_n(x) y^n$ with rational $H_n$ is D-finite in $y$, the poles of the $H_n$ have only finitely many accumulation points.
+\end{proof}
+
+Exact computation of $H_n$ for $n \le 20$, by rational reconstruction from evaluations modulo two primes, confirms part 2 for $k \le 9$ (the diamond term carries the whole $\Psi_k$) and shows that the bound of part 1 is attained for every $d$:
+\begin{equation}\label{eq:den}
+\operatorname{den} H_n = \prod_{d \le \lfloor n/2 \rfloor + 1} \Psi_d^{\,n+3-2d}\qquad (n \le 20).
+\end{equation}
+Compared with directed bond animals \cite{Rechnitzer2006}, the threshold $n = 2k-2$ is the same, but the non-cancellation step is easier: because every path-union graph reconverges to a single sink, each extra strand is paid for twice, and at the threshold a single signed graph carries the pole.
+
+\subsection{When the bound is attained}
+
+\begin{theorem}\label{thm:plateau}
+Let $d \ge 2$, $n \ge 2d - 2$ and $L = n - 2d + 2$. Then $\Psi_d$ has multiplicity exactly $n+3-2d$ in $\operatorname{den} H_n$ if and only if $N_d(L) \neq 0$, where $N_d(L)$ is the following signed walk count. Place $d$ particles on $\mathbb{Z}$ at $0, 1, \dots, d-1$. At each of $L$ steps choose a particle; if the site to its right is empty it hops there (weight $+1$), otherwise nothing moves (weight $-1$). $N_d(L)$ is the total weight of walks that end on an interval $\{s, \dots, s+d-1\}$.
+\end{theorem}
+
+\begin{proof}
+In~(\ref{eq:plainfree}), attaining the bound requires $L+1$ slices divisible by $d$, which forces the tight budget of the proof of Theorem~\ref{thm:main} with exactly one diagonal bond per layer between $a$ and $b$. Then $|j_{t+1} - j_t| \le 1$, and since $0$ and $2d$ cannot be reached in one step, every slice in $[a, b]$ has width exactly $d$. The rise and fall are the diamond's. A plateau layer has either $d$ straight bonds and one diagonal bond onto an occupied column (a vertex of in-degree two: weight $p^d q$, sign $-1$), or $d - 1$ straight bonds and one strand leaving by its diagonal into an empty column (weight $p^{d-1}q$, sign $+1$). These are the moves of the walk, and the final slice must be an interval. The leading term is therefore
+\[
+\frac{(-1)^{d-1} p^{d(d-1)} W_{d,L}(p)}{(1-p^d)^{L+1}\prod_{j<d}(1-p^j)^2}, \qquad W_{d,L}(p) = \sum (-1)^{\#\rm rungs} p^{d\,\#{\rm rungs} + (d-1)\#{\rm shifts}},
+\]
+and every other graph has fewer slices divisible by $d$. A walk ending on $\{s, \dots, s+d-1\}$ has $sd$ shifts, so its exponent is divisible by $d$ and $W_{d,L}(\zeta) = W_{d,L}(1) = N_d(L)$ at a primitive $d$-th root $\zeta$.
+\end{proof}
+
+\begin{corollary}
+For every even $d$, (\ref{eq:den}) holds for $\Psi_d$ for all $n$.
+\end{corollary}
+\begin{proof}
+For even $d$ the shift count $sd$ is even, so every walk has sign $(-1)^L$, and the walk made only of rungs gives $|N_d(L)| \ge (d-1)^L$.
+\end{proof}
+
+For odd $d$ the sum cancels genuinely: $N_3(L) = 1, -2, 4, -7, 10, -9, -3, 31, -56, 5, 247, \dots$ changes sign irregularly. The walk is a free-fermion model after a gauge transformation. The hop with the rung rule is the free equation with boundary condition $P(\dots, y, y, \dots) = -P(\dots, y, y+1, \dots)$, and the coordinate Bethe ansatz \cite{Schutz1997} with amplitudes $A_\sigma = \operatorname{sgn}\sigma \prod_i (1 + w_{\sigma(i)})^{-i}$ satisfies it. Summing over final intervals imposes $\prod_j w_j = 1$, which leads to the following representation.
+
+\begin{lemma}\label{lem:ct}
+With $\Lambda = \sum_{j=0}^{d-1} w_j^{-1}$ and
+\[
+R_d(w) = \frac{\prod_{i<j}(w_j - w_i)}{\prod_{j}(1+w_j)^{d-1-j}\, w_j^{\,j} \cdot \bigl(1 - \prod_j w_j\bigr)},
+\]
+$N_d(L) = \CT_w\bigl[R_d(w)\Lambda^L\bigr]$, the constant term being taken in $\Q((w_{d-1}))\cdots((w_0))$.
+\end{lemma}
+
+We have derived Lemma~\ref{lem:ct} from the Bethe propagator only in outline, and checked it exactly for $d = 3, 5$ and $L \le 6$; it is the one ingredient of Theorem~\ref{thm:d3} that is not written out here in full. Through the Weyl integration formula and Schur expansions the same derivation gives $N_d(L) = \int_{SU(d)} (\operatorname{tr} U)^L \det(1 + U^{-1})^{-(d-1)}\, dU$ and the explicit sum
+\[
+N_d(L) = \sum_{\mu \vdash L,\ \ell(\mu) \le d} (-1)^{L - d\mu_d}\, f^\mu\, \dim_{GL(d-1)}(\mu_1 - \mu_d, \dots, \mu_{d-1} - \mu_d),
+\]
+checked against the walks for $d \le 9$. For odd $d$, the Laplace method at the centre of $SU(d)$ predicts $N_d(L) \sim K_d L^{-(d^2-1)/2} d^L S_d(L \bmod d)$, and $S_d(r) = \sum_k \cos(2\pi k r/d)\,|2\cos(\pi k/d)|^{-d(d-1)}$ is provably nonzero with sign $(-1)^r \operatorname{sign}\cos(\pi r/d)$. Points of $SU(d)$ with an eigenvalue $-1$, where $|\operatorname{tr} U|$ reaches $\sqrt5$ for $d = 3$ and $4.76$ for $d = 5$, give competing oscillating terms, so the asymptotic regime sets in late.
+
+\begin{theorem}\label{thm:d3}
+$N_3(L) \neq 0$ for every $L \ge 0$; for $L \ge 200$ its sign is $+, -, -$ according to $L \bmod 3$. Hence (\ref{eq:den}) holds for $\Psi_3$ for every $n$.
+\end{theorem}
+
+\begin{proof}
+\emph{An ODE.} By Lemma~\ref{lem:ct}, $G(t) = \sum_L N_3(L)t^L$ is the iterated residue of the rational function $H = R_3/((1 - t\Lambda) w_0 w_1 w_2)$. Creative telescoping \cite{Chyzak2000} in ore\_algebra \cite{Kauers2015} eliminates $w_0, w_1, w_2$ in turn and yields an ODE of order 7 and degree 20 annihilating $G$. All expansions lie in $\Q((w_2))((w_1))((w_0))((t))$, where every nonzero polynomial is invertible and the residue of a derivative vanishes, so no boundary terms arise. Independently of the first two stages, the residues $H_1 = \operatorname{res}_{w_0} H$ (rational) and $H_2 = \operatorname{res}_{w_1} H_1 = A + B\sqrt{\Delta}$, $\Delta = (w_2 - t)^2 - 4t^2w_2^3$, can be written down explicitly, and the identity $P(H_2) = \partial_{w_2}(C_3 H_2)$ for the final telescoper $P$ and certificate $C_3$ holds exactly in $\Q(t, w_2)[s]/(s^2 - \Delta)$.
+
+\emph{Exact values.} The ODE gives a recurrence of order 17 that factors as $Q \cdot \mathrm{rec}_6$, with $\mathrm{rec}_6$ of order 6. The leading coefficient of $Q$ has no nonnegative integer roots and $\mathrm{rec}_6$ holds for $L \le 394$, so $\mathrm{rec}_6$ holds for all $L$. Its leading coefficient vanishes only at $L = -7, -8$, and running it forward gives $N_3(L) \neq 0$ for $L \le 3000$. Its characteristic roots are $3\omega^k$ ($\omega = e^{2\pi i/3}$), $-1 \pm 2i$ and $-1$.
+
+\emph{Asymptotics.} Rigorous singularity analysis of the ODE \cite{DMM2022,MelczerMezzarobba2022} gives, for $n \ge 200$,
+$N_3(n) = \sum_{\rho} \rho^{-n} \bigl[\sum_{k=4}^{11} c_{\rho,k} n^{-k} + E_\rho \log n \cdot n^{-12}\bigr]$ over $\rho \in \{1/3, 1/(3\omega), 1/(3\omega^2)\}$, with $|E_\rho| \le 6.5\times10^{16}$; $G$ is analytic at the singular points of the ODE inside $|t| < 1/3$, because $|N_3(L)| \le 3^L$. In exact arithmetic $|N_3(n)|\, n^4 3^{-n} \ge |A_{n \bmod 3}| - 2.15$ for $n \ge 200$, with $|A_0| \ge 30.0$ and $|A_1| = |A_2| \ge 14.6$.
+\end{proof}
+
+\paragraph{$d = 5$.} A Toeplitz-determinant form of the $SU(5)$ integral (Heine's identity) gives $N_5(L)$ exactly for $L \le 1500$, with no zeros; it agrees with the Young-diagram sum for $L \le 60$. These values determine a guessed ODE of order 11 and degree 83 for $G_5(t) = \sum_L N_5(L)t^L$, with 482 equations to spare. Its dominant singularities are $\omega^k/5$, the singular-set points $(1/t + 1)^4 + 256 = 0$ have modulus $1/4.7599$, and a degree-58 factor consists of apparent singularities. Running its recurrence forward gives $N_5(L) \ne 0$ for $L \le 10000$, and rigorous singularity analysis covers $L \ge 10000$, with signs $+,-,+,+,-$ by $L \bmod 5$. \emph{Hence, if the guessed ODE holds, (\ref{eq:den}) holds for $\Psi_5$ for every $n$.} Creative telescoping in six variables did not finish. Explicit residues reduce the problem to four variables, but the third residue is then a period of an elliptic curve, and generic a priori bounds on telescoper size \cite{BLS2013} exceed the available data by about twenty orders of magnitude.
+
+\section{Discussion}
+
+A single desktop extends the 1999 series by 49 and 32 terms. The gain in precision is a factor of about two for $p_c$, $\npar$ and $\beta$; $\nperp$ is limited by a $1$--$3\times10^{-9}$ offset between the critical point of the $\nperp$ ratio and the others, which is shrinking but not yet gone. The direct wall series settles $\tau_1 \neq 1$. Exact structure appears not at $p_c$ but at the non-physical singularities, whose exponents are integers or half-integers and whose moments step diffusively.
+
+On the exact side, Theorem~\ref{thm:main} proves that anisotropic DP has the natural-boundary behaviour seen in other unsolved models. Two questions remain: the isotropic function $S(p)$, which Theorem~\ref{thm:main} does not reach since a specialisation of a non-D-finite function can be D-finite; and the denominator formula~(\ref{eq:den}) for odd $d \ge 5$, which is equivalent to $N_d(L) \neq 0$ for all $L$. A complete write-up of the Bethe-ansatz step behind Lemma~\ref{lem:ct} would make Theorem~\ref{thm:d3} independent of the checks reported here.
+
+\paragraph{Data and code.} The exact series, the enumeration engines (Rust), the analysis scripts and the computer-algebra certificates are available at \url{https://github.com/bitflora/directed-percolation}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Hinrichsen2000} H. Hinrichsen, Non-equilibrium critical phenomena and phase transitions into absorbing states, \emph{Adv. Phys.} \textbf{49} (2000) 815.
+
+\bibitem{Lemoult2016} G. Lemoult, L. Shi, K. Avila, S. V. Jalikop, M. Avila and B. Hof, Directed percolation phase transition to sustained turbulence in Couette flow, \emph{Nature Phys.} \textbf{12} (2016) 254.
+
+\bibitem{Jensen1999a} I. Jensen, Low-density series expansions for directed percolation I: a new efficient algorithm with applications to the square lattice, \emph{J. Phys. A} \textbf{32} (1999) 5233.
+
+\bibitem{Jensen1999b} I. Jensen, Low-density series expansions for directed percolation II: the square lattice with a wall, \emph{J. Phys. A} \textbf{32} (1999), doi:10.1088/0305-4470/32/33/304.
+
+\bibitem{EGJT1996} J. W. Essam, A. J. Guttmann, I. Jensen and D. TanlaKishani, Directed percolation near a wall, \emph{J. Phys. A} \textbf{29} (1996) 1619.
+
+\bibitem{EGD1988} J. W. Essam, A. J. Guttmann and K. De'Bell, On two-dimensional directed percolation, \emph{J. Phys. A} \textbf{21} (1988) 3815.
+
+\bibitem{Sire2002} C. Sire, A precise approximation for directed percolation in $d = 1+1$, \emph{Phys. Rev. E} \textbf{66} (2002) 066128.
+
+\bibitem{GuttmannJoyce1972} A. J. Guttmann and G. S. Joyce, A new method of series analysis in lattice statistics, \emph{J. Phys. A} \textbf{5} (1972) L81.
+
+\bibitem{Bostan2009} A. Bostan, S. Boukraa, A. J. Guttmann, S. Hassani, I. Jensen, J.-M. Maillard and N. Zenine, High order Fuchsian equations for the square lattice Ising model: $\tilde\chi^{(5)}$, \emph{J. Phys. A} \textbf{42} (2009) 275209.
+
+\bibitem{GuttmannEnting1996} A. J. Guttmann and I. G. Enting, Solvability of some statistical mechanical systems, \emph{Phys. Rev. Lett.} \textbf{76} (1996) 344.
+
+\bibitem{Guttmann2000} A. J. Guttmann, Indicators of solvability for lattice models, \emph{Discrete Math.} \textbf{217} (2000) 167.
+
+\bibitem{Guttmann2005} A. J. Guttmann, The analytic structure of lattice models---why can't we solve most models?, \emph{Pramana} \textbf{64} (2005) 829.
+
+\bibitem{Rechnitzer2006} A. Rechnitzer, Haruspicy 3: the directed bond-animal generating function is not D-finite, arXiv:math/0408054.
+
+\bibitem{SatyanarayanaProbhakar1978} A. Satyanarayana and A. Prabhakar, New topological formula and rapid algorithm for reliability analysis of complex networks, \emph{IEEE Trans. Reliab.} \textbf{R-27} (1978) 82.
+
+\bibitem{Schutz1997} G. M. Sch\"utz, Exact solution of the master equation for the asymmetric exclusion process, \emph{J. Stat. Phys.} \textbf{88} (1997) 427.
+
+\bibitem{Chyzak2000} F. Chyzak, An extension of Zeilberger's fast algorithm to general holonomic functions, \emph{Discrete Math.} \textbf{217} (2000) 115.
+
+\bibitem{Kauers2015} M. Kauers, M. Jaroschek and F. Johansson, Ore polynomials in Sage, in \emph{Computer Algebra and Polynomials}, LNCS 8942 (Springer, 2015) 105.
+
+\bibitem{DMM2022} R. Dong, S. Melczer and M. Mezzarobba, Computing error bounds for asymptotic expansions of regular P-recursive sequences, preprint (2022).
+
+\bibitem{MelczerMezzarobba2022} S. Melczer and M. Mezzarobba, Sequence positivity through numeric analytic continuation: uniqueness of the Canham model for biomembranes, \emph{Combinatorial Theory} \textbf{2} (2022).
+
+\bibitem{BLS2013} A. Bostan, P. Lairez and B. Salvy, Creative telescoping for rational functions using the Griffiths--Dwork method, in \emph{Proc. ISSAC 2013} (ACM, 2013) 93.
+
+\end{thebibliography}
+
+\end{document}
