@@ -36,7 +36,11 @@ This paper reports three results. First, an independent reimplementation of Jens
 
 \section{Series}\label{sec:series}
 
-Let $C(x,t)$ be the probability that site $(x,t)$ is connected to the origin, and $\mu_{kl} = \sum_{x,t} x^k t^l C(x,t)$. Below $p_c$, $S = \mu_{00} \sim (p_c - p)^{-\gamma}$, $\mu_{0l} \sim (p_c-p)^{-(\gamma + l\npar)}$ and $\mu_{20} \sim (p_c-p)^{-(\gamma+2\nperp)}$.
+Let $C(x,t)$ be the probability that site $(x,t)$ is connected to the origin, and let
+\[
+\mu_{kl} = \sum_{x,t} x^k t^l C(x,t).
+\]
+Below $p_c$, $S = \mu_{00} \sim (p_c - p)^{-\gamma}$, $\mu_{0l} \sim (p_c-p)^{-(\gamma + l\npar)}$ and $\mu_{20} \sim (p_c-p)^{-(\gamma+2\nperp)}$.
 
 \paragraph{Algorithm.} We follow Jensen's non-nodal path-union transfer matrix \cite{Jensen1999a}: $C(x,t)$ is a signed sum over unions of directed paths from the origin, with sign $(-1)^{c}$, $c$ the number of vertices with two incoming bonds. The update rules were re-derived independently. The new engine adds (i) translation reduction, with positions carried as three moment polynomials; (ii) mirror reduction; (iii) per-state coefficient windows from an interval-cover lower bound on the bonds already placed, trimmed to their nonzero range after every step; (iv) block-parallel column steps; and (v) out-of-core streaming, so the largest layer lives on disk. Items (i)--(iii) reduce memory per prime by about a factor of 6 at fixed order; the growth rate stays $2^{1/8}$ per term. Coefficients are computed modulo 31-bit primes and combined by the Chinese remainder theorem, with one prime beyond what the coefficient size requires as a check.
 
@@ -96,8 +100,8 @@ $\tau_1$ (wall) & 1.00012(1), direct & 1.00014(2), scaling \\
 \paragraph{Non-physical singularities.} Approximant zeros locate three complex pairs near modulus $0.47$--$0.49$ on the bond lattice, $A = -0.2260976(10) \pm 0.4399122(10)i$, $B = 0.0100(1) \pm 0.4749(1)i$ and $C = 0.139 \pm 0.451i$, in agreement with \cite{Jensen1999a} and about ten times sharper for $B$ and $C$. Building them into the approximants as fixed zeros, or by a M\"obius change of variable, does not sharpen $R_2$. Table~\ref{tab:nonphys} lists the exponents, from the indicial equation at each zero refined in ball arithmetic, in the convention $f \sim (1 - x/x_s)^{-\lambda}$, opposite to that of \cite{Jensen1999a}. Three patterns hold.
 \begin{itemize}
 \item At the site negative-axis point $N$ the exponents are $-\tfrac12, \tfrac12, \tfrac32, \tfrac12$ to $2\times10^{-6}$.
-\item Pair $A$ is integer on both lattices, $-3, -2, -1, -2$, so the singularities are $(1-x/x_s)^n \log(1-x/x_s)$.
-\item Pair $B$, for which no exponents were known, is half-integer on both lattices: $-\tfrac{13}{2}, -\tfrac{11}{2}, -\tfrac92, -\tfrac{11}{2}$.
+\item Pair $A$ is integer on both lattices, $-3, -2, -1, -2$, so with $u = 1 - x/x_s$ the singularities are $u^n \log u$.
+\item Pair $B$, for which no exponents were known, is half-integer on both lattices: $-13/2$, $-11/2$, $-9/2$, $-11/2$.
 \end{itemize}
 At every resolved point the exponents of $S$, $\mu_{01}$, $\mu_{02}$, $\mu_{20}$ are $\lambda, \lambda+1, \lambda+2, \lambda+1$: formally $\npar = 1$ and $2\nperp = 1$, diffusive scaling with $z = 2$. The bond point $N \approx -0.51671$ is the exception, with $S$ exponent $0.0744(10)$, stable from 180 to 220 terms. We also find the real part of the site pair $A$ to be $-0.26627809(2)$; the value printed in \cite{Jensen1999a}, $-0.2661783(4)$, differs by a transposition of digits.
 
@@ -129,9 +133,10 @@ Give each straight bond (from $(x,t)$ to $(x,t+1)$) probability $p$ and each dia
 \begin{enumerate}
 \item Each $H_n$ is rational, and its denominator divides $\prod_{d \le \lfloor n/2\rfloor + 1} \Psi_d^{\,n+3-2d}$.
 \item For every $k \ge 1$,
-\[
-H_{2k-2}(p) = \frac{(-1)^{k-1} p^{k(k-1)}}{(1-p^k)\prod_{j<k}(1-p^j)^2} + (\text{terms with poles only at roots of unity of order} < k),
-\]
+\begin{multline*}
+H_{2k-2}(p) = \frac{(-1)^{k-1} p^{k(k-1)}}{(1-p^k)\prod_{j<k}(1-p^j)^2} \\
++ (\text{terms with poles only at roots of unity of order} < k),
+\end{multline*}
 so every primitive $k$-th root of unity is a simple pole of $H_{2k-2}$.
 \item $S(p,q)$ is not D-finite in $q$ over $\Q(p)$, and, since $S(p,q) = S(q,p)$, not D-finite in $p$ over $\Q(q)$.
 \end{enumerate}
@@ -217,7 +222,7 @@ A single desktop extends the 1999 series by 49 and 32 terms. The gain in precisi
 
 On the exact side, Theorem~\ref{thm:main} proves that anisotropic DP has the natural-boundary behaviour seen in other unsolved models. Two questions remain: the isotropic function $S(p)$, which Theorem~\ref{thm:main} does not reach since a specialisation of a non-D-finite function can be D-finite; and the denominator formula~(\ref{eq:den}) for odd $d \ge 5$, which is equivalent to $N_d(L) \neq 0$ for all $L$. A complete write-up of the Bethe-ansatz step behind Lemma~\ref{lem:ct} would make Theorem~\ref{thm:d3} independent of the checks reported here.
 
-\paragraph{Data and code.} The exact series, the enumeration engines (Rust), the analysis scripts and the computer-algebra certificates are available at \url{https://github.com/bitflora/directed-percolation}.
+\paragraph{Data and code.} The exact series, the enumeration engines (Rust), the analysis scripts and the computer-algebra certificates are available at\\ \url{https://github.com/bitflora/directed-percolation}.
 
 \begin{thebibliography}{99}
 
