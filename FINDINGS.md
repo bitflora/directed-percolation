@@ -34,7 +34,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **d = 3 (M6, F27).** N₃(L) satisfies a guessed order-6 recurrence, exact for L ≤ 394. Its characteristic roots are 3ω^k (the SU(3) centre), −1 ± 2i (modulus √5, the singular set) and −1. Run forward, N₃(L) ≠ 0 for every L ≤ 4000. A proof needs the recurrence certified and effective asymptotics, which needs SageMath/ore_algebra or Mathematica.
 - **d = 3 proved (M6, F28).** N₃(L) ≠ 0 for every L, so F23's denominator formula holds for d = 3 as well as every even d. The proof is computer-assisted: creative telescoping on the boundary-free constant-term form proves an order-7 ODE for G(t), which implies F27's order-6 recurrence. That gives exact values to L = 3000, and rigorous singularity analysis covers every L ≥ 200. Open: odd d ≥ 5.
 - **Independent check (M6, F29).** Explicit residues H₁ (rational) and H₂ = A + B√Δ, plus an exact check of the stage-3 certificate identity, prove the d = 3 ODE without the stage-1 and stage-2 ideals.
-- **d = 5 (M6, F30).** Fast exact values (Toeplitz determinants) to L = 1500, and an ODE of order 11 and degree 83 guessed with 482 checks to spare. Its singularities are the SU(5) centre ω^k/5, the singular-set points |x| = 4.76 and a degree-58 factor of apparent points. Run forward, N₅(L) ≠ 0 for L ≤ 10000, and rigorous singularity analysis covers L ≥ 10000. So **given the ODE, N₅(L) ≠ 0 for every L**. Creative telescoping does not finish at d = 5, so the ODE remains unproved.
+- **d = 5 (M6, F30).** Fast exact values (Toeplitz determinants) to L = 1500, and an ODE of order 11 and degree 83 guessed with 482 checks to spare. Its singularities are the SU(5) centre ω^k/5, the singular-set points |x| = 4.76 and a degree-58 factor of apparent points. Run forward, N₅(L) ≠ 0 for L ≤ 10000, and rigorous singularity analysis covers L ≥ 10000. So **given the ODE, N₅(L) ≠ 0 for every L**. Creative telescoping does not finish at d = 5 (F30–F31), but **the ODE is now proved (F33)**. The EGF is a sum of Wronskians (F32), whose K-sum telescopes to an order-15 ODE. So **N₅(L) ≠ 0 for every L**, and F23's formula holds for d = 5. Open: odd d ≥ 7.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -1230,3 +1230,49 @@ The rigorous part also trusts ore_algebra's `bound_coefficients`, now with two l
 - So every term is a Wronskian of "exponential-polynomial tails". The identity was checked exactly against N₅(L) for L ≤ 16. This is a one-variable route to an annihilator of the EGF that avoids integration over five variables, but it is not yet worked out.
 
 **Result.** No feasible a priori bound is available, so the d = 5 ODE stays uncertified: generic bounds overshoot the data by about 20 orders of magnitude, and the geometric refinements need the same local analysis that a proof would. The Wronskian form of the EGF is the most concrete remaining lead.
+
+## F33. Proof for d = 5: the guessed ODE certified through the Wronskian form (M6)
+
+**Theorem.** F30's guessed operator P_g (order 11, degree 83) annihilates G(t) = Σ N₅(L)tᴸ. With F30's analysis it follows that **N₅(L) ≠ 0 for every L ≥ 0**:
+- exact values settle L ≤ 10000;
+- rigorous singularity analysis settles L ≥ 10000, where the signs are +, −, +, +, − by L mod 5.
+
+By F25, F23's denominator formula therefore holds for d = 5: Ψ₅ has multiplicity exactly n − 7 in den Hₙ for every n ≥ 8.
+
+**Starting point.** The proof starts from F30's Toeplitz form of the EGF, which is F26's SU(5) integral after Heine's identity. In F32's Wronskian notation:
+
+  E(x) = Σ N₅(L)x^L/L! = Σ_{K≥0} W_K(x), W_K = Wronskian(T_K, …, T_{K+4}).
+
+This is the same footing as d = 3: F28 starts from F27's constant-term form, which is also derived from F26's Bethe propagator and checked numerically.
+
+**Step 1: W_K lives in a rank-6 module** ([analysis/n5_wronskian.sage](analysis/n5_wronskian.sage)).
+- The coefficients of T_s satisfy a two-term recurrence for every e ≥ 0. Hence f = T_{K+4} satisfies x f″ + (x − K − 3) f′ − K f = 0.
+- The neighbours are T_{K+3} = f′ and T_{K+5} = (x f′ + (x − K − 4) f)/(K + 1).
+- So W_K = det[f^(4−i+j)] is a quintic form Σ_r c_r(K, x) f^r f′^(5−r).
+- In the basis V_r = f^r f′^(5−r), both d/dx and K → K + 1 act by explicit 6 × 6 matrices. The shift matrix's only denominators are powers of K + 1.
+- The quintic form matches the Wronskian of the series for K ≤ 3.
+- Within this module, W_K satisfies an ODE of order 5 in x.
+
+**Step 2: telescoping the K-sum** ([analysis/n5_wr_telescope.sage](analysis/n5_wr_telescope.sage); [results/analysis/n5_wr_telescope.txt](results/analysis/n5_wr_telescope.txt), [results/analysis/n5_egf_telescoper.json](results/analysis/n5_egf_telescoper.json)).
+- **The equation.** We look for P = Σ p_i(x) D_x^i and u ∈ ℚ[K, x]⁶ with P W_K = (S_K − 1)(u·V). This is a linear system for p and the coefficients of u.
+- **Order.** Modulo a prime, the smallest order is **15**, with a unique solution.
+- **Exact solution.** The exact kernel came from 16 primes, using evaluation and interpolation in x. It was checked exactly over ℚ[x].
+- **The identity.** u(K+1)M_S(K) − u(K) = Σ p_i(x) c_i(K, x) **holds exactly in ℚ(K, x)⁶**. [analysis/n5_wr_check.sage](analysis/n5_wr_check.sage) rechecks it from the JSON in 8 s.
+- **No boundary terms.** u is a polynomial in K and x, and u(0, x) = 0.
+  - Since V at index M is O(x^(5M+15)), the term (u·V)_{M+1} tends to 0 x-adically.
+  - Summing over K from 0 to ∞ therefore gives **P(E) = 0**, with no boundary term.
+- **What P is.** P has order 15 and degree 64, the same (15, 64) as the minimal recurrence F30 found by guessing.
+- **A tool failure.** ore_algebra's `ct`, run on the same (S_K, D_x) ideal, returned the telescoper 1 with certificate 1/4. That would put S_K in the ideal, which it is not, so that output was discarded.
+
+**Step 3: from the EGF to P_g(G) = 0** ([analysis/n5_wr_ode.sage](analysis/n5_wr_ode.sage); [results/analysis/n5_ode_proof.txt](results/analysis/n5_ode_proof.txt)).
+- **A recurrence for N₅.** [x^m]P(E) = 0 for every m ≥ 0 gives a recurrence for N₅ with shifts −64…5, valid for all m ≥ 0 when N₅(n) = 0 for n < 0. It holds on the exact values for m ≤ 1494.
+- **An operator for G.** Summed against t^m, the recurrence gives L_G(G) = r, with r an explicit polynomial of degree 4. So L_G2 = (rD − r′)L_G (order 65, degree 137) annihilates G. Sanity check: L_G2(G) = O(t^399) on 400 terms.
+- **The guessed ODE.** `annihilator_of_associate` gives an operator A (order 54, degree 3186) that annihilates P_g(G). The indicial polynomial of A at 0 has **no integer roots**. So A has no nonzero power-series solution, and the power series P_g(G) is 0. Independently, P_g(G) = O(t^1499) from the exact values.
+
+**What the d = 5 proof rests on.**
+- F26's integral formula, which is also the starting point for d = 3.
+- Exact linear algebra and an exact identity check in ℚ(K, x). The telescoper and certificate are stored, and the identity is rechecked in seconds.
+- ore_algebra's operator arithmetic, used for `annihilator_of_associate` and the indicial polynomial.
+- ore_algebra's `bound_coefficients`, with F30's two local patches. As for d = 3, this is the main unchecked ingredient.
+
+Creative telescoping over five integration variables, which stalled in F30–F31, is avoided entirely: the Wronskian form leaves one sum and one derivative.

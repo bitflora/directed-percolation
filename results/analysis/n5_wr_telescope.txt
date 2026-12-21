@@ -1,0 +1,9 @@
+W_K as a quintic in (f, f'): built (0s)
+denominator factors of M_S: {K + 1}
+denominator of c: x^16
+exact system 216 x 202 over Q[x] (0s)
+kernel vector checked exactly over Q[x] (0s)
+kernel found (0s)
+telescoping identity P W_K = (S_K - 1)(u . V) holds in Q(K, x): True
+denominator of u: 1
+saved /mnt/c/Users/timja/AppData/Local/Temp/claude/a4eb9fd011e1ec63/3c847f89-a0f5-404e-aae6-7ce3f8647bae/scratchpad/n5_tel.sobj (21s)

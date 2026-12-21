@@ -1,0 +1,16 @@
+W_K as a quintic in (f, f'): built (0s)
+denominator factors of M_S: {K + 1}
+denominator of c: x^16
+u: x-denominator 1
+P: order 15; coefficient denominators 1
+u(0, x) = 0: the boundary term vanishes, P(E) = 0 directly
+Z: order 0; L_E = Z P: order 15, degree 64 (0s)
+L_E(E) = O(x^295) on 300 terms
+recurrence for N: shifts -64..5
+recurrence checked on m = 0..1494: ok
+L_G: order 64, degree 133; L_G(G) = r with deg r = 4
+L_G2: order 65, degree 137; L_G2(G) = O(t^399) on 400 terms (8s)
+annihilator of P_g(G): order 54, degree 3186 (572s)
+integer roots of its indicial polynomial at 0: []
+P_g(G) = O(t^1499) (known to precision 1499)
+PROVED: P_g(G) = 0
