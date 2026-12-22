@@ -128,9 +128,9 @@ Directed-animal results used to derive leading correction terms in DP series. Ex
 
 Andrew Rechnitzer. 2004. arXiv math/0408054.
 
-[Link](https://arxiv.org/abs/math/0408054). Inspection: search snippet.
+[Link](https://arxiv.org/abs/math/0408054). Inspection: arXiv HTML; section 2 and the bibliography read.
 
-Proves the anisotropic directed bond-animal generating function is not D-finite, and so cannot be guessed by GFUN or differential approximants. Supports the expectation that DP is not D-finite; the method is a template for a non-D-finiteness argument.
+Proves the anisotropic directed bond-animal generating function is not D-finite. Eq. 9 gives the observed, unproved denominator (1-x)^n prod Psi_k^(n-2k+3), the same exponents as F23. Published as J. Combin. Theory Ser. A 113, 1031 (2006).
 
 ### S17 Equivalence of the two-dimensional directed-site animal problem to Baxter's hard-square lattice-gas model
 
@@ -171,6 +171,22 @@ A. J. Guttmann and I. G. Enting. 1996. Phys. Rev. Lett. 76, 344–347.
 [Link](https://doi.org/10.1103/PhysRevLett.76.344). Inspection: full text (PDF supplied by the user, articles/).
 
 Introduces the anisotropic denominator test, with numerical evidence that the 2D Ising susceptibility, self-avoiding walks and polygons and directed animals are unsolvable. For the Ising susceptibility it links the first appearance of each new root of unity to the first contribution of a new particle term. On DP it gives no results: it lists DP as unsolved, says the method applies to it (Guttmann and Jensen, to be published), and thanks Jensen for preliminary anisotropic DP results.
+
+### S22 Exact solution of the master equation for the asymmetric exclusion process
+
+G. M. Schütz. 1997. J. Stat. Phys. 88, 427 (1997).
+
+[Link](https://arxiv.org/abs/cond-mat/9701019). Inspection: arXiv HTML, sections 1-3 via fetch agent.
+
+Determinant formula (eq. 2.15) for the TASEP transition probability. At negative time it gives the propagator of the signed walk in F26/F34 (F35).
+
+### S23 Lattice animals and heaps of dimers
+
+M. Bousquet-Mélou and A. Rechnitzer. 2002. Discrete Math. 258, 235 (2002).
+
+[Link](https://arxiv.org/abs/math/0408054). Inspection: not opened; cited as S16 reference 6.
+
+Source given by S16 for the criterion that a D-finite anisotropic series has coefficient poles with finitely many accumulation points. The link is to S16, where the reference was read.
 
 ## Enumeration, series-analysis and guessing methods
 
