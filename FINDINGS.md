@@ -29,13 +29,14 @@ Running record of results for the directed percolation study. Each claim lists i
 - **No small equation (M6, F22).** None of the bond (220 terms), site (190) or wall (130) series satisfies a linear ODE, an algebraic equation or a polynomial ODE within boxes of up to 211, 181 and 121 unknowns. Every order–degree shape was tested modulo two 62-bit primes, and the tool finds planted D-finite, algebraic and Riccati relations at the same length. As in F6, this is a bounded exclusion, not a proof of non-D-finiteness.
 - **Haruspicy (M6, F23).** The ring route (F9) costs about ×30 per site, and ring poles cannot carry Rechnitzer's argument anyway. The anisotropic coefficients Hₙ(p) = [qⁿ] S(p, q) can. They are exactly rational with cyclotomic denominators, here computed to n = 20, and a new factor Ψ_k enters at every even n = 2k − 2, the same index as for directed bond animals. F24 proves that this persists for every k.
 - **Theorem (M6, F24).** The anisotropic DP mean cluster size S(p, q) is not D-finite in q, nor in p. The proof uses the path-union expansion. Each strand must be both created and absorbed, so Ψ_k first appears at n = 2k − 2. There a single "diamond" graph carries the pole, so nothing can cancel, and Rechnitzer's accumulation criterion applies. The engine confirms the diamond residue for k ≤ 9. The isotropic S(p) remains open. Prior art: Jensen computed the same H₁–H₂₃ and observed the build-up (Guttmann 2000), and a 2005 review only conjectures the DP case. The proof appears to be new.
-- **Denominator multiplicities (M6, F25).** The full multiplicity n + 3 − 2d of Ψ_d in Hₙ comes only from "plateau" graphs, which stay at width d between the diamond's rise and fall. Their contribution is explicit, and the bound is attained exactly when a signed count N_d(L) of exclusion-walk moves is nonzero. For even d every term has the same sign, so F23's denominator formula is proved for all even d. For odd d the count oscillates in sign; it is nonzero for every L computed (to 300 for d = 3), but a proof is open and the formula could fail at some large n. Checked against Hₙ to n = 18.
+- **Denominator multiplicities (M6, F25).** For d ≥ 2, the full multiplicity n + 3 − 2d of Ψ_d in Hₙ comes only from "plateau" graphs, which stay at width d between the diamond's rise and fall. Their contribution is explicit, and the bound is attained exactly when a signed count N_d(L) of exclusion-walk moves is nonzero. For even d every term has the same sign, so F23's denominator formula is proved for all even d. For odd d the count oscillates in sign; it is nonzero for every L computed (to 300 for d = 3), but a proof is open and the formula could fail at some large n. Checked against Hₙ to n = 18.
 - **Walk formula (M6, F26).** The plateau walks are free fermions after a gauge transformation. N_d(L) is an SU(d) matrix integral, and exactly a signed sum over Young diagrams of f^μ times a GL(d − 1) dimension. For odd d the central elements of SU(d) give N_d(L) ~ K_d L^(−(d²−1)/2) d^L S_d(L mod d), and S_d(r) is proved never zero, with sign (−1)^r sign cos(πr/d). So for each odd d, N_d(L) ≠ 0 at large L (Laplace step not yet rigorous). This is confirmed for d = 3 to L = 602 and for d = 5 from L = 400 to L = 604. A finite window, long for d ≥ 5, remains open.
 - **d = 3 (M6, F27).** N₃(L) satisfies a guessed order-6 recurrence, exact for L ≤ 394. Its characteristic roots are 3ω^k (the SU(3) centre), −1 ± 2i (modulus √5, the singular set) and −1. Run forward, N₃(L) ≠ 0 for every L ≤ 4000. A proof needs the recurrence certified and effective asymptotics, which needs SageMath/ore_algebra or Mathematica.
 - **d = 3 proved (M6, F28).** N₃(L) ≠ 0 for every L, so F23's denominator formula holds for d = 3 as well as every even d. The proof is computer-assisted: creative telescoping on the boundary-free constant-term form proves an order-7 ODE for G(t), which implies F27's order-6 recurrence. That gives exact values to L = 3000, and rigorous singularity analysis covers every L ≥ 200. Open: odd d ≥ 5.
 - **Independent check (M6, F29).** Explicit residues H₁ (rational) and H₂ = A + B√Δ, plus an exact check of the stage-3 certificate identity, prove the d = 3 ODE without the stage-1 and stage-2 ideals.
 - **d = 5 (M6, F30).** Fast exact values (Toeplitz determinants) to L = 1500, and an ODE of order 11 and degree 83 guessed with 482 checks to spare. Its singularities are the SU(5) centre ω^k/5, the singular-set points |x| = 4.76 and a degree-58 factor of apparent points. Run forward, N₅(L) ≠ 0 for L ≤ 10000, and rigorous singularity analysis covers L ≥ 10000. So **given the ODE, N₅(L) ≠ 0 for every L**. Creative telescoping does not finish at d = 5 (F30–F31), but **the ODE is now proved (F33)**. The EGF is a sum of Wronskians (F32), whose K-sum telescopes to an order-15 ODE. So **N₅(L) ≠ 0 for every L**, and F23's formula holds for d = 5. Open: odd d ≥ 7.
 - **Walk formulas proved (M6, F34).** The determinantal propagator, the constant-term form, the Toeplitz form and the Young-diagram sum are now proved in full, for every d. This closes the one gap shared by the d = 3 and d = 5 proofs.
+- **Proof check (M6, F36).** Every step of the F23–F35 proofs, except the error bounds computed by ore_algebra, was read or recomputed with separate code. No theorem changes, but one case was missing: F25's reduction needs d ≥ 2, so nothing covered the factor 1 − p (d = 1) of F23's formula. It is now proved that 1 − p divides den Hₙ exactly n + 1 times. The strip argument of REVIEW §10.3 cannot prove non-D-finiteness and is corrected, with smaller slips in F21, F24, F26, F30, F32 and F33. F27's recurrence no longer rests on creative telescoping in ore_algebra.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -347,7 +348,7 @@ The site series converges slowly. As in 1999, the site critical point is best fi
 **Cancellation.** By the matrix determinant lemma, S_L = det(I − T + n e_sᵀ)/det(I − T) − 1, and the script removes the common factor of numerator and denominator. Nothing cancels for L ≤ 6. The cancelled degree is 6, 22, 65 and 162 for L = 7, 8, 9 and 10, so the true pole counts are 83, 161, 280 and 529. The reduced rational functions reproduce the bulk series through order 2L − 1, and the poles nearest p_c are unchanged. The plot of the true poles is [results/analysis/strip_poles_reduced.png](results/analysis/strip_poles_reduced.png).
 
 **What this does not show.**
-- A non-D-finiteness argument would need the limit of these poles as L → ∞ and a proof that they accumulate densely. Neither is established here.
+- It does not lead to a non-D-finiteness proof. Even if these poles were shown to accumulate densely as L → ∞, nothing would follow for S(p): ring functions approximate S and are not its coefficients (F23, F36).
 
 L = 10 took about ten minutes. An attempt at L = 11 (187 orbit states) was stopped after 3.2 CPU-hours and 2.8 GB without finishing even the first determinant: Python-level Bareiss elimination on polynomial matrices does not scale past L ≈ 10. Going to L ≈ 14–16 for M6 will need determinants computed modulo primes at many evaluation points in compiled code (for example inside the Rust engine), followed by interpolation and CRT.
 
@@ -823,10 +824,10 @@ Every proposal is excluded. ν∥, z, β and τ₁ are now excluded by about twi
 
 **Simple-form search.** The class was fixed before matches were inspected: rationals p/q with q ≤ 200, and quadratic surds (a ± b√d)/c with d squarefree, 2 ≤ d ≤ 30, and |a|, b, c ≤ 12. The quantities were γ, ν∥, ν⊥, β, δ, z, τ₁, p_c(bond) and p_c(site). The expected number of chance matches within k standard errors is the class's local density (counted within ±0.01 of each estimate) times 2kσ.
 - At k = 2 the expected total over all nine quantities is 2.4: 0.08–0.41 per exponent per class, and below 10⁻³ for either critical point.
-- One match was found: ν⊥ ≈ (10 + √10)/12 = 1.0968418, at 1.9σ. That is what chance predicts (0.12 expected for ν⊥ in the surd class), and ν⊥ is the estimate most tied to p_c (F20), so it is not a claim.
+- One match was found: ν⊥ ≈ (10 + √10)/12 = 1.0968565, at 1.9σ. That is what chance predicts (0.12 expected for ν⊥ in the surd class), and ν⊥ is the estimate most tied to p_c (F20), so it is not a claim.
 - No rational with q ≤ 200 lies within 3σ of any estimate. **No simple closed form in this class fits any bulk exponent, the wall exponent or either critical point beyond chance.**
 
-**Exponents at the non-physical singularities** ([analysis/nonphys_exponents.py](analysis/nonphys_exponents.py), [analysis/nonphys_exponents.sh](analysis/nonphys_exponents.sh); results/analysis/{bond220,site190}_nonphys_exp_*.json). Every approximant of the unbiased ensemble (K = 2, 3; L = 0–10; the last 10 values of M) contributes the zero of Q_K nearest each point of S01 table 1. That zero is refined by Newton's method in complex ball arithmetic and dropped if another zero lies within 0.002. The exponent then comes from the indicial equation at the zero, as for γ. Here λ is quoted in the convention of the physical exponents, f ~ (1 − x/x_s)^(−λ). **S01 quotes these with the opposite sign** (his site S value 1/2 is −1/2 here). Values are ensemble medians with half the 68% spread, K = 3 at the longest length unless noted; Im λ is below 3 × 10⁻⁵ (site) and 2 × 10⁻² (bond) at every resolved point.
+**Exponents at the non-physical singularities** ([analysis/nonphys_exponents.py](analysis/nonphys_exponents.py), [analysis/nonphys_exponents.sh](analysis/nonphys_exponents.sh); results/analysis/{bond220,site190}_nonphys_exp_*.json). Every approximant of the unbiased ensemble (K = 2, 3; L = 0–10; the last 10 values of M) contributes the zero of Q_K nearest each point of S01 table 1. That zero is refined by Newton's method in complex ball arithmetic and dropped if another zero lies within 0.002. The exponent then comes from the indicial equation at the zero, as for γ. Here λ is quoted in the convention of the physical exponents, f ~ (1 − x/x_s)^(−λ). **S01 quotes these with the opposite sign** (his site S value 1/2 is −1/2 here). Values are ensemble medians with half the 68% spread, K = 3 at the longest length unless noted; Im λ is zero at N, at most 4 × 10⁻⁵ at site A (2 × 10⁻⁴ for μ₂₀) and 2 × 10⁻² at bond A. At pair B it is 0.03–0.06 (site) and 0.07–0.3 (bond), about the size of the spreads.
 
 | Point | Position (this work) | S | μ₀₁ | μ₀₂ | μ₂₀ |
 | --- | --- | --- | --- | --- | --- |
@@ -839,7 +840,7 @@ Every proposal is excluded. ν∥, z, β and τ₁ are now excluded by about twi
 
 - **Site N is exact to 2 × 10⁻⁶.** The exponents are −1/2, +1/2, +3/2 and +1/2: S has a square-root zero, (1 − x/x_s)^(1/2), and the moments diverge. S01 had them to 0.1%; at 190 terms they hold to a few parts in 10⁶ and tighten with length (S: −0.499993, −0.499997, −0.499999 at 150, 170 and 190 terms).
 - **Pair A is integer on both lattices: −3, −2, −1, −2.** A non-positive integer λ = −n is a singularity only with a logarithm, so the forms are (1 − x/x_s)^n log(1 − x/x_s) with n = 3, 2, 1, 2. On the site lattice they hold to 1 × 10⁻⁴, with the small offset (all values sit about 10⁻⁴ above the integer) shrinking with length, as expected when approximants imitate a logarithm. The bond values agree to 1%, which confirms S01's remark that the bond pair "seem[s] to be identical" to the site one.
-- **Pair B, new in the bulk: −13/2, −11/2, −9/2, −11/2 on both lattices.** S01 obtained no exponents for its "set 2" singularities, but S02 gives integers at the same bond pair next to a wall (F35). At 190 site terms they are half-integers to 1% (S −6.48(5), μ₀₁ −5.49(3), μ₀₂ −4.51(2), μ₂₀ −5.51(12)), and the bond values agree within their 5% errors. The ratio series R1 and R2 give −4.50(3) on the site lattice, as they should: a ratio of two series whose singular parts vanish carries the weaker of the two, here μ₀₂'s.
+- **Pair B, new in the bulk: −13/2, −11/2, −9/2, −11/2 on both lattices.** S01 obtained no exponents for its "set 2" singularities, but S02 gives integers at the same bond pair next to a wall (F35). At 190 site terms they are half-integers to 1% (S −6.48(5), μ₀₁ −5.49(3), μ₀₂ −4.51(2), μ₂₀ −5.51(12)), and the bond values agree within their 5% errors. The ratio series R1 and R2 give −4.50(3) on the site lattice, as they should: a ratio of two series whose singular parts vanish carries the stronger (less smooth) of the two, here μ₀₂'s.
 - **Pair C** is not resolved: its exponent scatters by ±2 or more on both lattices.
 - **One pattern holds at every resolved point, on both lattices.** The exponents of S, μ₀₁, μ₀₂ and μ₂₀ are λ, λ + 1, λ + 2 and λ + 1. Each power of t in a moment adds exactly 1, and the second moment in x also adds exactly 1. In the language of the physical exponents this means "ν∥ = 1 and 2ν⊥ = 1", that is, diffusive scaling with z = 2 at the non-physical singularities, against z = 1.5808 at p_c. *Inference*, not shown: these points behave as if the cluster grows ballistically in time and diffusively in space, so the moments pick up integer and half-integer shifts and no anomalous exponent.
 - **The bond negative-axis point N is not simple.** S gives +0.0744(10), stable from 180 to 220 terms (0.0745, 0.0737–0.0745, 0.0744), so it is not the logarithm (λ = 0) that S01 suggested. μ₀₂ is 2.026(1), 26 spreads from 2. The series also disagree on where the point is: S places it at −0.5167205, μ₀₁ at −0.5167098, and μ₀₂ and μ₂₀ at −0.5167067. That spread is 10× the spread within each series. The steps between series (0.97, 0.98 and 0.94) are close to the pattern's 1. The likeliest reading is a singularity that K ≤ 3 approximants cannot represent exactly, such as logarithmic factors or two singularities close together. S01's −0.51670(3) covers all the positions.
@@ -878,7 +879,7 @@ Every proposal is excluded. ν∥, z, β and τ₁ are now excluded by about twi
 | Polynomial ODE, order k, degree g in f and its derivatives | (1, 2): 34 (29, 19); (1, 4): 13 (11, 7); (1, 8): 3 (3, 1); (2, 2): 20 (17, 11); (2, 4): 5 (4, 2); (3, 3): 5 (4, 2); (4, 2): 9 (7, 4); (6, 2): 4 (4, 2); (10, 2): 1 (1, 0) |
 
 **What this does and does not show.**
-- **The exclusion is real but bounded.** It holds for every shape in the box, and only there. Known D-finite lattice series often need operators far outside it: the Ising χ̃⁽⁵⁾ ODE has order 33 (F6), already outside the box at any degree above 5. So this is not evidence that the series are not D-finite. A proof of that needs another route, such as strip haruspicy (S16, plan M6).
+- **The exclusion is real but bounded.** It holds for every shape in the box, and only there. Known D-finite lattice series often need operators far outside it: the Ising χ̃⁽⁵⁾ ODE has order 33 (F6), already outside the box at any degree above 5. So this is not evidence that the series are not D-finite. A proof of that needs another route. F23 and F24 supply one for the anisotropic series only.
 - **The algebraic and polynomial-ODE exclusions are new for DP.** They rule out the kinds of closed form that appear for directed animals, which are algebraic (S17). Any first- or second-order polynomial ODE of modest degree in x is ruled out, Riccati equations included.
 - **Size per term.** The bound grows by about one unknown per added term: 137 at 146 terms, 211 at 220. Doubling the length doubles the box but does not change its character.
 
@@ -968,7 +969,7 @@ So exactly one G′ (the "diamond") has a slice divisible by k. Its slices are 1
 - H_{2k−2} − Δ_k, with Δ_k the diamond term, has no Ψ_k left, so the diamond alone carries the whole pole;
 - every multiplicity respects the bound n + 3 − 2d.
 
-F23's data (n ≤ 20) show the bound is attained for every d. That equality is proved here only at its first instance, d = k, n = 2k − 2. F25 proves it for every even d and reduces odd d to the non-vanishing of an explicit signed walk count.
+F23's data (n ≤ 20) show the bound is attained for every d. That equality is proved here only at its first instance, d = k, n = 2k − 2. F25 proves it for every even d and reduces odd d ≥ 3 to the non-vanishing of an explicit signed walk count. F36 proves it for d = 1.
 
 **Why it is easier than for directed animals.** In the Domany–Kinzel transfer matrix the bound is weaker: Ψ_k could appear from H_{k−1} on, and F23's data show heavy cancellation. In the path-union picture, every graph must reconverge to a single sink. That forces each extra strand to be paid for twice, and at the threshold n = 2k − 2 it leaves a single extremal graph, so nothing can cancel. Rechnitzer's proof for directed bond animals needs a more delicate non-cancellation argument (S16, Theorem 6).
 
@@ -978,13 +979,13 @@ F23's data (n ≤ 20) show the bound is attained for every d. That equality is p
 - *Prior art* (S19–S21, read November 30, 2026; the 1996 letter from its abstract only):
   - **The computation is not new.** Guttmann 2000 (S20, §10) reports that Jensen obtained the anisotropic DP coefficients H₁, …, H₂₃ and that they show "the characteristic build-up of denominator zeros" of an unsolvable model. That work is cited as Jensen and Guttmann, "in preparation". It gives no denominators, no observable and no pattern, and no publication of it was found. F23's exact denominator formula and its first-appearance index n = 2k − 2 are not stated there.
   - **The proof appears to be new.** Guttmann 2005 (S19) lists two-dimensional DP among the unsolved problems and conjectures, without computation, that it is not D-finite. Its list of proved cases (its Theorem 3, from Rechnitzer) is bond animals, bond trees, self-avoiding polygons and directed bond animals, with DP absent. Searches for a later proof found none.
-  - **Attribution of the criterion.** S19 states it as a theorem of Bousquet-Mélou, the source S16 cites. S20 (§1) argues that if Σ aₙ(x) zⁿ over ℂ(x) is algebraic, D-finite or constructible differentiably algebraic (CDA), the poles of the aₙ lie in a finite set. If that argument holds, F24 also excludes the algebraic and CDA classes; this has not been checked.
+  - **Attribution of the criterion.** S19 states it as a theorem of Bousquet-Mélou, the source S16 cites. S20 (§1) argues that if Σ aₙ(x) zⁿ over ℂ(x) is algebraic, D-finite or constructible differentiably algebraic (CDA), the poles of the aₙ lie in a finite set. For CDA series this holds: with f_i′ = P_i(z, f), the coefficient of z^(n+1) follows from the lower ones with division by n + 1 only, so every pole is a pole of a coefficient of some P_i or of an initial value. So F24 also excludes the CDA class. (Algebraic series are D-finite, so they are excluded already.) For D-finite series it fails: f = Σ zⁿ/(1 + nx) is D-finite, since (1 + xθ) f = 1/(1 − z) with θ = z d/dz, and it has a pole at x = −1/n for every n. The correct statement there is S16's, with finitely many accumulation points (F36).
   - **Method.** F24's removal of plain layers is Rechnitzer's "squashing" of duplicate columns (S19, §4). Its threshold n = 2k − 2 is the one found for bond animals and directed bond animals. What differs is the non-cancellation step: here a single signed extremal graph carries the pole, where Rechnitzer needed a functional-equation analysis of 2-animals.
   - **The 1996 letter (S21, read in full December 3, 2026)** adds nothing on DP. It lists DP as unsolved, says the method "is also applicable to … directed percolation [27]" (Guttmann and Jensen, "to be published"), and thanks Jensen for preliminary anisotropic DP results. So Jensen's computation dates from 1995. It was still "to be published" in 1996 and "in preparation" in 2000, and no publication has been found.
   - **A parallel worth citing.** For the Ising susceptibility, S21 ties the first appearance of 1 − t^(2k+1) to the first contribution of the (2k + 1)-particle term. F24's diamond plays the same role for DP: Ψ_k enters exactly with the first graph that has k strands. In the Ising case that link was an observation; here it is proved.
   - **No Ising-type inversion relation.** S20 and S21 obtain the Ising free energy from an inversion relation (H_n(1/x) = ±x^a H_n(x), seen as palindromic numerators) together with the x ↔ y symmetry. None of the DP numerators for n = 2–12 is palindromic or antipalindromic, and their coefficients change sign, unlike the Ising ones. So DP has no relation of that simple form, and the inversion route to an implicit solution is closed.
   - **Still open:** whether Jensen's H₁–H₂₃ ever appeared.
-- The proof is new here and has not been checked by anyone else. The step most worth an independent reading is the use of S16 Theorem 5 for a series in q whose coefficients are rational in p.
+- The proof is new here. F36 rechecks it, including the use of S16 Theorem 5 for a series in q whose coefficients are rational in p. That recheck was also made by an AI model, so a second human reading is still missing.
 
 ## F25. When the denominator bound is attained: proved for even d, and a counting problem for odd d (M6)
 
@@ -1025,7 +1026,7 @@ Here W_{d,L}(p) = Σ (−1)^(rungs) p^(d·rungs + (d−1)·shifts), summed over 
 
 **Numerical confirmation** ([analysis/aniso_multiplicity.py](analysis/aniso_multiplicity.py); [results/analysis/aniso_multiplicity18.txt](results/analysis/aniso_multiplicity18.txt)). For every n ≤ 18, every d ≥ 2 with L ≥ 0, and both 28-bit primes (162 pairs), Hₙ − T_{n,d} has Ψ_d with multiplicity strictly below the bound. Hₙ attains the bound exactly where N_d(L) ≠ 0, which is everywhere in range. This tests the explicit form of T_{n,d}, not just its leading coefficient. The run takes about 3 min on 10 workers.
 
-**Verdict.** F23's denominator formula, den Hₙ = Π_{d ≤ ⌊n/2⌋+1} Ψ_d^(n+3−2d), is now proved for every even d. For odd d ≥ 3 it is equivalent to N_d(L) ≠ 0, an explicit signed walk count. That count is nonzero wherever it has been computed, but it changes sign and comes close to zero, so the equality for odd d could fail at some large n. F24's non-D-finiteness theorem does not depend on any of this.
+**Verdict.** F23's denominator formula, den Hₙ = Π_{d ≤ ⌊n/2⌋+1} Ψ_d^(n+3−2d), is now proved for every even d. The case d = 1, the factor 1 − p, is outside this theorem and is proved in F36. For odd d ≥ 3 the formula is equivalent to N_d(L) ≠ 0, an explicit signed walk count. That count is nonzero wherever it has been computed, but it changes sign and comes close to zero, so the equality for odd d could fail at some large n. F24's non-D-finiteness theorem does not depend on any of this.
 
 ## F26. An exact formula for the plateau walk count, and why odd d oscillates (M6)
 
@@ -1040,7 +1041,7 @@ where f^μ is the number of standard Young tableaux of shape μ and dim_GL(d−1
 *Derivation.* Each step is checked numerically, and F34 gives a complete proof of the formula.
 1. **Bethe ansatz.** The rung rule is the free hopping equation with the boundary condition P(…, y, y, …) = −P(…, y, y + 1, …). Plane waves Σ_σ A_σ Π w_{σ(i)}^{x_i} satisfy it with A_σ = sgn σ Π_i (1 + w_{σ(i)})^(−i), since the two-body factor −(1 + w_b)/(1 + w_a) factorises. So the model is free fermions after a gauge transformation, and its propagator is P_L(x | y) = Σ_{k₁+⋯+k_d = L} (L; k) det[C(j − i, y_j + k_j − x_i)]. This matches the walk recursion for d = 2, 3 and L ≤ 7.
 2. **SU(d).** Summing over the end interval imposes Π w_j = 1. Symmetrising turns the Vandermonde factor into |Δ|², and the Weyl integration formula gives N_d(L) = ∫_{SU(d)} (tr U)^L det(1 + U⁻¹)^(−(d−1)) dU, with the determinant expanded in powers of U⁻¹.
-3. **Schur functions.** Expand (tr U)^L = Σ f^μ s_μ(U), and det(1 + U⁻¹)^(−(d−1)) by the dual Cauchy identity, Σ_λ (−1)^|λ| s_λ(1^(d−1)) s_λ(U⁻¹). By orthogonality on SU(d), μ pairs only with μ minus its full columns. That gives the formula.
+3. **Schur functions.** Expand (tr U)^L = Σ f^μ s_μ(U), and det(1 + U⁻¹)^(−(d−1)) by Cauchy's identity, Σ_λ (−1)^|λ| s_λ(1^(d−1)) s_λ(U⁻¹). By orthogonality on SU(d), μ pairs only with μ minus its full columns. That gives the formula.
 
 **Consequences.**
 - **Even d.** (−1)^(d·μ_d) = 1, so every term has sign (−1)^L. This is a second proof of F25's corollary. For d = 2 it gives N₂(L) = (−1)^L × (number of tableaux with at most two rows) = (−1)^L C(L, ⌊L/2⌋).
@@ -1050,12 +1051,12 @@ where f^μ is the number of standard Young tableaux of shape μ and dim_GL(d−1
 
   N_d(L) ~ K_d · L^(−(d²−1)/2) · d^L · S_d(L mod d),  S_d(r) = Σ_k ω^(kr) (1 + ω^(−k))^(−d(d−1)),
 
-where K_d > 0 is the same for every central element.
+where K_d = d^(d²/2 − 1) (2π)^(−(d−1)/2) Π_{i<d} i! is the same for every central element. (Its value follows from ∫_{SU(d)} (tr U)^(dm) dU = f^(m^d), which has d equal central contributions, and Stirling's formula.)
 - **S_d(r) is never zero, with a closed-form sign. This step is proved.** For odd d, d(d − 1) is even and (d − 1)k is even, so every term is real and positive up to the cosine: S_d(r) = Σ_k cos(2πkr/d) |2 cos(πk/d)|^(−d(d−1)). The pair k = (d ± 1)/2 contributes 2g·(−1)^r cos(πr/d), with g = (2 sin(π/2d))^(−d(d−1)) and |cos(πr/d)| ≥ sin(π/2d) ≥ 1/d. Every other term is at most g·2^(−d(d−1)) in size, because sin(3x)/sin x = 3 − 4 sin²x ≥ 2 for x ≤ π/6. There are d − 2 of them, and (d − 2)·2^(−d(d−1)) < 2/d. So sign S_d(r) = (−1)^r sign cos(πr/d). The check runs over odd d ≤ 101 (for example d = 3: + − −; d = 5: + − + + −).
 - **Checked for d = 3.** N₃(L)·L⁴/3^L/S₃(L mod 3) = 15.47, 15.48 and 15.50 at L = 300–302, and 15.17, 15.18 and 15.18 at L = 600–602. Every residue class gives the same constant, and the signs follow (+, −, −) by L mod 3.
 - **d = 5 converges slowly.** At L = 150–300 the signs do not yet follow S₅. From L = 400 on, all five residues carry S₅'s signs (+ − + + −), and the normalised ratios close in: 1.7–7.4 × 10⁹ at L = 400–404, then 2.0–2.5 × 10⁹ at L = 600–604 ([results/analysis/walk_formula_d5.txt](results/analysis/walk_formula_d5.txt)).
 
-**Why the window is long, and where zeros could hide.** The weight is singular where U has an eigenvalue −1, and that set gets close to the maximum of |tr U|: about √5 ≈ 2.236 for d = 3 and about 4.76 for d = 5 (random search), against d − 1 = 2 and 4. Those regions give oscillating contributions growing like (d − O(1/d))^L. They hold out against the central term d^L·L^(−(d²−1)/2) until L ≈ 60 for d = 3 but past L ≈ 400 for d = 5. The near-misses of F25 (d = 5, L = 88) lie in this window.
+**Why the window is long, and where zeros could hide.** The weight is singular where U has an eigenvalue −1, and that set gets close to the maximum of |tr U|: about √5 ≈ 2.236 for d = 3 and about 4.76 for d = 5 (random search), against d − 1 = 2 and 4. In general the maximum there is |1 + (d − 1)e^(iπ/(d−1))| ≈ d − π²/(2d(d − 1)), with the other d − 1 eigenvalues equal (concavity of cos). Those regions give oscillating contributions growing like (d − O(1/d²))^L. They hold out against the central term d^L·L^(−(d²−1)/2) until L ≈ 60 for d = 3 but past L ≈ 400 for d = 5. The near-misses of F25 (d = 5, L = 88) lie in this window.
 
 **Status.**
 - *Proved:* the exact formula (F34); the even-d case a second time; S_d(r) ≠ 0 with its sign for every odd d.
@@ -1085,7 +1086,7 @@ There is no root at d − 1 = 2, so the rung-only walks (−2)^L are absorbed in
 
 ## F28. Proof for d = 3: N₃(L) ≠ 0 for every L (M6)
 
-**Theorem.** N₃(L) ≠ 0 for every L ≥ 0. For L ≥ 200 its sign is +, −, − according to L mod 3. Hence, by F25, Ψ₃ has exactly the multiplicity n + 3 − 2·3 = n − 3 in den Hₙ for every n ≥ 4. Together with the even-d theorem of F25, F23's denominator formula is proved for d = 3 and for every even d. The open cases are odd d ≥ 5.
+**Theorem.** N₃(L) ≠ 0 for every L ≥ 0. For L ≥ 200 its sign is +, −, − according to L mod 3. Hence, by F25, Ψ₃ has exactly the multiplicity n + 3 − 2·3 = n − 3 in den Hₙ for every n ≥ 4. Together with the even-d theorem of F25, F23's denominator formula is proved for d = 3 and for every even d. The open cases are odd d ≥ 5 (d = 1 is not covered by F25 and is proved in F36).
 
 The proof is computer-assisted, with four steps.
 
@@ -1152,7 +1153,7 @@ The proof is computer-assisted, with four steps.
 - **The degree-58 factor is apparent:** at each root checked, the local solutions are log-free power series with distinct nonnegative integer exponents. Eight of these points lie in the annulus 1/5 < |t| < 0.2101, one only 0.0037 from ω²/5.
 
 **No zero to L = 10000** ([analysis/n5_forward.sage](analysis/n5_forward.sage); [results/analysis/n5_forward.txt](results/analysis/n5_forward.txt)).
-- The ODE's recurrence has order 73. Its leading coefficient vanishes only at L = −79, …, −73, so it determines N₅ from 73 initial values.
+- The ODE's recurrence has order 73. Its leading coefficient vanishes only at L = −79, −77, −76, …, −73, so it determines N₅ from 73 initial values.
 - Run forward exactly, it reproduces all 1501 independent values and gives **N₅(L) ≠ 0 for every L ≤ 10000**.
 - At L ≈ 10000 the signs are +, −, +, +, − by L mod 5, as S₅ predicts (F26). N₅·L¹²/5^L is still drifting slowly (3.17, 2.68, 2.54 × 10¹³ at L = 2000, 5000, 10000 for r = 0), because the corrections are large.
 
@@ -1212,7 +1213,7 @@ The rigorous part also trusts ore_algebra's `bound_coefficients`, now with two l
 
 **Question.** F30's guessed ODE P (order 11, degree 83) holds on 1490 equations, 482 more than its 1008 unknowns. Could an a priori bound on G's annihilators turn this into a proof?
 
-**What a proof would need.** If some L with L(G) = 0 has order ≤ r and degree ≤ δ, then P(G) satisfies an operator M of order ≤ r derived from P and L. P(G) = O(t^1501) then forces P(G) = 0 only if 1501 exceeds every integer root of M's indicial polynomial at 0. So two bounds are needed: one on (r, δ), and one on those integer roots, which depends on coefficient heights and not only on order and degree.
+**What a proof would need.** If some L with L(G) = 0 has order ≤ r and degree ≤ δ, then P(G) satisfies an operator M of order ≤ r derived from P and L. P(G) = O(t^1500) then forces P(G) = 0 only if 1500 exceeds every integer root of M's indicial polynomial at 0. So two bounds are needed: one on (r, δ), and one on those integer roots, which depends on coefficient heights and not only on order and degree.
 
 **The general bounds** (Bostan–Lairez–Salvy 2013, for a/f^m integrated over n variables, with f of degree d in them). Telescopers have order ≤ dⁿ and degree O(e·d^(3n)).
 - Here the squarefree denominator of H has w-degree d = 19: the five w_j, (1 + w_j) for j < 4, 1 − Πw, and Πw − t·e₄(w). The number of variables is n = 5.
@@ -1227,7 +1228,7 @@ The rigorous part also trusts ore_algebra's `bound_coefficients`, now with two l
   Σ_L N₅(L) x^L/L! = Σ_{K≥0} W(T_K, T_{K+1}, …, T_{K+4})(x).
 
 - For s ≤ 0, T_s = e^(−x)·Q_s(x) with Q_s a cubic.
-- For s > 0, T_s = e^(−x)Q_s(x) minus its Taylor polynomial of degree < s, with Q_s still cubic and its coefficients polynomial in s.
+- For s > 0, T_s = e^(−x)Q_s(x) minus its Taylor polynomial of degree < s, with Q_s still cubic and its coefficients (−1)^s times polynomials in s.
 - So every term is a Wronskian of "exponential-polynomial tails". The identity was checked exactly against N₅(L) for L ≤ 16. This is a one-variable route to an annihilator of the EGF that avoids integration over five variables, but it is not yet worked out.
 
 **Result.** No feasible a priori bound is available, so the d = 5 ODE stays uncertified: generic bounds overshoot the data by about 20 orders of magnitude, and the geometric refinements need the same local analysis that a proof would. The Wronskian form of the EGF is the most concrete remaining lead.
@@ -1262,7 +1263,7 @@ This is the same footing as d = 3: F28 starts from F27's constant-term form, and
 - **No boundary terms.** u is a polynomial in K and x, and u(0, x) = 0.
   - Since V at index M is O(x^(5M+15)), the term (u·V)_{M+1} tends to 0 x-adically.
   - Summing over K from 0 to ∞ therefore gives **P(E) = 0**, with no boundary term.
-- **What P is.** P has order 15 and degree 64, the same (15, 64) as the minimal recurrence F30 found by guessing.
+- **What P is.** P has order 15 and, once the common factor x³¹ is divided out, degree 64 (the stored P, which goes with the polynomial u, has degree 95). That is the same (15, 64) as the minimal recurrence F30 found by guessing.
 - **A tool failure.** ore_algebra's `ct`, run on the same (S_K, D_x) ideal, returned the telescoper 1 with certificate 1/4. That would put S_K in the ideal, which it is not, so that output was discarded.
 
 **Step 3: from the EGF to P_g(G) = 0** ([analysis/n5_wr_ode.sage](analysis/n5_wr_ode.sage); [results/analysis/n5_ode_proof.txt](results/analysis/n5_ode_proof.txt)).
@@ -1309,3 +1310,43 @@ Creative telescoping over five integration variables, which stalled in F30–F31
 - **Sources of tools.** The path-union expansion is due to Arrowsmith and Essam 1977 (S12). The pole criterion is quoted by S16 from Bousquet-Mélou and Rechnitzer 2002 (S23).
 
 **Still open.** The numerical values in Knežević 2016 and 2020 (N04, N05) have not been read; only abstracts were accessible. Jensen and Guttmann's anisotropic H₁–H₂₃ still appear to be unpublished.
+
+## F36. Check of the proofs in F23–F35, and the missing case d = 1 (M6)
+
+**Question.** Does every step of the F23–F35 proofs hold, and is every case of F23's denominator formula covered?
+
+**Verdict.** No theorem changes. One case was missing. F23's formula includes the factor 1 − p, the case d = 1, but F25's reduction to N_d(L) needs d ≥ 2: every slice width is a multiple of 1, so plateau graphs are not singled out. F28 and the paper nevertheless listed only odd d ≥ 5 (then d ≥ 7) as open. The case is true, and is proved here. The other errors found are listed at the end and corrected in place.
+
+**Theorem (d = 1).** For every n ≥ 0, 1 − p divides den Hₙ exactly n + 1 times.
+
+**Proof.**
+- *The leading coefficient.* In F24's sum, a graph G′ with E ≤ n layers has a pole of order E + 1 at p = 1. So the multiplicity is n + 1 exactly when
+
+  c_n = lim_{p→1} (1 − p)^(n+1) Hₙ(p) = Σ_{G′: E = n} (−1)^{c(G′)} Π_{i=0}^{n} 1/j_i
+
+  is nonzero. Here every layer has exactly one diagonal bond. The terms cancel: c_n = 1, 1, 1/2, 1/4, 1/12, 7/144, 1/432, 89/5184, −3727/311040, …, and c_n < 0 for n = 8, 10, …, 20. So positivity does not settle it.
+- *One prime decides.* We have c₀ = c₁ = 1. For n ≥ 2 let ℓ be a prime with (n + 2)/3 ≤ ℓ ≤ (n + 2)/2, and put L = n + 2 − 2ℓ, so 0 ≤ L ≤ ℓ. Every slice has width at most n/2 + 1 < 2ℓ, so ℓ divides j_i only if j_i = ℓ. By F25 with d = ℓ, at most L + 1 slices have width ℓ, and the graphs with exactly L + 1 are the plateau graphs. These add up to (−1)^(ℓ−1) N_ℓ(L) / (ℓ^(L+1) ((ℓ − 1)!)²). Every other graph has at most ℓ^L in its denominator. Hence
+
+  ℓ^(L+1) c_n ≡ (−1)^(ℓ−1) N_ℓ(L) / ((ℓ − 1)!)²  (mod ℓ).
+- *N_ℓ(L) mod ℓ.* A plateau walk that ends on {s, …, s + ℓ − 1} has sℓ shifts. If L < ℓ then s = 0, only rungs occur, and N_ℓ(L) = (−(ℓ − 1))^L ≡ 1. If L = ℓ there is one more walk, in which every particle hops once, the rightmost first, so N_ℓ(ℓ) ≡ 2. Neither is 0 mod ℓ, unless ℓ = L = 2. So c_n ≠ 0, and ℓ divides its denominator exactly L + 1 times.
+- *Such a prime exists.* For 4 ≤ n + 2 ≤ 87 one of 2, 3, 5, 7, 11, 17, 19 and 29 works (2 is needed only for n + 2 = 4 and 5, where L < 2). For n + 2 ≥ 75 there is a prime between x and 6x/5 for x = (n + 2)/3 ≥ 25 (J. Nagura, Proc. Japan Acad. 28 (1952) 177). ∎
+
+So F23's formula is proved for d = 1, every even d, d = 3 and d = 5, and is open for odd d ≥ 7.
+
+**Checks** ([analysis/proof_recheck.py](analysis/proof_recheck.py), standard library only, 12 s; [results/analysis/proof_recheck.txt](results/analysis/proof_recheck.txt)).
+- **d = 1.** c_n exactly for n ≤ 20, none zero. The congruence holds for all 22 pairs (n, ℓ) with n ≤ 20.
+- **d = 3 without creative telescoping.** F33's method also proves F27's recurrence. An operator P of order 6 and degree 7 satisfies P W_K = U_{K+1} − U_K with U₀ = 0, exactly, and F27's operator is a left multiple of P. So F28 needs ore_algebra only for `bound_coefficients`.
+- **d = 5.** The stored certificate of F33 satisfies its identity at 45 values of K, more than its K-degree of 40. Step 3 has a shorter route. Written on the EGF, F30's P_g is a left multiple of P, so P_g(G) = 0 follows from P(E) = 0 without the order-54 annihilator. This was checked at random points modulo 2⁶¹ − 1, so it confirms step 3 but is not a second proof.
+- **Leading coefficients.** All eight printed by `bound_coefficients` (F28, F30) equal the closed form K_d |2 cos(πk/d)|^(−d(d−1)) of F26 to 12 digits.
+- **Separate one-off code** (not kept) recomputed Hₙ for n ≤ 12 from the path-union sum, and compared pole orders and leading coefficients at the roots of unity of order d with T_{n,d} for n ≤ 10. It also confirmed N₅(L) ≠ 0 for L ≤ 10000 from the Wronskian sum modulo 2⁶¹ − 1, without the ODE.
+- **The expansion of F24 without a citation.** Let b_e be the state of bond e. A site v at time t + 1 is wet if some in-bond e = (u_e, v) is open and u_e is wet, so 1[v wet] = Σ_{A ≠ ∅} (−1)^(|A|−1) Π_{e∈A} b_e 1[u_e wet], over sets A of in-bonds of v. Apply this to all sites of a slice at once, from the sink back to the origin. Repeated indicators merge, so every path-union graph appears exactly once, with sign Π_{v≠0} (−1)^(indeg(v)−1) = (−1)^(E−V+1). This proves the sign rule for any bond probabilities, without the Satyanarayana–Prabhakar theorem.
+- **The criterion at the source.** It is Lemma 9 of S23, quoted as Theorem 5 in S16. Both state it for a series that is D-finite in the expansion variable, with coefficients rational in the other, which is how F24 uses it. The proof of Lemma 9 holds. S16's Theorem 6 and eq. 9 are quoted correctly in F23 and F35.
+- **Not rechecked:** the error terms of `bound_coefficients`, including F30's claim that eight singular points near |t| = 1/5 are apparent. N₃(L) ≠ 0 for L ≥ 200 and N₅(L) ≠ 0 for L ≥ 10000 still rest on them. F29's stage-3 identity was not rerun either, because its certificate C₃ is not stored. H₁ and the poles that give H₂ were checked by hand, and the recurrence that F29 supports is proved above in another way.
+- This recheck was made by Claude Opus 5.6. Most commits here are credited to Claude Opus 5.5, so a reading by another person or by a model of a different family is still worth having.
+
+**Corrections made in place.**
+- **The strip argument** (REVIEW §9 and §10.3, RESEARCH_PLAN goal 5 and M6, F9, F22). Poles of strip or ring functions that become dense say nothing about the full function. For example 1/(1 − x^w) agrees with the constant 1 through order w − 1, and its poles become dense on |x| = 1. S16 uses the coefficients of an expansion in a second variable, as F23 says.
+- **F21.** The surd match (10 + √10)/12 is 1.0968565, as in exact_forms.json, not 1.0968418. Im λ is small at N and A, but at pair B it is about the size of the spreads. A ratio of two series carries the stronger of the two singular parts, not the weaker.
+- **F24.** The finite-set statement attributed to S20 holds for algebraic and CDA series, but not for every D-finite series.
+- **F26.** Step 3 uses Cauchy's identity, not the dual one. K_d has a closed form. The singular set comes within about π²/(2d²) of the maximum, not 1/d, so the window before the asymptotic regime is longer than stated.
+- **F30.** The leading coefficient does not vanish at L = −78. **F32.** 1501 terms give P(G) = O(t^1500), and Q_s has coefficients (−1)^s times polynomials in s. **F33.** P has degree 64 only after x³¹ is divided out; paired with the polynomial u it has degree 95.

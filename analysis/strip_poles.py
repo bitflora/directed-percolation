@@ -4,10 +4,11 @@ of bond directed percolation on a ring of L sites.
 On a ring (cylinder) of circumference L, S_L(p) = sum_t E[number of occupied
 sites at time t] is a rational function of p, because the Domany-Kinzel
 transfer matrix T_L(p) is finite: S_L = u^T (I - T_L)^-1 n. Its coefficients
-agree with the bulk series up to order about L. The haruspicy method of
-Rechnitzer (S16) proves non-D-finiteness by showing that the poles of such
-width-restricted rational functions accumulate on a curve. This script
-computes the poles exactly for small L:
+agree with the bulk series up to order about L. These poles locate the
+singularities of S, but they cannot show that S is not D-finite: haruspicy
+(S16) needs the coefficients of an expansion in a second variable, not
+finite-size approximants (F23, F36). This script computes the poles exactly
+for small L:
 
 * states are nonempty subsets of Z_L up to rotation (the observable and the
   dynamics are rotation invariant);
