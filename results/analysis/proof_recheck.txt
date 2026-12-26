@@ -1,0 +1,9 @@
+d1: c_n = 1, 1, 1/2, 1/4, 1/12, 7/144, 1/432, 89/5184, -3727/311040, ...; negative for n in [8, 10, 12, 14, 16, 18, 20]
+    nonzero for n <= 20; congruence exact for 22 pairs (n, l); the primes [2, 3, 5, 7, 11, 17, 19, 29] cover 4 <= n + 2 <= 87
+d3: P W_K = U_(K+1) - U_K with U_0 = 0 and U_K polynomial in K of degree 9; both sides have K-degree <= 15 and agree at 30 values of K
+    sum_i P_i(xD) D^i of F27 is a left multiple of P (exact at 66 points, degree <= 63): F27's recurrence holds for every L >= 0
+d5: stored certificate: u polynomial in x, u(0, x) = 0, P of order 15 with exponents x^31 .. x^95; identity exact at 45 values of K (K-degree <= 40)
+    P_g(G) = O(t^1500) from N_5(0..1500); its recurrence has order 73 and leading coefficient zero only at L = [-79, -77, -76, -75, -74, -73]
+    P_g written on the EGF is a left multiple of P: right remainder zero at 4 random points modulo 2^61 - 1
+kd: d = 3: K_d = 14.88588018; all 3 leading coefficients in n3_bound_11_200.txt agree to 12 digits
+kd: d = 5: K_d = 796503706.1; all 5 leading coefficients in n5_bound_16_10000.txt agree to 12 digits

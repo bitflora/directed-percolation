@@ -25,7 +25,7 @@ series to 220 terms and a non-D-finiteness theorem}
 \maketitle
 
 \begin{abstract}
-We extend the low-density series for directed percolation on the directed square lattice for the first time since 1999: bond to 220 terms and site to 190 terms (from 171 and 158), for the moments $S$, $\mu_{01}$, $\mu_{02}$ and $\mu_{20}$ of the pair connectedness, and give a new direct 130-term series for the mean cluster length next to a wall. Differential approximants give $p_c = 0.644700187(2)$, $\gamma = 2.277732(5)$, $\npar = 1.733850(3)$, $\nperp = 1.096849(4)$, $p_c^{\rm site} = 0.70548521(2)$ and, next to a wall, $\tau_1 = 1.00012(1)$, a direct confirmation that the conjecture $\tau_1 = 1$ fails. The published exact proposals for the bulk exponents remain excluded, and none of the series satisfies a linear, algebraic or polynomial ODE within boxes of up to 211 unknowns. The non-physical singularities, in contrast, carry exponents that agree to high precision with integers and half-integers, as Jensen noted for some of them, with the moments stepping as in diffusive scaling. For the anisotropic model with straight and diagonal bond probabilities $p$ and $q$, we prove that the mean cluster size $S(p,q)$ is not D-finite in either variable: a primitive $k$-th root of unity first appears as a pole of $[q^{2k-2}]S$, carried by a single extremal graph. The exact multiplicity of every cyclotomic factor reduces to the non-vanishing of a signed count of exclusion walks, which we prove for even orders and, with computer assistance, for orders 3 and 5. The resulting denominator formula is the analogue of one Rechnitzer observed for directed bond animals.
+We extend the low-density series for directed percolation on the directed square lattice for the first time since 1999: bond to 220 terms and site to 190 terms (from 171 and 158), for the moments $S$, $\mu_{01}$, $\mu_{02}$ and $\mu_{20}$ of the pair connectedness, and give a new direct 130-term series for the mean cluster length next to a wall. Differential approximants give $p_c = 0.644700187(2)$, $\gamma = 2.277732(5)$, $\npar = 1.733850(3)$, $\nperp = 1.096849(4)$, $p_c^{\rm site} = 0.70548521(2)$ and, next to a wall, $\tau_1 = 1.00012(1)$, a direct confirmation that the conjecture $\tau_1 = 1$ fails. The published exact proposals for the bulk exponents remain excluded, and none of the series satisfies a linear, algebraic or polynomial ODE within boxes of up to 211 unknowns. The non-physical singularities, in contrast, carry exponents that agree to high precision with integers and half-integers, as Jensen noted for some of them, with the moments stepping as in diffusive scaling. For the anisotropic model with straight and diagonal bond probabilities $p$ and $q$, we prove that the mean cluster size $S(p,q)$ is not D-finite in either variable: a primitive $k$-th root of unity first appears as a pole of $[q^{2k-2}]S$, carried by a single extremal graph. The factor $1-p$ has multiplicity exactly $n+1$ in the denominator of $[q^n]S$; the exact multiplicity of every other cyclotomic factor reduces to the non-vanishing of a signed count of exclusion walks, which we prove for even orders and, with computer assistance, for orders 3 and 5. The resulting denominator formula is the analogue of one Rechnitzer observed for directed bond animals.
 \end{abstract}
 
 \section{Introduction}
@@ -166,7 +166,7 @@ For directed bond animals, Rechnitzer \cite{Rechnitzer2006} observed the denomin
 \[
 (1-x)^n \prod_{k \le \lfloor n/2 \rfloor + 1} \Psi_k(x)^{n-2k+3},
 \]
-which is~(\ref{eq:den}) up to the factor $(1-x)^n$ (eq.~(9) of the arXiv version). He proved that $\Psi_k$ first survives at the same threshold $n = 2k-2$, and described a proof of the full formula as seemingly extremely difficult. For DP we prove the upper bound (Theorem~\ref{thm:main}) and, in section~\ref{sec:plateau}, the exact exponent of $\Psi_d$ for $d$ even and $d = 3, 5$. The non-cancellation step is also easier here: because every path-union graph reconverges to a single sink, each extra strand is paid for twice, and at the threshold a single signed graph carries the pole.
+which is~(\ref{eq:den}) up to the factor $(1-x)^n$ (eq.~(9) of the arXiv version). He proved that $\Psi_k$ first survives at the same threshold $n = 2k-2$, and described a proof of the full formula as seemingly extremely difficult. For DP we prove the upper bound (Theorem~\ref{thm:main}) and, in section~\ref{sec:plateau}, the exact exponent of $\Psi_d$ for $d = 1$, $d$ even and $d = 3, 5$. The non-cancellation step is also easier here: because every path-union graph reconverges to a single sink, each extra strand is paid for twice, and at the threshold a single signed graph carries the pole.
 
 \subsection{When the bound is attained}\label{sec:plateau}
 
@@ -189,7 +189,7 @@ For every even $d$, (\ref{eq:den}) holds for $\Psi_d$ for all $n$.
 For even $d$ the shift count $sd$ is even, so every walk has sign $(-1)^L$, and the walk made only of rungs gives $|N_d(L)| \ge (d-1)^L$.
 \end{proof}
 
-For odd $d$ the sum cancels genuinely: $N_3(L) = 1, -2, 4, -7, 10, -9, -3, 31, -56, 5, 247, \dots$ changes sign irregularly. However, the walk is the totally asymmetric exclusion process (TASEP) at negative time, and Sch\"utz's determinant for the TASEP \cite{Schutz1997} applies to it. All constant terms $\CT_w$ below are taken in $\Q((w_{d-1}))\cdots((w_0))$, indices run over $0, \dots, d-1$, and $V(w) = \prod_{i<j}(w_j - w_i)$.
+The case $d = 1$ is different, because every width is a multiple of 1; it is Proposition~\ref{prop:one} below. For odd $d \ge 3$ the sum cancels genuinely: $N_3(L) = 1, -2, 4, -7, 10, -9, -3, 31, -56, 5, 247, \dots$ changes sign irregularly. However, the walk is the totally asymmetric exclusion process (TASEP) at negative time, and Sch\"utz's determinant for the TASEP \cite{Schutz1997} applies to it. All constant terms $\CT_w$ below are taken in $\Q((w_{d-1}))\cdots((w_0))$, indices run over $0, \dots, d-1$, and $V(w) = \prod_{i<j}(w_j - w_i)$.
 
 \begin{proposition}\label{prop:walk}
 Let $P_L(y)$ be the total weight of the $L$-step walks from $(0, \dots, d-1)$ to $y_0 < \dots < y_{d-1}$. Then
@@ -256,7 +256,7 @@ $N_5(L) \neq 0$ for every $L \ge 0$; for $L \ge 10000$ its sign is $+,-,+,+,-$ a
 E(x) = \sum_{L\ge0} N_5(L)\frac{x^L}{L!} = \sum_{K\ge0} W_K(x), \qquad W_K = W(T_K, T_{K+1}, \dots, T_{K+4}).
 \]
 
-\emph{Telescoping in $K$.} The function $f = T_{K+4}$ satisfies $x f'' + (x-K-3) f' - K f = 0$, and the other $T_s$ in $W_K$ are its derivatives. So $W_K = c(K,x) \cdot V$, where $V = (f^r f'^{\,5-r})_{0 \le r \le 5}$, and both $d/dx$ and $K \to K+1$ act on $V$ by explicit $6 \times 6$ matrices $M_D$ and $M_S$. We found an operator $P = \sum_{i\le 15} p_i(x)\, d^i/dx^i$ of degree 64 and a certificate $u \in \Q[K,x]^6$ with
+\emph{Telescoping in $K$.} The function $f = T_{K+4}$ satisfies $x f'' + (x-K-3) f' - K f = 0$, and the other $T_s$ in $W_K$ are its derivatives. So $W_K = c(K,x) \cdot V$, where $V = (f^r f'^{\,5-r})_{0 \le r \le 5}$, and both $d/dx$ and $K \to K+1$ act on $V$ by explicit $6 \times 6$ matrices $M_D$ and $M_S$. We found an operator $P = \sum_{i\le 15} p_i(x)\, d^i/dx^i$, of degree 64 up to a common factor $x^{31}$, and a certificate $u \in \Q[K,x]^6$ with
 \[
 u(K+1) M_S(K) - u(K) = \sum_i p_i(x)\, c_i(K,x), \qquad c_0 = c, \quad c_{i+1} = \partial_x c_i + c_i M_D ,
 \]
@@ -265,6 +265,22 @@ an identity in $\Q(K,x)^6$ that is checked exactly. Hence $P W_K = U_{K+1} - U_K
 \emph{The ODE.} Exact values $N_5(L)$ for $L \le 1500$ had determined, by linear algebra, a candidate operator $P_g$ of order 11 and degree 83 for $G_5(t) = \sum_L N_5(L)t^L$, with 482 equations to spare. The coefficients of $P(E) = 0$ give a recurrence for $N_5$, hence an operator annihilating $G_5$. From it we compute, in ore\_algebra, an operator of order 54 annihilating $P_g(G_5)$. Its indicial polynomial at $0$ has no integer roots, so it has no nonzero power-series solution, and $P_g(G_5) = 0$.
 
 \emph{Conclusion.} The recurrence of $P_g$, run forward exactly, gives $N_5(L) \neq 0$ for $L \le 10000$. The dominant singularities of $P_g$ are $\omega^k/5$, with $\omega = e^{2\pi i/5}$; a factor of degree 58 in its leading coefficient consists of apparent singularities, and $G_5$ is analytic for $|t| < 1/5$ because $|N_5(L)| \le 5^L$. Rigorous singularity analysis \cite{DMM2022,MelczerMezzarobba2022}, with two local changes to ore\_algebra (a detour around an apparent singularity, and direct summation on the outer circle), gives $|N_5(n)|\, n^{12} 5^{-n} \ge |A_{n \bmod 5}| - 1.4\times10^{12}$ for $n \ge 10000$, with all $|A_r| \ge 7.4\times10^{12}$.
+\end{proof}
+
+\begin{proposition}\label{prop:one}
+For every $n \ge 0$, $1 - p$ divides $\operatorname{den} H_n$ exactly $n+1$ times. Hence (\ref{eq:den}) holds for $\Psi_1$ for every $n$.
+\end{proposition}
+
+\begin{proof}
+In~(\ref{eq:plainfree}) a graph with $E \le n$ layers has a pole of order $E+1$ at $p = 1$, so the claim is that
+\[
+c_n = \lim_{p \to 1} (1-p)^{n+1} H_n(p) = \sum_{G' :\, E = n} (-1)^{c(G')} \prod_{i=0}^{n} \frac{1}{j_i}
+\]
+is nonzero. Its sign varies: $c_7 = 89/5184$ and $c_8 = -3727/311040$. We have $c_0 = c_1 = 1$. For $n \ge 2$ let $\ell$ be a prime with $(n+2)/3 \le \ell \le (n+2)/2$, and let $L = n + 2 - 2\ell$, so $0 \le L \le \ell$. All widths are at most $n/2 + 1 < 2\ell$, so $\ell$ divides $j_i$ only if $j_i = \ell$. By the proof of Theorem~\ref{thm:plateau} with $d = \ell$, at most $L+1$ slices have width $\ell$, and the graphs with exactly $L+1$ contribute $(-1)^{\ell-1} N_\ell(L) / \bigl(\ell^{L+1} (\ell-1)!^2\bigr)$ in total. Hence
+\[
+\ell^{L+1} c_n \equiv (-1)^{\ell-1} N_\ell(L) / (\ell-1)!^2 \pmod \ell .
+\]
+A walk ending on $\{s, \dots, s+\ell-1\}$ has $s\ell$ shifts. For $L < \ell$ only the walks made of rungs remain, and $N_\ell(L) = (-(\ell-1))^L \equiv 1$. For $L = \ell$ there is one more walk, in which each particle hops once, the rightmost first, so $N_\ell(\ell) \equiv 2$. Neither vanishes mod $\ell$ unless $\ell = L = 2$, so $c_n \ne 0$. Such an $\ell$ exists: for $4 \le n + 2 \le 87$ one of $2, 3, 5, 7, 11, 17, 19, 29$ works, with $\ell = 2$ needed only for $n + 2 \le 5$, and for $n + 2 \ge 75$ there is a prime between $x$ and $6x/5$, where $x = (n+2)/3 \ge 25$ \cite{Nagura1952}.
 \end{proof}
 
 \section{Discussion}
@@ -308,6 +324,8 @@ On the exact side, Theorem~\ref{thm:main} proves that anisotropic DP has the nat
 \bibitem{ArrowsmithEssam1977} D. K. Arrowsmith and J. W. Essam, Percolation theory on directed graphs, \emph{J. Math. Phys.} \textbf{18} (1977) 235.
 
 \bibitem{SatyanarayanaProbhakar1978} A. Satyanarayana and A. Prabhakar, New topological formula and rapid algorithm for reliability analysis of complex networks, \emph{IEEE Trans. Reliab.} \textbf{R-27} (1978) 82.
+
+\bibitem{Nagura1952} J. Nagura, On the interval containing at least one prime number, \emph{Proc. Japan Acad.} \textbf{28} (1952) 177.
 
 \bibitem{Schutz1997} G. M. Sch\"utz, Exact solution of the master equation for the asymmetric exclusion process, \emph{J. Stat. Phys.} \textbf{88} (1997) 427.
 

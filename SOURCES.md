@@ -184,9 +184,9 @@ Determinant formula (eq. 2.15) for the TASEP transition probability. At negative
 
 M. Bousquet-Mélou and A. Rechnitzer. 2002. Discrete Math. 258, 235 (2002).
 
-[Link](https://arxiv.org/abs/math/0408054). Inspection: not opened; cited as S16 reference 6.
+[Link](https://personal.math.ubc.ca/~andrewr/pubs/heaps.pdf). Inspection: author's copy; Lemma 9 and its proof read.
 
-Source given by S16 for the criterion that a D-finite anisotropic series has coefficient poles with finitely many accumulation points. The link is to S16, where the reference was read.
+Lemma 9 is the criterion quoted as Theorem 5 of S16: if sum S_n(q) u^n with S_n in C(q) is D-finite in u, the poles of all the S_n have only finitely many limit points. The proof uses the linear recurrence for S_n and is half a page.
 
 ## Enumeration, series-analysis and guessing methods
 

@@ -137,7 +137,7 @@ Experiments confirm the universality class at the 10% level. They are not a reas
 | Direct wall series for the average cluster length | Requested in S02, apparently never done | A clean verdict on τ₁ = 1. Small but sharp. |
 | Systematic exact-form and D-finiteness tests | Bulk rational forms already excluded; no guessing study found | Low cost. Negative results are publishable as part of the main paper. |
 | Algorithmic improvement (per-configuration contribution orders, Zbarsky-type sparsification M04, out-of-core) | Open | Potentially the most original part, if any of it works. See section 10. |
-| Proof that a width-restricted DP generating function is not D-finite (haruspicy, S16) | Done for directed bond animals, apparently not for DP | A theorem rather than a numerical hint about solvability. Possibly the most interesting mathematical outcome. |
+| Proof that the anisotropic DP generating function is not D-finite (haruspicy, S16) | Done for directed bond animals, apparently not for DP (since proved here, FINDINGS F24) | A theorem rather than a numerical hint about solvability. Possibly the most interesting mathematical outcome. |
 
 Realistic outcome: a solid J. Phys. A or Phys. Rev. E paper combining the extended series, the wall test and a careful exact-form exclusion. A positive exact form for a bulk exponent is unlikely, given section 7.
 
@@ -182,9 +182,9 @@ This section lists methods that did not exist in 1999, or were not used on DP th
 - **ODE guessing modulo a prime (M12, M13).** The Ising-susceptibility programme guessed a Fuchsian ODE of order 33 from a series computed modulo one prime, then lifted factors to exact arithmetic. DP enumeration produces per-prime residues anyway, so a mod-p guessing test needs no full reconstruction.
   - The limit is length: those computations used thousands of terms. With about 250 DP terms, only ODEs whose (order + 1) × (degree + 1) is below about 250 can be excluded, even after using the order–degree trade-off (M14).
   - D-algebraic guessing (M07) extends the excluded class.
-- **Haruspicy (S16).** Rechnitzer proved the directed bond-animal generating function is not D-finite. He solved width-restricted versions exactly and showed that their singularities accumulate densely on a curve, which a D-finite function cannot have.
-  - *Inference:* the same strategy may apply to a width-restricted DP generating function, for example the pair connectedness on strips, where the transfer matrix is finite and each strip generating function is rational.
-  - If the poles of the strip functions can be controlled as the width grows, the result is a theorem that the corresponding DP generating function is not D-finite. That is stronger than any numerical exclusion, and the strip transfer matrices are small enough to experiment with on this machine.
+- **Haruspicy (S16).** Rechnitzer proved that the anisotropic directed bond-animal generating function is not D-finite. He expanded it in the variable that counts vertical bonds and showed that the poles of the rational coefficients are dense on the unit circle. The coefficients of a D-finite series can have poles with only finitely many accumulation points (his Theorem 5).
+  - *Inference:* the same strategy may apply to DP with different probabilities for the two bond directions. FINDINGS F23–F24 carry this out. The result is a theorem, which is stronger than any numerical exclusion.
+  - *Corrected:* this section first proposed to use strips of growing width instead. That cannot work. Strip functions approximate the full function and are not its coefficients, and dense poles of the approximants prove nothing: 1/(1 − x^w) agrees with the constant 1 through order w − 1, and its poles become dense on |x| = 1.
 
 ### 10.4 Cross-checks and consumers
 
