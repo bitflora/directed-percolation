@@ -1,0 +1,30 @@
+== nd_bound.py: condition (*)
+d =  3, L0 =    500: p = 0.0146, o = 0.19, phi/a = 0.703, q = 0.016, |Rem|/M <= 4.3e-37, left = 0.2490, right = 0.0186, holds: True
+d =  5, L0 =   3500: p = 0.0342, o = 1.2e-06, phi/a = 0.592, q = 8.8e-09, |Rem|/M <= 2.3e-12, left = 0.2512, right = 0.0000, holds: True
+d =  7, L0 =  20000: p = 0.0249, o = 1e-15, phi/a = 0.706, q = 3.2e-19, |Rem|/M <= 3.4e-14, left = 0.1301, right = 0.0000, holds: True
+d =  9, L0 =  80000: p = 0.0167, o = 2.8e-28, phi/a = 0.742, q = 1.7e-33, |Rem|/M <= 5.5e-31, left = 0.0891, right = 0.0000, holds: True
+d = 11, L0 = 230000: p = 0.0137, o = 5.3e-44, phi/a = 0.821, q = 1.3e-51, |Rem|/M <= 4.9e-43, left = 0.0508, right = 0.0000, holds: True
+
+== nd_mod.rs: residues over the full ranges
+N_3(0..11) = [1, -2, 4, -7, 10, -9, -3, 31, -56, 5, 247, -675]
+d = 3: 0 of the residues N_3(L) mod 2^61 - 1, L <= 4000, are zero []
+N_5(0..11) = [1, -4, 16, -64, 256, -1023, 4076, -16150, 63444, -246317, 941866, -3533604]
+d = 5: 0 of the residues N_5(L) mod 2^61 - 1, L <= 10000, are zero []
+N_7(0..11) = [1, -6, 36, -216, 1296, -7776, 46656, -279935, 1679574, -10076703, 60448772, -362545206]
+d = 7: 0 of the residues N_7(L) mod 2^61 - 1, L <= 20000, are zero []
+N_9(0..11) = [1, -8, 64, -512, 4096, -32768, 262144, -2097152, 16777216, -134217727, 1073741752, -8589931740]
+d = 9: 0 of the residues N_9(L) mod 2^61 - 1, L <= 80000, are zero []
+N_11(0..11) = [1, -10, 100, -1000, 10000, -100000, 1000000, -10000000, 100000000, -1000000000, 10000000000, -99999999999]
+d = 11: 0 of the residues N_11(L) mod 2^61 - 1, L <= 230000, are zero []
+
+== nd_check.py
+stored: d = 3: residues agree with n3_values500.json for L <= 500
+stored: d = 5: residues agree with n5_values1500.json for L <= 1500
+toeplitz: d = 7: residues agree for every L <= 400
+toeplitz: d = 9: residues agree for every L <= 300
+toeplitz: d = 11: residues agree for every L <= 120
+bounds: d =  3: 68945 points outside (n up to 2), 56041 on the moved cycle, 100000 central; smallest slack 8.8e-06 1.7e-02 1.4e+00 1.6e+00 4.6e-01 -2.7e-15 -1.0e-18 -2.2e-14
+bounds: d =  5: 86281 points outside (n up to 4), 73435 on the moved cycle, 100000 central; smallest slack 3.5e-05 3.2e-03 1.9e+00 1.1e+00 4.1e-01 -8.9e-15 -1.5e-19 -1.4e-13
+bounds: d =  7: 90918 points outside (n up to 6), 81049 on the moved cycle, 100000 central; smallest slack 1.7e-05 1.1e-03 2.3e+00 1.3e+00 3.9e-01 -2.8e-14 -3.5e-20 -3.2e-13
+bounds: d =  9: 93094 points outside (n up to 8), 85245 on the moved cycle, 100000 central; smallest slack 9.9e-06 5.2e-04 2.6e+00 2.2e+00 3.8e-01 -6.4e-14 -1.7e-20 -5.9e-13
+bounds: d = 11: 94369 points outside (n up to 10), 87892 on the moved cycle, 100000 central; smallest slack 6.5e-06 2.9e-04 2.9e+00 4.1e+00 3.7e-01 -1.4e-14 -2.0e-20 -1.5e-12

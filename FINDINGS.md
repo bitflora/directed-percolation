@@ -30,14 +30,15 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Haruspicy (M6, F23).** The ring route (F9) costs about ×30 per site, and ring poles cannot carry Rechnitzer's argument anyway. The anisotropic coefficients Hₙ(p) = [qⁿ] S(p, q) can. They are exactly rational with cyclotomic denominators, here computed to n = 20, and a new factor Ψ_k enters at every even n = 2k − 2, the same index as for directed bond animals. F24 proves that this persists for every k.
 - **Theorem (M6, F24).** The anisotropic DP mean cluster size S(p, q) is not D-finite in q, nor in p. The proof uses the path-union expansion. Each strand must be both created and absorbed, so Ψ_k first appears at n = 2k − 2. There a single "diamond" graph carries the pole, so nothing can cancel, and Rechnitzer's accumulation criterion applies. The engine confirms the diamond residue for k ≤ 9. The isotropic S(p) remains open. Prior art: Jensen computed the same H₁–H₂₃ and observed the build-up (Guttmann 2000), and a 2005 review only conjectures the DP case. The proof appears to be new.
 - **Denominator multiplicities (M6, F25).** For d ≥ 2, the full multiplicity n + 3 − 2d of Ψ_d in Hₙ comes only from "plateau" graphs, which stay at width d between the diamond's rise and fall. Their contribution is explicit, and the bound is attained exactly when a signed count N_d(L) of exclusion-walk moves is nonzero. For even d every term has the same sign, so F23's denominator formula is proved for all even d. For odd d the count oscillates in sign; it is nonzero for every L computed (to 300 for d = 3), but a proof is open and the formula could fail at some large n. Checked against Hₙ to n = 18.
-- **Walk formula (M6, F26).** The plateau walks are free fermions after a gauge transformation. N_d(L) is an SU(d) matrix integral, and exactly a signed sum over Young diagrams of f^μ times a GL(d − 1) dimension. For odd d the central elements of SU(d) give N_d(L) ~ K_d L^(−(d²−1)/2) d^L S_d(L mod d), and S_d(r) is proved never zero, with sign (−1)^r sign cos(πr/d). So for each odd d, N_d(L) ≠ 0 at large L (Laplace step not yet rigorous). This is confirmed for d = 3 to L = 602 and for d = 5 from L = 400 to L = 604. A finite window, long for d ≥ 5, remains open.
+- **Walk formula (M6, F26).** The plateau walks are free fermions after a gauge transformation. N_d(L) is an SU(d) matrix integral, and exactly a signed sum over Young diagrams of f^μ times a GL(d − 1) dimension. For odd d the central elements of SU(d) give N_d(L) ~ K_d L^(−(d²−1)/2) d^L S_d(L mod d), and S_d(r) is proved never zero, with sign (−1)^r sign cos(πr/d). So for each odd d, N_d(L) ≠ 0 at large L (the Laplace step is made rigorous in F38). This is confirmed for d = 3 to L = 602 and for d = 5 from L = 400 to L = 604. A finite window, long for d ≥ 5, remains open.
 - **d = 3 (M6, F27).** N₃(L) satisfies a guessed order-6 recurrence, exact for L ≤ 394. Its characteristic roots are 3ω^k (the SU(3) centre), −1 ± 2i (modulus √5, the singular set) and −1. Run forward, N₃(L) ≠ 0 for every L ≤ 4000. A proof needs the recurrence certified and effective asymptotics, which needs SageMath/ore_algebra or Mathematica.
 - **d = 3 proved (M6, F28).** N₃(L) ≠ 0 for every L, so F23's denominator formula holds for d = 3 as well as every even d. The proof is computer-assisted: creative telescoping on the boundary-free constant-term form proves an order-7 ODE for G(t), which implies F27's order-6 recurrence. That gives exact values to L = 3000, and rigorous singularity analysis covers every L ≥ 200. Open: odd d ≥ 5.
 - **Independent check (M6, F29).** Explicit residues H₁ (rational) and H₂ = A + B√Δ, plus an exact check of the stage-3 certificate identity, prove the d = 3 ODE without the stage-1 and stage-2 ideals.
-- **d = 5 (M6, F30).** Fast exact values (Toeplitz determinants) to L = 1500, and an ODE of order 11 and degree 83 guessed with 482 checks to spare. Its singularities are the SU(5) centre ω^k/5, the singular-set points |x| = 4.76 and a degree-58 factor of apparent points. Run forward, N₅(L) ≠ 0 for L ≤ 10000, and rigorous singularity analysis covers L ≥ 10000. So **given the ODE, N₅(L) ≠ 0 for every L**. Creative telescoping does not finish at d = 5 (F30–F31), but **the ODE is now proved (F33)**. The EGF is a sum of Wronskians (F32), whose K-sum telescopes to an order-15 ODE. So **N₅(L) ≠ 0 for every L**, and F23's formula holds for d = 5. Open: odd d ≥ 7.
+- **d = 5 (M6, F30).** Fast exact values (Toeplitz determinants) to L = 1500, and an ODE of order 11 and degree 83 guessed with 482 checks to spare. Its singularities are the SU(5) centre ω^k/5, the singular-set points |x| = 4.76 and a degree-58 factor of apparent points. Run forward, N₅(L) ≠ 0 for L ≤ 10000, and rigorous singularity analysis covers L ≥ 10000. So **given the ODE, N₅(L) ≠ 0 for every L**. Creative telescoping does not finish at d = 5 (F30–F31), but **the ODE is now proved (F33)**. The EGF is a sum of Wronskians (F32), whose K-sum telescopes to an order-15 ODE. So **N₅(L) ≠ 0 for every L**, and F23's formula holds for d = 5. (Odd d ≥ 7: see F38.)
 - **Walk formulas proved (M6, F34).** The determinantal propagator, the constant-term form, the Toeplitz form and the Young-diagram sum are now proved in full, for every d. This closes the one gap shared by the d = 3 and d = 5 proofs.
 - **Proof check (M6, F36).** Every step of the F23–F35 proofs, except the error bounds computed by ore_algebra, was read or recomputed with separate code. No theorem changes, but one case was missing: F25's reduction needs d ≥ 2, so nothing covered the factor 1 − p (d = 1) of F23's formula. It is now proved that 1 − p divides den Hₙ exactly n + 1 times. The strip argument of REVIEW §10.3 cannot prove non-D-finiteness and is corrected, with smaller slips in F21, F24, F26, F30, F32 and F33. F27's recurrence no longer rests on creative telescoping in ore_algebra.
-- **No algebraic differential equation (M6, F37).** F24's poles rule out more than D-finiteness. The anisotropic S(p, q) and its moments satisfy no polynomial differential equation in q over ℂ(p), linear or not, and none in p over ℂ(q). Contributed in issue 5; the proof was read step by step, but its numerical tests have not been repeated here. The isotropic S(p) remains open.
+- **No algebraic differential equation (M6, F37).** F24's poles rule out more than D-finiteness. The anisotropic S(p, q) and its moments satisfy no polynomial differential equation in q over ℂ(p), linear or not, and none in p over ℂ(q). Contributed in issue 5; the proof was read step by step and tested numerically. The isotropic S(p) remains open.
+- **Odd d to 11 (M6, F38).** F26's Laplace step is now proved with explicit constants, for every odd d. With a modular computation to L = 230000, N_d(L) ≠ 0 for every L when d = 3, 5, 7, 9 and 11, so F23's formula is a theorem for n ≤ 23 and for all n at every d ≤ 12 and every even d. Open: a finite window of L for each odd d ≥ 13. Contributed in issue 6.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -1333,7 +1334,7 @@ Creative telescoping over five integration variables, which stalled in F30–F31
 - *N_ℓ(L) mod ℓ.* A plateau walk that ends on {s, …, s + ℓ − 1} has sℓ shifts. If L < ℓ then s = 0, only rungs occur, and N_ℓ(L) = (−(ℓ − 1))^L ≡ 1. If L = ℓ there is one more walk, in which every particle hops once, the rightmost first, so N_ℓ(ℓ) ≡ 2. Neither is 0 mod ℓ, unless ℓ = L = 2. So c_n ≠ 0, and ℓ divides its denominator exactly L + 1 times.
 - *Such a prime exists.* For 4 ≤ n + 2 ≤ 87 one of 2, 3, 5, 7, 11, 17, 19 and 29 works (2 is needed only for n + 2 = 4 and 5, where L < 2). For n + 2 ≥ 75 there is a prime between x and 6x/5 for x = (n + 2)/3 ≥ 25 (J. Nagura, Proc. Japan Acad. 28 (1952) 177). ∎
 
-So F23's formula is proved for d = 1, every even d, d = 3 and d = 5, and is open for odd d ≥ 7.
+So F23's formula is proved for d = 1, every even d, d = 3 and d = 5, and is open for odd d ≥ 7. (F38 has since proved d = 7, 9 and 11.)
 
 **Checks** ([analysis/proof_recheck.py](analysis/proof_recheck.py), standard library only, 12 s; [results/analysis/proof_recheck.txt](results/analysis/proof_recheck.txt)).
 - **d = 1.** c_n exactly for n ≤ 20, none zero. The congruence holds for all 22 pairs (n, ℓ) with n ≤ 20.
@@ -1386,6 +1387,91 @@ For M_w, c is the number of diagonal bonds on any path to the sink, so plain lay
 
 **Scope and caveats.**
 - The isotropic S(p) = S(p, p) is still open, for the reason given in F24. For it F22's bounded search remains the only information on polynomial equations. Nothing is said about S(p₀, q) at one fixed number p₀.
-- *Checked here:* every step of both proofs, by reading. *Not repeated here:* the numerical tests reported in the issue (step 2 on four nonlinear equations; pole orders of Hₙ for n ≤ 10).
+- *Checked here* ([analysis/dalg_check.py](analysis/dalg_check.py), [results/analysis/dalg_check.txt](results/analysis/dalg_check.txt)): every step of both proofs, by reading. The recurrence of step 2 holds exactly on two nonlinear equations with x-dependent coefficients, at two values of x and 35–36 values of n each. For six weights w, including those of all four moments, the pole order of [q^(2k−2)] M_w at the k-th roots of unity is β + 1 for k = 2, 3, 4, computed from the cluster process without the path-union expansion.
 - That reading was also made by an AI model, so a human reading is still missing.
 - *Prior art:* the issue reports a short search that found no published version of Theorem 1. This was not a systematic review.
+
+## F38. N_d(L) ≠ 0 for every L when d = 3, 5, 7, 9 and 11, and for all large L for every odd d (M6)
+
+**Question.** F26 left its Laplace step open, and F28 and F30–F33 settle only d = 3 and d = 5, through ODEs. Can the step be proved with explicit constants?
+
+**Verdict.** Yes, for every odd d, and a modular computation closes d ≤ 11. The theorem and proof were contributed by J. Fowler ([issue 6](https://github.com/bitflora/directed-percolation/issues/6), made with Claude Opus 5.6).
+
+**Theorem.** Let d ≥ 3 be odd and K_d = d^(d²/2 − 1) (2π)^(−(d−1)/2) Π_{i<d} i!.
+1. N_d(L) = K_d L^(−(d²−1)/2) d^L (S_d(L mod d) + o(1)), with F26's S_d. So for L ≥ L₀(d), N_d(L) ≠ 0 with sign (−1)^L sign cos(πL/d).
+2. L₀(3) = 500, L₀(5) = 3500, L₀(7) = 20000, L₀(9) = 80000 and L₀(11) = 230000 are enough.
+3. N_d(L) ≠ 0 for every L ≥ 0 when d = 3, 5, 7, 9 or 11.
+
+**Consequences.**
+- By F25, Ψ_d has multiplicity exactly n + 3 − 2d in den Hₙ for every n ≥ 2d − 2, for 2 ≤ d ≤ 12 and every even d. With d = 1 (F36), F23's formula is a theorem for all n ≤ 23.
+- For each odd d ≥ 13 the formula can fail for at most finitely many n. The window L < L₀(d) is open.
+- d = 3 and d = 5 no longer depend on an ODE, creative telescoping or `bound_coefficients`.
+
+**Proof.** Notation: m = d − 1 (even), D = d² − 1, a = π/(2d), κ = (d − 1)/2, ω = e^(2πi/d). 𝕋 is the torus Σθ_j = 0 in (ℝ/2πℤ)^d with Haar probability measure, and ⟨·⟩ is its average. S(θ) = Σ e^(−iθ_j) and Δ²(θ) = Π_{i<j} |e^(iθ_i) − e^(iθ_j)|².
+
+*1. An integral.* By the symmetrised form in the proof of the paper's Proposition 4(3), N_d(L) = Σ_{s≥0} (1/d!) CT_w[Λ^L V(w) V(1/w) Π_j w_j^s (1 + w_j)^(−m)]. The same constant term is 0 for s < 0 (in the Schur expansion λ has at most d − 1 rows) and for s > L/d (degree). Put w_j = ρe^(iθ_j) with ρ < 1. The sum over s is then a finite Fourier series in Σθ_j, evaluated at 0, so
+
+N_d(L) = lim_{ρ→1⁻} (1/d!) ⟨S^L Δ² Π_j (1 + ρe^(iθ_j))^(−m)⟩.
+
+*2. Moving the contour.* Fix 0 < a₁ < b < b₂ < π/d and 0 < ε < 1. Let χ be 1 for |θ − π| ≤ a₁, 0 for |θ − π| ≥ b, and cos² (π(|θ − π| − a₁)/(2(b − a₁))) between, so |χ′| ≤ σ := π/(2(b − a₁)). Put τ_j = ε(χ(θ_j) − (1/d)Σ_i χ(θ_i)), so Στ_j = 0, and z = θ + iτ(θ). The integrand is holomorphic in z where ρe^(iz_j) ≠ −1. The homotopy θ + iuτ, 0 ≤ u ≤ 1, never meets that set: it would need θ_j = π, and there τ_j ≥ 0, so |ρe^(iz_j)| ≤ ρ < 1. By Stokes the integral does not change. On the new cycle the factors are bounded away from 0 uniformly in ρ (step 4), so ρ → 1 gives
+
+N_d(L) = (1/d!) ⟨S(z)^L Δ²(z) Π_j (1 + e^(iz_j))^(−m) det(∂z/∂θ)⟩,  Δ²(z) = Π_{i<j} (e^(iz_i) − e^(iz_j))(e^(−iz_i) − e^(−iz_j)).
+
+*3. Central regions.* Let r = π/d − b, and let R_k be the set θ_j = 2πk/d + x_j with Σx_j = 0 and max|x_j| ≤ r. The R_k are disjoint, and χ = 0 on all their coordinates, so z = θ there. Since m is even and Σx_j = 0, the weight is W_k(x) = Π_j |2 cos(πk/d + x_j/2)|^(−m) > 0. Hence, with x-integrals for Haar measure,
+
+N_d(L) = Σ_{k mod d} ω^(−kL) m_k + Rem,  m_k = (1/d!) ∫ S(x)^L Δ²(x) W_k(x) dx over max|x_j| ≤ r.
+
+*4. Outside.* Let n be the number of j with |θ_j − π| < b, and n₂ ≥ n the number with |θ_j − π| < b₂. Since d is odd and Σθ_j = 0, n₂ < d. For 1 ≤ n < d and 0 < x < π/d let δ_n(x) = d − |n + (d − n)e^(iβ)| with β = (π − dx)/(d − n).
+
+Claim: outside the R_k, d − |S(θ)| ≥ min(1, δ_{max(n,1)}(b)), and also ≥ min(1, δ_{n₂}(b₂)) if n₂ ≥ 1.
+
+Write θ_j = φ + ψ_j with |S| = Σ cos ψ_j. If some cos ψ_j < 0, then |S| ≤ d − 1. Otherwise all |ψ_j| ≤ π/2, where cos is concave. So if U is the mean of ψ_j over some set of n indices and W the mean over the others, |S| ≤ n cos U + (d − n) cos W ≤ |n + (d − n)e^(i(W−U))|. For the n indices near π, let ū be the mean of θ_j − π, so |ū| < b. Then Σθ_j = 0 gives (d − n)(W − U) ≡ π − dū (mod 2π), so |W − U| ≥ β. The same holds for n₂ and b₂. If n = 0, Σθ_j = 0 gives φ + mean(ψ) = 2πk/d for some k. As θ is not in R_k, some ψ_j differs from the mean by more than r, hence from the mean of the others by more than rd/(d − 1), which is β for n = 1.
+
+On the cycle z(θ) with n ≥ 1:
+- |S(z)| ≤ d − (1 − ε)(d − |S(θ)|) + ½e^ε ε² max_{k≤n} k(d − k)/d. (With S(z) = |S(z)|e^(−iφ) and c_j = cos(θ_j − φ), use e^τ c ≤ (1 + τ + ½τ²e^ε)c for c ≥ 0, e^τ c ≤ (1 + τ)c for c < 0, Στ_j c_j = −Στ_j(1 − c_j), and convexity in χ for Στ_j².)
+- |1 + e^(iz_j)| ≥ η_n := min(1 − e^(−ε(1−n/d)), 2e^(−ε/2) sin(a₁/2)) for the n indices near π, ≥ 2 sin(b/2) for the next n₂ − n, and ≥ 2 sin(b₂/2) for the rest.
+- |Δ²(z)| ≤ (sinh dε / sinh ε)^d by Hadamard's inequality, and |det(∂z/∂θ)| ≤ (1 + εσ)^n, because the perturbation has rank ≤ n.
+
+For n = 0 we have z = θ and Δ² ≤ d^d. The maximum over 0 ≤ n ≤ n₂ < d of the product of these bounds bounds d!·|Rem|.
+
+*5. The dominant centres.* The function log|sin(a − x/2)/cos(πk/d + x/2)| is concave for |x| ≤ r, because |cos(πk/d + x/2)| ≥ sin(a − x/2) there. As Σx_j = 0, W_k/W_κ ≤ q_k := (sin a/|cos(πk/d)|)^(md) on the whole region. So |m_k| ≤ q_k M with M = (1/d!) ∫ |S|^L Δ² W_κ dx, and q := Σ_{k≠κ,κ+1} q_k ≤ (d − 2)2^(−d(d−1)) by F26. Also m_{κ+1} is the complex conjugate of m_κ.
+
+*6. The phase of m_κ.* Let Q = Σx_j², P₃ = Σx_j³, V = Π_{i<j}(x_i − x_j), α = arg S(x), and let ν be the positive measure |S|^L Δ² W_κ dx. Fix Q₁ ≤ Q₂ with Q₂(d − 1)/d ≤ r².
+- Since Σx_j = 0, |α| ≤ |Σ sin x_j|/Σ cos x_j ≤ (|P₃|/6 + Q^(5/2)/120)/(d − Q/2).
+- *Upper bounds.* Δ² ≤ V². If all |x_i − x_j| ≤ 2y, then |S|/d ≤ exp(−(sin y/y)² Q/(2d)). If all |x_j| ≤ u, then W_κ(x) ≤ W_κ(0) e^(g(u)Q), where h(x) = −m log(sin(a − x/2)/sin a) is convex and g(u) = (h(u) − h′(0)u)/u².
+- *Lower bounds for Q ≤ Q₁.* |S|/d ≥ exp(−Q/(2d(1 − Q₁/d))), Δ² ≥ V² e^(−c_s dQ/2) with c_s = −log(sin y₁/y₁)/y₁² and y₁ = (Q₁/2)^(1/2), and W_κ(x) ≥ W_κ(0).
+- *Gaussian integrals.* V² e^(−cQ) on Σx_j = 0 is the eigenvalue density of a traceless GUE matrix. So its integral in x₁, …, x_{d−1} is Z(c) = (2c)^(−D/2) (2π)^((d−1)/2) Π_{j≤d} j!/√d, 2cQ has the χ²_D distribution, and P₃² has mean C₃/(2c)³ with C₃ = 3(d² − 1)(d² − 4)/d (from E (tr X³)² = 12d³ + 3d for the full GUE, after splitting off the trace).
+
+Put c₊ = L/(2d(1 − Q₁/d)) + c_s d/2. For Q ≤ Q₂ use c_in = L(sin y₂/y₂)²/(2d) − g((Q₂(d−1)/d)^(1/2)) with y₂ = (Q₂/2)^(1/2). On the whole region use c_out = L(sin r/r)²/(2d) − g(r). Let T(x) = e^(−(x − D/2)) (2x/D)^(D/2) ≥ P(χ²_D > 2x) for x > D/2, Pr = 1 − T(LQ₁/(2d)), and t = 1/20. Then, with M_in the part of M from Q ≤ Q₂,
+
+- M_in ≥ (d^L/d!) (2π)^(−(d−1)) (2 sin a)^(−md) Z(c₊) Pr,
+- the ν-mean of L²α² over Q ≤ Q₂ is at most p := (L/(d − Q₂/2))² (c₊/c_in)^(D/2) Pr⁻¹ [(1 + t) C₃/(36(2c_in)³) + (1 + 1/t) (D/2)(D/2 + 1)⋯(D/2 + 4)/(14400 c_in⁵)],
+- the rest of M is at most o·M_in, with o := (c₊/c_out)^(D/2) T(c_out Q₂)/Pr.
+
+So Re m_κ ≥ M_in(1 − p/2 − o) and |Im m_κ| ≤ M_in(√p + o), and |arg m_κ| ≤ φ := arctan((√p + o)/(1 − p/2 − o)).
+
+*7. Conclusion.* ω^(−κL) = (−1)^L e^(iπL/d), and πL/d is at distance at least a from every zero of cos, because 2L − d is odd. So N_d(L) ≠ 0, with the stated sign, whenever φ < a and
+
+(∗)  2(1 − p/2 − o) sin(a − φ) > (1 + o)q + |Rem|/M_in.
+
+Take Q₁ = k₁/L and Q₂ = k₂/L. Then p, o and φ decrease in L, and the bound for |Rem|/M_in decreases once L exceeds D/2 divided by the smallest relative gap 1 − |S(z)|/d. So if (∗) holds at L₀ it holds for all L ≥ L₀. Fix ε small enough that the gaps in step 4 are positive. As L → ∞, p → 0 and |Rem|/M_in → 0, and o can be made as small as we like by the choice of k₁ and k₂. Since 2 sin a ≥ 2/d > q, (∗) holds for large L for every odd d. The same two-sided bounds for each m_k give m_k ~ (1/d!)(2π)^(−(d−1)) d^L W_k(0) Z(L/(2d)), which is part 1.
+
+For part 2 use b = 0.08π/d, a₁ = 0.4b, ε = 0.3b, b₂ = 0.45π/d, k₁ = 2.4d(d² − 1) and k₂ = 1.8k₁:
+
+| d | L₀ | p | o | φ/a | \|Rem\|/M_in ≤ | left of (∗) | right of (∗) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 500 | 0.0146 | 0.19 | 0.70 | 4 × 10⁻³⁷ | 0.249 | 0.019 |
+| 5 | 3500 | 0.0342 | 1 × 10⁻⁶ | 0.59 | 2 × 10⁻¹² | 0.251 | 9 × 10⁻⁹ |
+| 7 | 20000 | 0.0249 | 1 × 10⁻¹⁵ | 0.71 | 3 × 10⁻¹⁴ | 0.130 | 3 × 10⁻¹⁴ |
+| 9 | 80000 | 0.0167 | 3 × 10⁻²⁸ | 0.74 | 6 × 10⁻³¹ | 0.089 | 6 × 10⁻³¹ |
+| 11 | 230000 | 0.0137 | 5 × 10⁻⁴⁴ | 0.82 | 5 × 10⁻⁴³ | 0.051 | 5 × 10⁻⁴³ |
+
+The margins are far larger than any rounding error. The table is printed by [analysis/nd_bound.py](analysis/nd_bound.py); the issue reports the same numbers from a second implementation in 50-digit arithmetic.
+
+*8. The finite check* ([analysis/nd_mod.rs](analysis/nd_mod.rs)). For L < L₀(d) it is enough that N_d(L) ≢ 0 modulo one prime. Proposition 4(3) in Wronskian form gives all residues up to Lmax in about Lmax²/(2d) steps. Modulo 2⁶¹ − 1, no residue is 0 for L ≤ 4000 (d = 3), 10000 (d = 5), 20000 (d = 7), 80000 (d = 9) and 230000 (d = 11). ∎
+
+**Checks made here** ([analysis/nd_check.py](analysis/nd_check.py); [results/analysis/nd_nonzero.txt](results/analysis/nd_nonzero.txt)).
+- Every step was read. One point the text leaves implicit in step 4: the angles near π have a common lift, because they lie within 2b₂ < 2π/3 of each other while the ψ_j span at most π.
+- The inequalities of steps 4–6 were tested at 100,000 random points of the torus and 100,000 of a central region for each d ≤ 11, many placed at region edges. None fails (smallest slacks are zero to rounding, where equality is attained).
+- The finite check was reimplemented in Rust; the issue's C program was not run. Its residues agree with the stored exact N₃ (L ≤ 500) and N₅ (L ≤ 1500), and with Toeplitz determinants, which use no Wronskian or interpolation, for d = 7 (L ≤ 400), 9 (L ≤ 300) and 11 (L ≤ 120).
+- *Not checked:* the issue's quadrature tests of steps 2 and 6 were not repeated. This check was also made by an AI model, so a human reading is still missing.

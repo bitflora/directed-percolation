@@ -1,0 +1,10 @@
+moments: w = 1         pole order of [q^(2k-2)] M_w at the k-th roots, k = 2, 3, 4: [1, 1, 1]
+moments: w = t         pole order of [q^(2k-2)] M_w at the k-th roots, k = 2, 3, 4: [2, 2, 2]
+moments: w = t^2       pole order of [q^(2k-2)] M_w at the k-th roots, k = 2, 3, 4: [3, 3, 3]
+moments: w = (2c-t)^2  pole order of [q^(2k-2)] M_w at the k-th roots, k = 2, 3, 4: [3, 3, 3]
+moments: w = c         pole order of [q^(2k-2)] M_w at the k-th roots, k = 2, 3, 4: [1, 1, 1]
+moments: w = t*(c-1)   pole order of [q^(2k-2)] M_w at the k-th roots, k = 2, 3, 4: [0, 2, 2]
+recurrence: Riccati, x = 2/3: e = -1, I = [1], exact for 36 values of n
+recurrence: second order, x = 2/3: e = -2, I = [2], exact for 35 values of n
+recurrence: Riccati, x = -5/7: e = -1, I = [1], exact for 36 values of n
+recurrence: second order, x = -5/7: e = -2, I = [2], exact for 35 values of n
