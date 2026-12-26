@@ -24,8 +24,8 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Bond to 200 terms (M5, F17).** Eight verified primes; 171 is an exact prefix. All estimates still agree with Jensen. The critical points of S, R1, R2 and μ₂₀ have halved their spread (to 4.9 × 10⁻⁹), and the μ₀₁ and μ₀₂ exponents have converged onto his values, giving p_c = 0.644700186(4), γ = 2.27773(1), ν∥ = 1.733848(6) and 2ν⊥ = 2.19369(2). R2 and μ₂₀ have not settled yet, so p_c, and with it the exponents, is not yet sharper than Jensen's.
 - **Bond to 220 terms (M5, F18).** Nine verified primes, about 45 h on 12 threads with block 16. The critical-point spread fell again, to 2.8 × 10⁻⁹, and R2 has started to level off: p_c = 0.644700187(2), γ = 2.277732(5), ν∥ = 1.733850(3), 2ν⊥ = 2.193698(7). p_c and ν∥ now have half Jensen's errors. Three non-physical pairs near modulus 0.47–0.49 are located, including Jensen's −0.226 ± 0.440i to six digits. Building them in (as fixed zeros, or by a Möbius change of variable) does not sharpen R2.
 - **Site to 190 terms (M5, F19).** Nine verified primes in 7.6 h; 158 is an exact prefix. Every site exponent keeps closing on the bond value (gaps halved since 158 terms, now below 8 × 10⁻⁵), and imposing the bond ν∥ and 2ν⊥ gives p_c(site) = 0.70548521(2), against Jensen's 0.70548522(4). The site R2 still drifts linearly, so the exponents still come from the bond lattice.
-- **Bond analysis closed (F20).** Hyperscaling gives β = 0.276484(4) and z = ν∥/ν⊥ = 1.580753(4), both consistent with Jensen. A second ν⊥ estimator, μ₂₀/S, reproduces R2's high critical point, so the 2.8 × 10⁻⁹ gap is not an artefact of the ratio. The non-physical pairs B and C are in Jensen's table 1 (his less accurate set); the 220-term positions are about 10× sharper.
-- **Exact forms (M6, F21).** At 220 terms every published proposal is excluded: S08's rationals by 9–252σ, N08's golden-ratio β by 23σ and τ₁ = 1 by 12σ. A declared search over small rationals and quadratic surds finds only the chance-level number of near matches. The non-physical singularities do carry exact exponents. At the site negative-axis point they are −1/2, 1/2, 3/2 and 1/2 to 2 × 10⁻⁶. Pair A is integer, with logarithms, on both lattices. Pair B is half-integer on both lattices: −13/2, −11/2, −9/2, −11/2, a new result. At every resolved point the four moments step by exactly 1, which is diffusive scaling. The bond negative-axis point is not simple. S01's site pair A has a likely typo in its real part.
+- **Bond analysis closed (F20).** Hyperscaling gives β = 0.276484(4) and z = ν∥/ν⊥ = 1.580755(6), both consistent with Jensen. A second ν⊥ estimator, μ₂₀/S, reproduces R2's high critical point, so the 2.8 × 10⁻⁹ gap is not an artefact of the ratio. The non-physical pairs B and C are in Jensen's table 1 (his less accurate set); the 220-term positions are about 10× sharper.
+- **Exact forms (M6, F21).** At 220 terms every published proposal is excluded: S08's rationals by 9–172σ, N08's golden-ratio β by 23σ and τ₁ = 1 by 12σ. A declared search over small rationals and quadratic surds finds only the chance-level number of near matches. The non-physical singularities do carry exact exponents. At the site negative-axis point they are −1/2, 1/2, 3/2 and 1/2 to 2 × 10⁻⁶. Pair A is integer, with logarithms, on both lattices. Pair B is half-integer on both lattices: −13/2, −11/2, −9/2, −11/2, a new result. At every resolved point the four moments step by exactly 1, which is diffusive scaling. The bond negative-axis point is not simple. S01's site pair A has a likely typo in its real part.
 - **No small equation (M6, F22).** None of the bond (220 terms), site (190) or wall (130) series satisfies a linear ODE, an algebraic equation or a polynomial ODE within boxes of up to 211, 181 and 121 unknowns. Every order–degree shape was tested modulo two 62-bit primes, and the tool finds planted D-finite, algebraic and Riccati relations at the same length. As in F6, this is a bounded exclusion, not a proof of non-D-finiteness.
 - **Haruspicy (M6, F23).** The ring route (F9) costs about ×30 per site, and ring poles cannot carry Rechnitzer's argument anyway. The anisotropic coefficients Hₙ(p) = [qⁿ] S(p, q) can. They are exactly rational with cyclotomic denominators, here computed to n = 20, and a new factor Ψ_k enters at every even n = 2k − 2, the same index as for directed bond animals. F24 proves that this persists for every k.
 - **Theorem (M6, F24).** The anisotropic DP mean cluster size S(p, q) is not D-finite in q, nor in p. The proof uses the path-union expansion. Each strand must be both created and absorbed, so Ψ_k first appears at n = 2k − 2. There a single "diamond" graph carries the pole, so nothing can cancel, and Rechnitzer's accumulation criterion applies. The engine confirms the diamond residue for k ≤ 9. The isotropic S(p) remains open. Prior art: Jensen computed the same H₁–H₂₃ and observed the build-up (Guttmann 2000), and a 2005 review only conjectures the DP case. The proof appears to be new.
@@ -643,7 +643,7 @@ Biased estimates ([results/analysis/bond200_biased.json](results/analysis/bond20
 
 - The biased S medians became noisy at 200 terms (half-spread 2 × 10⁻⁵ at 0.644700185, against 5 × 10⁻⁷ at 171), so the S crossing is the weakest. The R1 and μ₂₀ crossings are unchanged from 171 terms to 2 × 10⁻¹⁰.
 - Consistency check as in F12: at 0.644700185, (γ + 2ν⊥) − γ = 4.4714263 − 2.2777325 = 2.1936938, against the biased R2 value 2.1936934.
-- Biased at Jensen's p_c, 2ν⊥ fell from 2.1936998 to 2.1936934, now 3.6 of his error bars below his 2.193708(4). The steep dependence of 2ν⊥ on p_c (about 2 × 10⁻⁵ per 10⁻⁸) is unchanged, so ν⊥ is still limited by p_c.
+- Biased at Jensen's p_c, 2ν⊥ fell from 2.1936998 to 2.1936934, now 3.6 of his error bars below his 2.193708(4) (1.8 if the error is twice that of his ν⊥ = 1.096854(4); see F21). The steep dependence of 2ν⊥ on p_c (about 2 × 10⁻⁵ per 10⁻⁸) is unchanged, so ν⊥ is still limited by p_c.
 
 **Verdict.**
 - **p_c = 0.644700186(4).** This covers the unbiased S, R1, μ₂₀ and R2 critical points at 200 terms (0.6447001848–0.6447001897) and the biased crossings (0.6447001843–0.6447001860). It agrees with Jensen's 0.644700185(5); the improvement is modest, because R2 still sits high and μ₀₁ and μ₀₂ low.
@@ -716,7 +716,7 @@ The biased S and R1 ensembles are noisy at 220 terms (half-spreads of 10⁻⁵ t
 **Verdict.**
 - **p_c = 0.644700187(2).** This covers the unbiased S, R1, R2 and μ₂₀ critical points at 220 terms (0.6447001857–0.6447001885) and the biased crossings (0.6447001850–0.6447001874). The error is half of F17's. It agrees with Jensen's 0.644700185(5), and sits 2 × 10⁻⁹ above it.
 - **γ = 2.277732(5) and ν∥ = 1.733850(3).** These are the unbiased values, with the p_c window propagated through dγ/dp_c ≈ 2.5 × 10³ and dν∥/dp_c ≈ 1.4 × 10³ (F17). Both agree with Jensen's; ν∥ now has half his error.
-- **2ν⊥ = 2.193698(7), so ν⊥ = 1.096849(4).** Over the p_c window the biased R2 runs from 2.193692 to 2.193703, and the unbiased 2.1937048 at its own x_c is at the top. Jensen's 2.193708(4) lies 1.2 combined standard errors above. Since F17 the estimate has moved steadily down, away from his value.
+- **2ν⊥ = 2.193698(7), so ν⊥ = 1.096849(4).** Over the p_c window the biased R2 runs from 2.193692 to 2.193703, and the unbiased 2.1937048 at its own x_c is at the top. Jensen's 2.193708(4) lies 1.2 combined standard errors above (0.9 with twice the error of his ν⊥ = 1.096854(4); see F21). Since F17 the estimate has moved steadily down, away from his value.
 - **The non-physical singularities are located but do not help.** All three pairs are in S01 table 1 (F20); A is confirmed to six digits, and B and C are about 10× sharper than his values. Building them in, either as fixed zeros or through a Möbius map, gives no gain for R2 or μ₂₀. What still limits ν⊥ is the slow settling of R2 itself, which the last two lengths suggest has begun.
 
 ## F19. Site series to 190 terms, and p_c(site) from the 220-term bond exponents
@@ -771,10 +771,11 @@ The biased S and R1 ensembles are noisy at 220 terms (half-spreads of 10⁻⁵ t
 | --- | --- | --- |
 | β = (ν∥ + ν⊥ − γ)/2 | 0.276484(4) | 0.276486(8) |
 | δ = β/ν∥ | 0.159462(3) | 0.159464(6) |
-| z = ν∥/ν⊥ | 1.580753(4) | 1.580745(10) |
+| z = ν∥/ν⊥ | 1.580755(6) | 1.580745(10) |
 
 - The inputs share most of their error through p_c, and it nearly cancels: with dγ/dp_c ≈ 2.5 × 10³, dν∥/dp_c ≈ 1.4 × 10³ and dν⊥/dp_c ≈ 1.5 × 10³ (F17, F18), dβ/dp_c ≈ 2 × 10². The quoted errors treat the F18 errors as independent, so they are conservative.
 - z is the most stable combination. At the three fixed p_c values of the F18 biased scan (0.64470018, 0.644700185, 0.64470019) it is 1.5807554, 1.5807533 and 1.5807501. β from the same scans is 0.27639–0.27648, but the biased S there is noisy (F18), so the unbiased value is quoted.
+- *Corrected (issue 1):* z was first quoted as 1.580753(4), which is the biased-scan value at p_c = 0.644700185 and not what the F18 values give. Like β and δ, it is now computed from the F18 values with independent errors: 1.5807554 ± 0.0000057.
 - All three agree with Jensen's derived values.
 
 **A second estimator of 2ν⊥** ([analysis/r3_check.py](analysis/r3_check.py); results/analysis/bond220_r3_*.json). R3 = μ₂₀/S has the same leading exponent as R2 = μ₂₀μ₀₂/μ₀₁², but its correction terms come from S and μ₂₀ only, not from μ₀₁ and μ₀₂. Unbiased, gate settings:
@@ -801,7 +802,7 @@ Biased at 220 terms, R3 gives 2.1935587, 2.1936748 and 2.1937055 at p_c = 0.6447
 
 All three agree with his. B and C are his set 2, not new; at 220 terms they are about 10× sharper than his values. The negative-axis point −0.51670 was outside the F18 search, which kept only zeros with imaginary part above 10⁻³.
 
-**Verdict.** The bond analysis closes with p_c = 0.644700187(2), γ = 2.277732(5), ν∥ = 1.733850(3), ν⊥ = 1.096849(4), β = 0.276484(4) and z = 1.580753(4), all consistent with Jensen's values; p_c, ν∥, β and δ have about half his errors. The open question is the 2.8 × 10⁻⁹ gap between the ν⊥ critical point and the others, which a second estimator confirms is real at 220 terms.
+**Verdict.** The bond analysis closes with p_c = 0.644700187(2), γ = 2.277732(5), ν∥ = 1.733850(3), ν⊥ = 1.096849(4), β = 0.276484(4) and z = 1.580755(6), all consistent with Jensen's values; p_c, ν∥, β and δ have about half his errors. The open question is the 2.8 × 10⁻⁹ gap between the ν⊥ critical point and the others, which a second estimator confirms is real at 220 terms.
 
 ## F21. Exact-form tests at the new precision, and exact exponents at the non-physical singularities (M6)
 
@@ -812,18 +813,18 @@ All three agree with his. B and C are his set 2, not new; at 220 terms they are 
 | Proposal | Value | This work | Distance (J99) |
 | --- | --- | --- | --- |
 | γ = 41/18 (S08) | 2.2777778 | 2.277732(5) | +9σ (+10σ) |
-| ν⊥ = 79/72 (S08) | 1.0972222 | 1.096849(4) | +93σ (+184σ) |
+| ν⊥ = 79/72 (S08) | 1.0972222 | 1.096849(4) | +93σ (+92σ) |
 | ν∥ = 26/15 (S08) | 1.7333333 | 1.733850(3) | −172σ (−86σ) |
-| z implied by S08, 1872/1185 | 1.5797468 | 1.580753(4) | −252σ (−100σ) |
+| z implied by S08, 1872/1185 | 1.5797468 | 1.580755(6) | −168σ (−100σ) |
 | β implied by S08, 199/720 | 0.2763889 | 0.276484(4) | −24σ (−12σ) |
 | β = (1 − 1/√5)/2 (N08) | 0.2763932 | 0.276484(4) | −23σ (−12σ) |
 | p_c = (√5 − 1)/2 (N08) | 0.618034 | 0.644700187(2) | far |
 | τ₁ = 1 (S02) | 1 | 1.00012(1) | −12σ (−7σ) |
 
-Every proposal is excluded. ν∥, z, β and τ₁ are now excluded by about twice as many standard errors as in 1999. ν⊥ is excluded by fewer, because Jensen quoted a smaller error, and γ by about as many. The N08 forms were offered as approximations, and they fail as such.
+Every proposal is excluded. ν∥, β, z and τ₁ are now excluded by 1.7–2 times as many standard errors as in 1999, and γ and ν⊥ by about as many. (Corrected, issue 3: Jensen's ν⊥ is taken with the error he prints for it, 1.096854(4). His eq. 15 also has 2ν⊥ = 2.193708(4), which would halve to an error of 2 × 10⁻⁶ and was used here before. The errors he derives for β and z, 8 × 10⁻⁶ and 10⁻⁵, follow from 4 × 10⁻⁶.) The N08 forms were offered as approximations, and they fail as such.
 
 **Simple-form search.** The class was fixed before matches were inspected: rationals p/q with q ≤ 200, and quadratic surds (a ± b√d)/c with d squarefree, 2 ≤ d ≤ 30, and |a|, b, c ≤ 12. The quantities were γ, ν∥, ν⊥, β, δ, z, τ₁, p_c(bond) and p_c(site). The expected number of chance matches within k standard errors is the class's local density (counted within ±0.01 of each estimate) times 2kσ.
-- At k = 2 the expected total over all nine quantities is 2.4: 0.08–0.41 per exponent per class, and below 10⁻³ for either critical point.
+- At k = 2 the expected total over all nine quantities is 2.6: 0.08–0.41 per exponent per class, and below 10⁻³ for either critical point.
 - One match was found: ν⊥ ≈ (10 + √10)/12 = 1.0968565, at 1.9σ. That is what chance predicts (0.12 expected for ν⊥ in the surd class), and ν⊥ is the estimate most tied to p_c (F20), so it is not a claim.
 - No rational with q ≤ 200 lies within 3σ of any estimate. **No simple closed form in this class fits any bulk exponent, the wall exponent or either critical point beyond chance.**
 

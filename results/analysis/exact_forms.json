@@ -23,7 +23,7 @@
    "estimate": 1.096849,
    "error": 4e-06,
    "sigma": 93.3055555555895,
-   "sigma_J99": 184.11111111116264
+   "sigma_J99": 92.05555555558132
   },
   {
    "quantity": "nu_par",
@@ -40,9 +40,9 @@
    "form": "(26/15)/(79/72) = 1872/1185",
    "value": 1.579746835443038,
    "source": "S08, implied",
-   "estimate": 1.580753,
-   "error": 4e-06,
-   "sigma": -251.5411392405298,
+   "estimate": 1.580755,
+   "error": 6e-06,
+   "sigma": -168.02742616032577,
    "sigma_J99": -99.81645569621111
   },
   {
@@ -270,19 +270,19 @@
    }
   },
   "z": {
-   "estimate": 1.580753,
-   "error": 4e-06,
+   "estimate": 1.580755,
+   "error": 6e-06,
    "rationals": {
     "density_per_unit": 12000.0,
     "rows": [
      {
       "k": 2,
-      "expected": 0.192,
+      "expected": 0.28800000000000003,
       "matches": []
      },
      {
       "k": 3,
-      "expected": 0.288,
+      "expected": 0.432,
       "matches": []
      }
     ]
@@ -292,12 +292,12 @@
     "rows": [
      {
       "k": 2,
-      "expected": 0.1296,
+      "expected": 0.19440000000000002,
       "matches": []
      },
      {
       "k": 3,
-      "expected": 0.1944,
+      "expected": 0.2916,
       "matches": []
      }
     ]

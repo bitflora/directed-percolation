@@ -71,7 +71,7 @@ From S01 unless noted. The bond series is the precise one; site estimates are an
 | p_c, square site | 0.70548522(4) | Biased by assuming the bond exponents; unbiased value 0.70548515(20) |
 | γ | 2.277730(5) | |
 | ν∥ | 1.733847(6) | |
-| ν⊥ | 1.096854(4) | From 2ν⊥ = 2.193708(4) |
+| ν⊥ | 1.096854(4) | As printed in his summary. His eq. 15 has 2ν⊥ = 2.193708(4), an error half as large; the errors of β and z below follow from 4 × 10⁻⁶ |
 | β | 0.276486(8) | From the hyperscaling relation γ = ν∥ + dν⊥ − 2β with d = 1, i.e. β = (ν∥ + ν⊥ − γ)/2; not measured directly |
 | z = ν∥/ν⊥ | 1.580745(10) | Derived |
 | δ = β/ν∥ | 0.159464(6) | Derived |
