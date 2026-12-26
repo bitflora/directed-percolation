@@ -37,6 +37,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **d = 5 (M6, F30).** Fast exact values (Toeplitz determinants) to L = 1500, and an ODE of order 11 and degree 83 guessed with 482 checks to spare. Its singularities are the SU(5) centre ω^k/5, the singular-set points |x| = 4.76 and a degree-58 factor of apparent points. Run forward, N₅(L) ≠ 0 for L ≤ 10000, and rigorous singularity analysis covers L ≥ 10000. So **given the ODE, N₅(L) ≠ 0 for every L**. Creative telescoping does not finish at d = 5 (F30–F31), but **the ODE is now proved (F33)**. The EGF is a sum of Wronskians (F32), whose K-sum telescopes to an order-15 ODE. So **N₅(L) ≠ 0 for every L**, and F23's formula holds for d = 5. Open: odd d ≥ 7.
 - **Walk formulas proved (M6, F34).** The determinantal propagator, the constant-term form, the Toeplitz form and the Young-diagram sum are now proved in full, for every d. This closes the one gap shared by the d = 3 and d = 5 proofs.
 - **Proof check (M6, F36).** Every step of the F23–F35 proofs, except the error bounds computed by ore_algebra, was read or recomputed with separate code. No theorem changes, but one case was missing: F25's reduction needs d ≥ 2, so nothing covered the factor 1 − p (d = 1) of F23's formula. It is now proved that 1 − p divides den Hₙ exactly n + 1 times. The strip argument of REVIEW §10.3 cannot prove non-D-finiteness and is corrected, with smaller slips in F21, F24, F26, F30, F32 and F33. F27's recurrence no longer rests on creative telescoping in ore_algebra.
+- **No algebraic differential equation (M6, F37).** F24's poles rule out more than D-finiteness. The anisotropic S(p, q) and its moments satisfy no polynomial differential equation in q over ℂ(p), linear or not, and none in p over ℂ(q). Contributed in issue 5; the proof was read step by step, but its numerical tests have not been repeated here. The isotropic S(p) remains open.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -976,7 +977,7 @@ F23's data (n ≤ 20) show the bound is attained for every d. That equality is p
 
 **Scope and caveats.**
 - The result concerns the anisotropic function. The isotropic S(p) = S(p, p) is not covered, and a specialization of a non-D-finite function can be D-finite (S16 makes the same point).
-- *Likely, not checked:* the same argument applies to the moments μ₀₁, μ₀₂ and μ₂₀. Their extra weights raise the pole orders, but the diamond still dominates.
+- The same argument applies to the moments μ₀₁, μ₀₂ and μ₂₀. Their extra weights raise the pole orders, but the diamond still dominates (proved in F37, which also excludes nonlinear differential equations).
 - *Prior art* (S19–S21, read November 30, 2026; the 1996 letter from its abstract only):
   - **The computation is not new.** Guttmann 2000 (S20, §10) reports that Jensen obtained the anisotropic DP coefficients H₁, …, H₂₃ and that they show "the characteristic build-up of denominator zeros" of an unsolvable model. That work is cited as Jensen and Guttmann, "in preparation". It gives no denominators, no observable and no pattern, and no publication of it was found. F23's exact denominator formula and its first-appearance index n = 2k − 2 are not stated there.
   - **The proof appears to be new.** Guttmann 2005 (S19) lists two-dimensional DP among the unsolved problems and conjectures, without computation, that it is not D-finite. Its list of proved cases (its Theorem 3, from Rechnitzer) is bond animals, bond trees, self-avoiding polygons and directed bond animals, with DP absent. Searches for a later proof found none.
@@ -1351,3 +1352,40 @@ So F23's formula is proved for d = 1, every even d, d = 3 and d = 5, and is open
 - **F24.** The finite-set statement attributed to S20 holds for algebraic and CDA series, but not for every D-finite series.
 - **F26.** Step 3 uses Cauchy's identity, not the dual one. K_d has a closed form. The singular set comes within about π²/(2d²) of the maximum, not 1/d, so the window before the asymptotic regime is longer than stated.
 - **F30.** The leading coefficient does not vanish at L = −78. **F32.** 1501 terms give P(G) = O(t^1500), and Q_s has coefficients (−1)^s times polynomials in s. **F33.** P has degree 64 only after x³¹ is divided out; paired with the polynomial u it has degree 95.
+
+## F37. The anisotropic S(p, q) satisfies no algebraic differential equation (M6)
+
+**Question.** F24 excludes linear differential equations. Do the same poles exclude nonlinear ones?
+
+**Verdict.** Yes, for S and for every polynomially weighted moment. The theorem and proof were contributed by J. Fowler ([issue 5](https://github.com/bitflora/directed-percolation/issues/5), made with Claude Opus 5.6).
+
+**Theorem 1 (criterion).** Let f(x, y) = Σ aₙ(x) yⁿ with every aₙ ∈ ℂ(x), and suppose P(y, f, f′, …, f⁽ʳ⁾) = 0 for a nonzero polynomial P(y, Y₀, …, Y_r) over ℂ(x), where ′ is ∂/∂y. Then the poles of all the aₙ together have only finitely many accumulation points in ℂ.
+
+For linear P this is Lemma 9 of S23, which F24 uses.
+
+**Proof.** Write K = ℂ(x).
+1. *Choice of P.* Among the nonzero polynomials that vanish at f take r minimal, then the degree in Y_r minimal. Let s_i(y) = (∂P/∂Y_i)(y, f, …, f⁽ʳ⁾) ∈ K[[y]]. By minimality s_r ≠ 0.
+2. *A recurrence.* Let v_i be the order of s_i in y, σ_i its leading coefficient, e = min(v_i − i) over s_i ≠ 0, and I the set of i that attain it. Put A(n) = Σ_{i∈I} σ_i n(n − 1)⋯(n − i + 1), a nonzero polynomial in n over K, because its terms have different degrees in n. With uₙ = Σ_{j<n} a_j yʲ and w = f − uₙ, Taylor expansion at f gives P(y, uₙ, uₙ′, …) = −Σ s_i w⁽ⁱ⁾ + O(y^(2n−2r)). For n > 2r + e the error does not reach y^(n+e), so
+
+  A(n) aₙ = −[y^(n+e)] P(y, uₙ, uₙ′, …),
+
+  and the right side is a polynomial in a₀, …, aₙ₋₁ and the coefficients of P.
+3. *Poles.* Take n₀ ≥ 2r + e with A(n) ≠ 0 in K for all n > n₀. By induction every pole of every aₙ lies in a finite set Z (the poles of the coefficients of P, of the σ_i and of a₀, …, a_{n₀}) or is a zero of A(m) for some m > n₀.
+4. *Accumulation.* Let J = max I, x₀ ∉ Z and σ_J(x₀) ≠ 0. Near x₀ the term σ_J m^J dominates, so A(m) has no zero there for m ≥ m₁. The finitely many remaining A(m) have finitely many zeros. So every accumulation point lies in the finite set Z ∪ {σ_J = 0}. ∎
+
+**Theorem 2.** S(p, q) satisfies no nontrivial algebraic differential equation in q over ℂ(p), and none in p over ℂ(q). The same holds for M_w(p, q) = Σ_{c,t} w(c, t) C(c, t; p, q) with any nonzero polynomial weight w, where C is the probability that site c is wet at time t.
+
+**Proof.** By F24, [q^(2k−2)] S has a pole at every primitive k-th root of unity. For all k together these are dense on |p| = 1, so Theorem 1 applies. For p use S(p, q) = S(q, p).
+
+For M_w, c is the number of diagonal bonds on any path to the sink, so plain layers change only t. Summing over them gives products of Σ_ℓ ℓ^β p^(jℓ), one for each slice of width j. A graph with no slice of width divisible by k still has no pole at a primitive k-th root of unity. The diamond has c = k − 1. For all but finitely many k, w(k − 1, t) is a nonzero polynomial in t, of degree β say, and the slice of width k then gives a pole of order β + 1: the coefficient of the top power of ℓ is a nonzero constant times Π 1/(1 − ζ^j) over the other slices. For p, the reflection C(c, t; p, q) = C(t − c, t; q, p) replaces w(c, t) by w(t − c, t). ∎
+
+**What it adds.**
+- The excluded class contains the D-finite, algebraic and CDA functions of F24, and also their quotients and compositions, elliptic functions, modular forms and theta functions.
+- It settles F24's remark on μ₀₁, μ₀₂ and μ₂₀ (w = t, t² and (2c − t)²).
+- Theorem 1 applies equally to directed bond animals, where S16 finds dense poles in the same way.
+
+**Scope and caveats.**
+- The isotropic S(p) = S(p, p) is still open, for the reason given in F24. For it F22's bounded search remains the only information on polynomial equations. Nothing is said about S(p₀, q) at one fixed number p₀.
+- *Checked here:* every step of both proofs, by reading. *Not repeated here:* the numerical tests reported in the issue (step 2 on four nonlinear equations; pole orders of Hₙ for n ≤ 10).
+- That reading was also made by an AI model, so a human reading is still missing.
+- *Prior art:* the issue reports a short search that found no published version of Theorem 1. This was not a systematic review.
