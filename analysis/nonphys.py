@@ -42,18 +42,30 @@ def all_series(ser, T):
     return out
 
 
+def median_point(points):
+    return np.median([p.real for p in points]) + 1j * np.median([p.imag for p in points])
+
+
 def cluster(points, radius):
-    """Greedy clustering of complex points (upper half plane) by distance."""
-    pts = sorted(points, key=lambda p: (round(p.real, 3), p.imag))
+    """Greedily group (fit index, zero) pairs and yield one zero per fit per group."""
+    def center(group):
+        # Give each fit equal weight even while assigning points.
+        return median_point([rs[0] if len(rs) == 1 else median_point(rs)
+                             for rs in group.values()])
+
     groups = []
-    for p in pts:
+    for fit, p in sorted(points, key=lambda item: (round(item[1].real, 3), item[1].imag, item[1].real)):
         for g in groups:
-            if abs(np.median([q.real for q in g]) + 1j * np.median([q.imag for q in g]) - p) < radius:
-                g.append(p)
+            if abs(center(g) - p) < radius:
+                g.setdefault(fit, []).append(p)
                 break
         else:
-            groups.append([p])
-    return groups
+            groups.append({fit: [p]})
+
+    for g in groups:
+        # Use the actual root closest to the same center used for membership.
+        c = center(g)
+        yield [min(rs, key=lambda p: (abs(p - c), p.real, p.imag)) for rs in g.values()]
 
 
 def cmd_locate(a, ser):
@@ -64,10 +76,11 @@ def cmd_locate(a, ser):
             s = sers[name]
             Tn = len(s)
             ests = []
-            for K in a.K:
+            for K in dict.fromkeys(a.K):
                 ests += da.ensemble(s, K, range(0, 11, 2), range(Tn - 10, Tn + 1), a.guess,
                                     defect_radius=0.002)
-            pts = [r for e in ests for r in e.others if r.imag > 1e-3 and abs(r) < a.rmax]
+            pts = [(i, r) for i, e in enumerate(ests) for r in e.others
+                   if r.imag > 1e-3 and abs(r) < a.rmax]
             # one point per approximant per cluster: count approximants, not zeros
             groups = cluster(pts, a.radius)
             rows = []

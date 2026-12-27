@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -13,11 +14,41 @@ import flint
 import crt
 import da
 import gate
+import nonphys
 from series_input import load_record
 import wall_analysis
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class LocatorTests(unittest.TestCase):
+    def locate(self, roots, cutoff=0.3, orders=(2,)):
+        opts = SimpleNamespace(terms=[10], names=["S"], K=orders, guess=.6447,
+                               radius=.01, rmax=.62, min_frac=cutoff)
+        fits = [SimpleNamespace(others=rs) for rs in roots]
+        with patch.object(nonphys, "all_series", return_value={"S": [0]*11}), \
+             patch.object(da, "ensemble", return_value=fits), patch("builtins.print"):
+            return nonphys.cmd_locate(opts, {})[0]
+
+    def test_one_vote_per_fit_at_cutoff(self):
+        roots = [[.475j, .002+.475j], [], [], []]
+        self.assertEqual(self.locate(roots)["clusters"], [])
+        row, = self.locate(roots, .25)["clusters"]
+        self.assertEqual(row["fraction"], .25)
+        self.assertEqual(row["spread_re"], 0)
+        self.assertEqual(row["re"], 0)
+
+    def test_nearest_root_per_fit_for_each_cluster(self):
+        other = -.2+.44j
+        roots = [[.475j, .006+.478j, other], [.007+.479j, other]]
+        expected = self.locate([roots[0][1:], roots[1]])
+        self.assertEqual(self.locate(roots), expected)
+        self.assertEqual([r["fraction"] for r in expected["clusters"]], [1, 1])
+
+    def test_repeated_orders(self):
+        rec = self.locate([[.475j]], orders=[1, 1, 2])
+        self.assertEqual(rec["approximants"], 2)
 
 
 class SeriesInputTests(unittest.TestCase):
