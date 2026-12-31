@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "label": "mu20 K=2 b=2",
+  "count": 34,
+  "xc": 0.6447001843309217,
+  "xc_spread": 1.0469558553438674e-10,
+  "exponent": 4.4714235761599515,
+  "exponent_spread": 7.054007733486856e-07,
+  "series": "mu20",
+  "K": 2,
+  "terms": 200,
+  "quantity": "gamma+2nu_perp",
+  "b": "2",
+  "seconds": 51.2
+ },
+ {
+  "label": "mu20 K=3 b=2",
+  "count": 5,
+  "xc": 0.6447001858626518,
+  "xc_spread": 4.0786596322561763e-10,
+  "exponent": 4.47142946355617,
+  "exponent_spread": 1.8492982953866033e-06,
+  "series": "mu20",
+  "K": 3,
+  "terms": 200,
+  "quantity": "gamma+2nu_perp",
+  "b": "2",
+  "seconds": 80.3
+ },
+ {
+  "label": "mu20 K=2 b=2",
+  "count": 2,
+  "xc": 0.6447001850778505,
+  "xc_spread": 5.995881569020867e-11,
+  "exponent": 4.471425670995451,
+  "exponent_spread": 9.275246659612435e-08,
+  "series": "mu20",
+  "K": 2,
+  "terms": 220,
+  "quantity": "gamma+2nu_perp",
+  "b": "2",
+  "seconds": 65.5
+ },
+ {
+  "label": "mu20 K=3 b=2",
+  "count": 34,
+  "xc": 0.6447001863477735,
+  "xc_spread": 1.47984957621361e-10,
+  "exponent": 4.47143160623318,
+  "exponent_spread": 6.094681985757688e-07,
+  "series": "mu20",
+  "K": 3,
+  "terms": 220,
+  "quantity": "gamma+2nu_perp",
+  "b": "2",
+  "seconds": 101.7
+ }
+]

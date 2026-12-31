@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "label": "R2 K=2 b=2",
+  "count": 128,
+  "xc": 0.6447001888211643,
+  "xc_spread": 8.387992522784771e-10,
+  "exponent": 2.19370532977773,
+  "exponent_spread": 1.7789165698278708e-06,
+  "series": "R2",
+  "K": 2,
+  "terms": 200,
+  "quantity": "2nu_perp",
+  "b": "2",
+  "seconds": 51.3
+ },
+ {
+  "label": "R2 K=3 b=2",
+  "count": 112,
+  "xc": 0.6447001882597929,
+  "xc_spread": 2.680436983482082e-10,
+  "exponent": 2.1937039140408583,
+  "exponent_spread": 6.546205055801835e-07,
+  "series": "R2",
+  "K": 3,
+  "terms": 200,
+  "quantity": "2nu_perp",
+  "b": "2",
+  "seconds": 79.1
+ },
+ {
+  "label": "R2 K=2 b=2",
+  "count": 137,
+  "xc": 0.6447001883845551,
+  "xc_spread": 5.788208801149608e-11,
+  "exponent": 2.193704376916779,
+  "exponent_spread": 1.5657158036752605e-07,
+  "series": "R2",
+  "K": 2,
+  "terms": 220,
+  "quantity": "2nu_perp",
+  "b": "2",
+  "seconds": 65.2
+ },
+ {
+  "label": "R2 K=3 b=2",
+  "count": 157,
+  "xc": 0.6447001882508483,
+  "xc_spread": 2.989885006243753e-10,
+  "exponent": 2.1937039519895927,
+  "exponent_spread": 8.503048227748167e-07,
+  "series": "R2",
+  "K": 3,
+  "terms": 220,
+  "quantity": "2nu_perp",
+  "b": "2",
+  "seconds": 100.1
+ }
+]

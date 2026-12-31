@@ -40,6 +40,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **No algebraic differential equation (M6, F37).** F24's poles rule out more than D-finiteness. The anisotropic S(p, q) and its moments satisfy no polynomial differential equation in q over ℂ(p), linear or not, and none in p over ℂ(q). Contributed in issue 5; the proof was read step by step and tested numerically. The isotropic S(p) remains open.
 - **Odd d to 11 (M6, F38).** F26's Laplace step is now proved with explicit constants, for every odd d. With a modular computation to L = 230000, N_d(L) ≠ 0 for every L when d = 3, 5, 7, 9 and 11, so F23's formula is a theorem for n ≤ 23 and for all n at every d ≤ 12 and every even d. Open: a finite window of L for each odd d ≥ 13. Contributed in issue 6.
 - **Approximant code fixes (December 30, 2026, F39).** Two reported bugs, in the defect filter and in the support count of the non-physical zero locator, are fixed. No unbiased estimate at 220 (bond), 190 (site) or 130 (wall) terms changes, and pairs A, B and C stay put at the quoted precision.
+- **Conformal fits recovered (December 31, 2026, F40).** The empty result of F18's Möbius map was a numerical failure: 400 bits could not solve the b = 2 systems, and double-precision root finding lost the critical zero. With both fixed, the mapped R2 and μ₂₀ agree with the unmapped ones, and no quoted estimate changes.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -666,7 +667,7 @@ Biased estimates ([results/analysis/bond200_biased.json](results/analysis/bond20
 
 | Quantity | 200 terms | 211 terms | 220 terms | Jensen 1999 |
 | --- | --- | --- | --- | --- |
-| γ (S) | 2.2777295 | 2.2777318 | 2.2777323 | 2.277730(5) |
+| γ (S) | 2.2777295 | 2.2777318 | 2.2777324 | 2.277730(5) |
 | x_c (S) | 0.6447001848 | 0.6447001858 | 0.6447001859 | 0.644700185(5) |
 | ν∥ (R1) | 1.7338481 | 1.7338494 | 1.7338496 | 1.733847(6) |
 | x_c (R1) | 0.6447001868 | 0.6447001874 | 0.6447001875 | |
@@ -679,7 +680,7 @@ Biased estimates ([results/analysis/bond200_biased.json](results/analysis/bond20
 - **R2 has started to level off.** Its drift was 1.3–1.5 × 10⁻⁷ per term from 196 to 211 terms, then fell to 5 × 10⁻⁸ and 7 × 10⁻⁹ per term at 216 and 220. The fit over all lengths still does not decay, because of the 196–211 stretch. μ₂₀ now drifts by about 10⁻⁷ per term and carries 200–260 approximants per length, against 33–89 at 186–200.
 - **μ₀₁ and μ₀₂ are no longer usable at these lengths.** Their approximant counts fall to 12–41 at 211–220 terms, and K = 3 often returns nothing. They are left out of the p_c window, as in F17.
 
-**Non-physical singularities** ([analysis/nonphys.py](analysis/nonphys.py) `locate`; results/analysis/bond220_nonphys_loc_*.json, regenerated after a counting fix, F39). These are zeros of Q_K that most approximants of a series share (K = 2 and 3, 220 terms). Three complex pairs appear in all six series:
+**Non-physical singularities** ([analysis/nonphys.py](analysis/nonphys.py) `locate`; results/analysis/bond220_nonphys_loc_*.json, regenerated after fixes to the counting, F39, and to the root finding, F40). These are zeros of Q_K that most approximants of a series share (K = 2 and 3, 220 terms). Three complex pairs appear in all six series:
 
 | Pair | Position | Modulus | Spread across approximants | Note |
 | --- | --- | --- | --- | --- |
@@ -703,7 +704,18 @@ Beyond modulus 0.5, the remaining zeros spread along arcs on both sides of the i
 
 At 196–216 terms the pattern is the same. Fixing the pairs moves the R2 critical point by less than 3 × 10⁻¹⁰ and 2ν⊥ by less than 1.5 × 10⁻⁶, both smaller than the gap between K = 2 and K = 3. It also keeps the R2 drift with T. μ₂₀ keeps its gap between K = 2 and K = 3 (1.2 × 10⁻⁹ in x_c). **So the unbiased approximants already resolve these singularities.** They are not why R2 sits above the other series; the cause is more likely a confluent correction or the ratio's own structure.
 
-**Conformal change of variable** ([analysis/bond220_conformal.sh](analysis/bond220_conformal.sh)). The series were re-expanded in z = x/(1 + bx) with b = 1 and 2. The re-expansion is exact and was checked numerically against the original series. With b = 2, A, B and C move outside |z_c|, but no approximant of R2 or μ₂₀ survived at 200 or 220 terms. The reason is the map itself. It sends C and the arc points near 0.43 ± 0.43i to |z| = 0.30 for b = 2, within 7% of z_c = 0.282 and close to it in angle. With b = 1, C even moves inside z_c (0.385 against 0.392). The map trades the large angular separation that differential approximants use for a small difference in radius. A Möbius map of this kind does not help here.
+**Conformal change of variable** ([analysis/bond220_conformal.sh](analysis/bond220_conformal.sh)). The series were re-expanded in z = x/(1 + bx) with b = 1 and 2. The re-expansion is exact and was checked numerically against the original series. With b = 2, A, B and C move outside |z_c|; with b = 1, C moves inside it (0.385 against 0.392). At 220 terms:
+
+| Series | b | K = 2: x_c, exponent (kept) | K = 3: x_c, exponent (kept) |
+| --- | --- | --- | --- |
+| R2 | none | 0.6447001887, 2.1937052 (145) | 0.6447001884, 2.1937044 (205) |
+| R2 | 1 | 0.6447001883, 2.1937041 (118) | 0.6447001884, 2.1937043 (169) |
+| R2 | 2 | 0.6447001884, 2.1937044 (137) | 0.6447001883, 2.1937040 (157) |
+| μ₂₀ | none | 0.6447001851, 4.4714259 (86) | 0.6447001862, 4.4714313 (117) |
+| μ₂₀ | 1 | 0.6447001850, 4.4714256 (21) | 0.6447001863, 4.4714315 (50) |
+| μ₂₀ | 2 | 0.6447001851, 4.4714257 (2) | 0.6447001863, 4.4714316 (34) |
+
+The map leaves both series where they were: R2 moves by at most 4 × 10⁻¹⁰ in x_c and 1.1 × 10⁻⁶ in 2ν⊥ at fixed K, and μ₂₀ keeps its gap between K = 2 and K = 3 and loses most of its approximants. At 200 terms the mapped R2 (x_c = 0.6447001879–0.6447001888) is already nearer the 220-term values than the unmapped one (0.6447001889–0.6447001906), so the map may speed up R2's settling, but two lengths do not establish that. *Corrected (F40):* this paragraph first said that no approximant survived the map, and blamed the map. That was a numerical failure of the code.
 
 **Biased estimates** (K = 2, all 220 terms; [results/analysis/bond220_biased.json](results/analysis/bond220_biased.json), [results/analysis/bond220_biased_x.json](results/analysis/bond220_biased_x.json)):
 
@@ -720,7 +732,7 @@ The biased S and R1 ensembles are noisy at 220 terms (half-spreads of 10⁻⁵ t
 - **p_c = 0.644700187(2).** This covers the unbiased S, R1, R2 and μ₂₀ critical points at 220 terms (0.6447001857–0.6447001885) and the biased crossings (0.6447001850–0.6447001874). The error is half of F17's. It agrees with Jensen's 0.644700185(5), and sits 2 × 10⁻⁹ above it.
 - **γ = 2.277732(5) and ν∥ = 1.733850(3).** These are the unbiased values, with the p_c window propagated through dγ/dp_c ≈ 2.5 × 10³ and dν∥/dp_c ≈ 1.4 × 10³ (F17). Both agree with Jensen's; ν∥ now has half his error.
 - **2ν⊥ = 2.193698(7), so ν⊥ = 1.096849(4).** Over the p_c window the biased R2 runs from 2.193692 to 2.193703, and the unbiased 2.1937048 at its own x_c is at the top. Jensen's 2.193708(4) lies 1.2 combined standard errors above (0.9 with twice the error of his ν⊥ = 1.096854(4); see F21). Since F17 the estimate has moved steadily down, away from his value.
-- **The non-physical singularities are located but do not help.** All three pairs are in S01 table 1 (F20); A is confirmed to six digits, and B and C are about 10× sharper than his values. Building them in, either as fixed zeros or through a Möbius map, gives no gain for R2 or μ₂₀. What still limits ν⊥ is the slow settling of R2 itself, which the last two lengths suggest has begun.
+- **The non-physical singularities are located but do not help.** All three pairs are in S01 table 1 (F20); A is confirmed to six digits, and B and C are about 10× sharper than his values. Building them in, either as fixed zeros or through a Möbius map, gives no clear gain for R2 or μ₂₀ at 220 terms. What still limits ν⊥ is the slow settling of R2 itself, which the last two lengths suggest has begun.
 
 ## F19. Site series to 190 terms, and p_c(site) from the 220-term bond exponents
 
@@ -1509,4 +1521,32 @@ The six bond220_nonphys_loc_*.json files were regenerated from the 220-term ense
 
 No cluster crosses the 30% cutoff. The largest shift of a center is 1.4 × 10⁻⁵ (S, pair B), well inside its spread of 2 × 10⁻⁴. The positions and spreads in F18's table and in the paper stand.
 
-**Not checked:** the defect filter at shorter lengths, and in the fixed-pair and conformal runs of F18.
+**Not checked:** the defect filter at shorter lengths, and in the fixed-pair and conformal runs of F18. (F40 has since rerun the conformal fits, and the fixed-pair fits at 220 terms.)
+
+## F40. The conformal fits of F18, and a precision fix to the approximant code
+
+**Question.** F18 found that no approximant of R2 or μ₂₀ survives the map z = x/(1 + bx). Is that the map or the code?
+
+**Verdict.** The code. With it fixed, 2–169 approximants per series and K survive at 220 terms, and they agree with the unmapped fits. No quoted estimate changes.
+
+**Two failures in `da.py`.**
+- *The solve.* At 400 bits the ball-arithmetic solve failed for all 117 sampled fits with b = 2. An approximant that 400 bits do not determine is now solved again at 1200 bits.
+- *The zeros.* They came from `np.roots` in double precision, which misplaces zeros of these ill-conditioned polynomials. The critical zero was then missed, or landed more than 10⁻⁶ from its refined position and was rejected. This alone emptied the b = 1 ensembles. All zeros of Q_K are now isolated in ball arithmetic.
+
+Three regression tests in [analysis/test_accuracy.py](analysis/test_accuracy.py) cover this. Ensembles can also run in parallel (`DA_WORKERS`), with identical results. The conformal rerun took 13 min; its results are in F18.
+
+**Effect on the other results.** The unmapped fits use the same code, so they were repeated and compared with the stored files:
+
+| Results | Terms | Effect |
+| --- | --- | --- |
+| bond, unbiased (S, μ₀₁, μ₀₂, μ₂₀, R1, R2) | 206, 211, 216, 220 | None at 206 and 211. At 216 and 220, 11 more fits survive in S, μ₀₂ and μ₂₀. γ at 220 terms goes from 2.2777323 to 2.2777324; μ₀₂, which is not used, moves by up to 6 × 10⁻⁶ |
+| site, unbiased (same six) | 166, 174, 182, 190 | None |
+| wall, unbiased (T, S, R_t, R_x) | 120, 125, 130 | None |
+| R3 = μ₂₀/S, unbiased | 200, 211, 220 | None |
+| fixed pairs (R2, μ₂₀) | 220 | Two more μ₂₀ fits; medians move by at most 8 × 10⁻¹² in x_c and 2 × 10⁻⁸ in the exponent |
+| zero positions (`locate`, all six) | 220 | Pairs A and B now appear in every approximant of every series (before: 75–100%), and C in 85–100% (before: 69–100%) |
+
+- **The non-physical pairs are firmer than F18 and F39 say.** The missing votes were misplaced double-precision zeros. The positions in F18's table and the paper stand within their spreads. The six bond220_nonphys_loc_*.json files were regenerated, so the support fractions in F39 are superseded.
+
+- The bond gate files at 216 and 220 terms and the gate report were regenerated.
+- *Not repeated:* fixed-pair fits below 220 terms, and unbiased fits at the lengths before F18 and F19. `nonphys_exponents.py` (F21) still starts from `np.roots`, then refines in ball arithmetic. It can lose approximants, or misjudge a close pair, in the same way, and was not rechecked. Biased estimates find no zeros, so they are unaffected.

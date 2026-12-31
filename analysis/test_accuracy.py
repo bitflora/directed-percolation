@@ -124,6 +124,36 @@ class ApproximantTests(unittest.TestCase):
         fits = da.ensemble(series, 1, [0], [5], guess, defect_radius=0.002)
         self.assertEqual([fit.degs for fit in fits], [(2, 1)])
 
+    def test_retry_precision_rescues_an_unresolved_solve(self):
+        # The 220-term R2 series in z = x/(1 + 2x): 400 bits cannot solve it, and
+        # double precision then misses the real zero near z_c (FINDINGS F40).
+        ser = load_record(ROOT / "results/series/bond220.json", "bond_220")
+        s = nonphys.remap(gate.derived(ser, 220)["R2"], 2, 220)
+        guess = .6447 / (1 + 2 * .6447)
+        degs = da.degree_sets(220, 2, 0)[0]
+        self.assertIsNone(da.approximant(s, 2, 0, degs))
+        fit = da.analyse_one(s, 2, 0, degs, guess)
+        self.assertIsNotNone(fit)
+        self.assertAlmostEqual(fit.xc / (1 - 2 * fit.xc), .6447002, delta=1e-6)
+        self.assertEqual(flint.ctx.prec, da.PREC_BITS)
+
+    def test_all_roots_of_an_ill_conditioned_polynomial(self):
+        poly = flint.arb_poly([1])
+        for k in range(1, 41):  # Wilkinson: double precision loses the middle zeros
+            poly *= flint.arb_poly([-k, 1])
+        roots = da._all_roots(list(poly))
+        self.assertTrue(all(r.imag.contains(0) for r in roots))
+        self.assertEqual(sorted(round(float(r.real.mid()), 9) for r in roots), list(range(1, 41)))
+
+    def test_workers_do_not_change_an_ensemble(self):
+        series = [math.comb(2*n, n) + n for n in range(16)]
+        args = (series, 2, range(0, 3), range(12, 17), .25)
+        with patch.dict("os.environ", DA_WORKERS="1"):
+            serial = da.ensemble(*args)
+        with patch.dict("os.environ", DA_WORKERS="2"):
+            self.assertEqual(da.ensemble(*args), serial)
+        self.assertTrue(serial)
+
     def test_root_encloses_exact_irrational_value(self):
         root = da._refine_root(flint.arb_poly([-2, 0, 1]), 1.4)
         self.assertIsNotNone(root)

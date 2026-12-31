@@ -1,16 +1,16 @@
 [
  {
   "label": "S K=2",
-  "count": 10,
-  "xc": 0.6447001849806581,
-  "xc_spread": 6.780664918437651e-11,
-  "exponent": 2.277729379042902,
-  "exponent_spread": 8.805342506246205e-07,
+  "count": 11,
+  "xc": 0.6447001849848323,
+  "xc_spread": 6.93555768371823e-11,
+  "exponent": 2.2777293980450164,
+  "exponent_spread": 1.0912079735359015e-06,
   "series": "S",
   "K": 2,
   "terms": 216,
   "quantity": "gamma",
-  "seconds": 113.0
+  "seconds": 14.7
  },
  {
   "label": "S K=3",
@@ -23,7 +23,7 @@
   "K": 3,
   "terms": 216,
   "quantity": "gamma",
-  "seconds": 183.8
+  "seconds": 22.9
  },
  {
   "label": "mu01 K=2",
@@ -36,7 +36,7 @@
   "K": 2,
   "terms": 216,
   "quantity": "gamma+nu_par",
-  "seconds": 114.1
+  "seconds": 14.5
  },
  {
   "label": "mu01 K=3",
@@ -49,7 +49,20 @@
   "K": 3,
   "terms": 216,
   "quantity": "gamma+nu_par",
-  "seconds": 179.4
+  "seconds": 23.2
+ },
+ {
+  "label": "mu02 K=2",
+  "count": 2,
+  "xc": 0.6447001822322194,
+  "xc_spread": 8.54183390686103e-12,
+  "exponent": 5.745396024234362,
+  "exponent_spread": 4.5446736196552706e-07,
+  "series": "mu02",
+  "K": 2,
+  "terms": 216,
+  "quantity": "gamma+2nu_par",
+  "seconds": 14.8
  },
  {
   "label": "mu02 K=3",
@@ -62,7 +75,7 @@
   "K": 3,
   "terms": 216,
   "quantity": "gamma+2nu_par",
-  "seconds": 193.5
+  "seconds": 22.9
  },
  {
   "label": "R1 K=2",
@@ -75,7 +88,7 @@
   "K": 2,
   "terms": 216,
   "quantity": "nu_par",
-  "seconds": 119.9
+  "seconds": 14.4
  },
  {
   "label": "R1 K=3",
@@ -88,7 +101,7 @@
   "K": 3,
   "terms": 216,
   "quantity": "nu_par",
-  "seconds": 190.0
+  "seconds": 22.4
  },
  {
   "label": "mu20 K=2",
@@ -101,7 +114,7 @@
   "K": 2,
   "terms": 216,
   "quantity": "gamma+2nu_perp",
-  "seconds": 121.0
+  "seconds": 14.7
  },
  {
   "label": "mu20 K=3",
@@ -114,7 +127,7 @@
   "K": 3,
   "terms": 216,
   "quantity": "gamma+2nu_perp",
-  "seconds": 193.8
+  "seconds": 22.9
  },
  {
   "label": "R2 K=2",
@@ -127,7 +140,7 @@
   "K": 2,
   "terms": 216,
   "quantity": "2nu_perp",
-  "seconds": 116.0
+  "seconds": 14.4
  },
  {
   "label": "R2 K=3",
@@ -140,6 +153,6 @@
   "K": 3,
   "terms": 216,
   "quantity": "2nu_perp",
-  "seconds": 184.3
+  "seconds": 22.3
  }
 ]

@@ -14,13 +14,20 @@ divergent quantity, f ~ (x_c - x)^(-lambda), is lambda = -mu.
 
 The linear system is solved in arbitrary-precision ball arithmetic (python-flint
 arb_mat), so ill-conditioning shows up as an error ball, not a silent wrong
-answer. Approximants whose result is not determined to at least 30 digits are
-dropped.
+answer. An approximant that PREC_BITS does not determine is solved again at
+RETRY_BITS, and dropped if its result still has fewer than 30 digits. All zeros
+of Q_K are isolated in ball arithmetic as well: double precision misplaces them
+at 200 terms (FINDINGS F40).
+
+DA_WORKERS=n in the environment spreads an ensemble over n processes; the
+result does not depend on it.
 """
 from __future__ import annotations
 
 import json
 import math
+import os
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 
 import flint
@@ -28,6 +35,7 @@ import numpy as np
 from series_input import load_record
 
 PREC_BITS = 400
+RETRY_BITS = 1200  # enough for the 220-term conformal series, which 400 bits cannot solve
 
 
 @dataclass
@@ -50,25 +58,27 @@ def _to_arb(v):
     return flint.arb(v)
 
 
-def _theta_powers(a, K):
-    """[n^i a_n] for i = 0..K, as arb (exact for ints and fractions up to PREC_BITS)."""
-    flint.ctx.prec = PREC_BITS
+def _theta_powers(a, K, prec=None):
+    """[n^i a_n] for i = 0..K, as arb (exact for ints and fractions up to prec, default PREC_BITS)."""
+    flint.ctx.prec = prec or PREC_BITS
     base = [_to_arb(v) for v in a]
     return [[base[n] * (n ** i) for n in range(len(a))] for i in range(K + 1)]
 
 
-def approximant(a, K, L, degs, theta=None, bias=None, fix=()):
+def approximant(a, K, L, degs, theta=None, bias=None, fix=(), prec=None):
     """Solve one DA. `a` are exact ints or fractions, len(a) >= M.
     With `bias` (a Fraction or arb), Q_K is forced to vanish there and one
     fewer series coefficient is matched. Each complex point in `fix` forces
     Q_K to vanish there and at its conjugate (two real conditions, so two
-    fewer coefficients are matched). Returns (Q list, P) as arb lists or None."""
-    flint.ctx.prec = PREC_BITS
+    fewer coefficients are matched). Returns (Q list, P) as arb lists or None.
+    `prec` is the working precision (default PREC_BITS); a given `theta` must
+    have been computed with it."""
+    flint.ctx.prec = prec or PREC_BITS
     M = sum(d + 1 for d in degs) + L  # unknowns after fixing Q_K[0] = 1
     if M > len(a):
         return None
     if theta is None:
-        theta = _theta_powers(a, K)
+        theta = _theta_powers(a, K, prec)
     # unknown ordering: Q_0[0..N_0], ..., Q_K[1..N_K], P[0..L]
     cols = []
     for i in range(K + 1):
@@ -173,48 +183,65 @@ def _refine_root(qpoly, r0):
     return root
 
 
-def analyse_one(a, K, L, degs, guess, theta=None, window=0.05, fix=()):
-    res = approximant(a, K, L, degs, theta, fix=fix)
-    if res is None:
-        return None
-    Q, P = res
-    qk = Q[K]
-    if not all(_rel_ok(c, 25) for c in qk):
-        return None
-    # rough roots with numpy (coefficients in increasing order)
-    coeffs = [float(c.mid()) for c in qk]
-    if not all(math.isfinite(c) for c in coeffs):
-        return None
+def _all_roots(coeffs):
+    """Isolating enclosures of every zero of a real polynomial, or None."""
+    coeffs = [c.mid() for c in coeffs]
     while coeffs and coeffs[-1] == 0:
         coeffs.pop()
     if len(coeffs) < 2:
         return None
     try:
-        roots = np.roots(coeffs[::-1])
-    except np.linalg.LinAlgError:
+        return flint.acb_poly(coeffs).roots(tol=1e-30)
+    except ValueError:  # zeros that cannot be separated
         return None
+
+
+def analyse_one(a, K, L, degs, guess, theta=None, window=0.05, fix=()):
+    """One approximant at PREC_BITS, or at RETRY_BITS if that does not determine it."""
+    est, resolved = _analyse_at(a, K, L, degs, guess, theta, window, fix, None)
+    if not resolved and sum(d + 1 for d in degs) + L <= len(a):
+        est, _ = _analyse_at(a, K, L, degs, guess, None, window, fix, RETRY_BITS)
+    flint.ctx.prec = PREC_BITS
+    return est
+
+
+def _analyse_at(a, K, L, degs, guess, theta, window, fix, prec):
+    """(Estimate or None, whether this precision was enough to decide)."""
+    res = approximant(a, K, L, degs, theta, fix=fix, prec=prec)
+    if res is None:
+        return None, False
+    Q, P = res
+    qk = Q[K]
+    if not all(_rel_ok(c, 25) for c in qk):
+        return None, False
+    roots = _all_roots(qk)
+    if roots is None:
+        return None, False
+    # Q_K is real and the enclosures are disjoint, so one that meets the real
+    # axis holds a real zero.
     real_near = [i for i, r in enumerate(roots)
-                 if abs(r.imag) < 1e-6 and abs(r.real - guess) < window]
+                 if r.imag.contains(0) and abs(float(r.real.mid()) - guess) < window]
     if not real_near:
-        return None
-    selected = min(real_near, key=lambda i: abs(roots[i].real - guess))
-    r0 = roots[selected].real
+        return None, True
+    selected = min(real_near, key=lambda i: abs(float(roots[i].real.mid()) - guess))
+    r0 = roots[selected].real.mid()
     # Certify the root and propagate its uncertainty into the exponent.
     qpoly = flint.arb_poly(qk)
     dq = qpoly.derivative()
     x = _refine_root(qpoly, r0)
-    if x is None or abs(float(x.mid()) - guess) >= window or abs(float(x.mid()) - r0) > 1e-6:
-        return None
+    if x is None or abs(float((x - r0).mid())) > 1e-20:
+        return None, False
     qkm1 = flint.arb_poly(Q[K - 1])
     mu = K - 1 - qkm1(x) / (x * dq(x))
     lam = -mu
     if not _rel_ok(lam) or not math.isfinite(float(lam.mid())):
-        return None
+        return None, False
     # Keep close neighbors for the defect check in ensemble.
-    others = [complex(r) for i, r in enumerate(roots) if i != selected]
+    others = [complex(float(r.real.mid()), 0.0 if r.imag.contains(0) else float(r.imag.mid()))
+              for i, r in enumerate(roots) if i != selected]
     return Estimate(M=sum(d + 1 for d in degs) + L, K=K, L=L, degs=tuple(degs),
                     xc=float(x.mid()), xc_str=x.mid().str(40, radius=False),
-                    exponent=float(lam.mid()), others=others)
+                    exponent=float(lam.mid()), others=others), True
 
 
 def _biased_value(res, K, xc, digits=10):
@@ -339,31 +366,48 @@ def degree_sets(M, K, L):
     return out
 
 
+_job = None  # set in each worker: (a, K, guess, theta, fix)
+
+
+def _start_worker(a, K, guess, fix):
+    global _job
+    _job = (a, K, guess, _theta_powers(a, K), fix)
+
+
+def _run_job(task):
+    a, K, guess, theta, fix = _job
+    L, degs = task
+    return analyse_one(a, K, L, degs, guess, theta, fix=fix)
+
+
 def ensemble(a, K, Ls, Ms, guess, max_per=None, defect_radius=0.01, fix=()):
     """Run approximants over (L, M, degree assignment). Returns list of Estimate,
     dropping defective ones (another zero of Q_K within defect_radius of x_c,
     or a real zero in (x_c - 0.05, x_c))."""
-    theta = _theta_powers(a, K)
+    tasks = [(L, degs) for M in Ms for L in Ls
+             for degs in degree_sets(M, K, L)[:max_per or None]]
+    workers = int(os.environ.get("DA_WORKERS", "1"))
+    if workers > 1:
+        with ProcessPoolExecutor(workers, initializer=_start_worker,
+                                 initargs=(a, K, guess, fix)) as ex:
+            ests = list(ex.map(_run_job, tasks))
+    else:
+        theta = _theta_powers(a, K)
+        ests = [analyse_one(a, K, L, degs, guess, theta, fix=fix) for L, degs in tasks]
     out = []
-    for M in Ms:
-        for L in Ls:
-            ds = degree_sets(M, K, L)
-            if max_per:
-                ds = ds[:max_per]
-            for degs in ds:
-                e = analyse_one(a, K, L, degs, guess, theta, fix=fix)
-                if e is None:
-                    continue
-                bad = False
-                for r in e.others:
-                    if abs(r - e.xc) < defect_radius:
-                        bad = True
-                    # a spurious real singularity just below x_c would
-                    # dominate the approach to x_c; ones far away are harmless
-                    if abs(r.imag) < 1e-6 and e.xc - 0.05 < r.real < e.xc:
-                        bad = True
-                if not bad:
-                    out.append(e)
+    for e in ests:
+        if e is None:
+            continue
+        bad = False
+        for r in e.others:
+            if abs(r - e.xc) < defect_radius:
+                bad = True
+            # a spurious real singularity just below x_c would
+            # dominate the approach to x_c; ones far away are harmless
+            if abs(r.imag) < 1e-6 and e.xc - 0.05 < r.real < e.xc:
+                bad = True
+        if not bad:
+            out.append(e)
     return out
 
 

@@ -1,16 +1,16 @@
 [
  {
   "label": "S K=2",
-  "count": 10,
-  "xc": 0.6447001850144136,
-  "xc_spread": 7.874462193413478e-11,
-  "exponent": 2.2777294186221457,
-  "exponent_spread": 1.0745534386735756e-06,
+  "count": 12,
+  "xc": 0.6447001850406524,
+  "xc_spread": 9.537343137466792e-11,
+  "exponent": 2.277729705415023,
+  "exponent_spread": 1.2342313162605478e-06,
   "series": "S",
   "K": 2,
   "terms": 220,
   "quantity": "gamma",
-  "seconds": 119.6
+  "seconds": 15.4
  },
  {
   "label": "S K=3",
@@ -23,7 +23,7 @@
   "K": 3,
   "terms": 220,
   "quantity": "gamma",
-  "seconds": 194.3
+  "seconds": 24.1
  },
  {
   "label": "mu01 K=3",
@@ -36,20 +36,20 @@
   "K": 3,
   "terms": 220,
   "quantity": "gamma+nu_par",
-  "seconds": 194.0
+  "seconds": 24.2
  },
  {
   "label": "mu02 K=2",
-  "count": 1,
-  "xc": 0.6447001823951435,
-  "xc_spread": 0.0,
-  "exponent": 5.745399689763992,
-  "exponent_spread": 0.0,
+  "count": 3,
+  "xc": 0.6447001822447809,
+  "xc_spread": 5.966510618904408e-11,
+  "exponent": 5.7453966925687165,
+  "exponent_spread": 1.4735137550125899e-06,
   "series": "mu02",
   "K": 2,
   "terms": 220,
   "quantity": "gamma+2nu_par",
-  "seconds": 127.4
+  "seconds": 15.5
  },
  {
   "label": "mu02 K=3",
@@ -62,7 +62,7 @@
   "K": 3,
   "terms": 220,
   "quantity": "gamma+2nu_par",
-  "seconds": 204.7
+  "seconds": 24.2
  },
  {
   "label": "R1 K=2",
@@ -75,7 +75,7 @@
   "K": 2,
   "terms": 220,
   "quantity": "nu_par",
-  "seconds": 126.3
+  "seconds": 15.2
  },
  {
   "label": "R1 K=3",
@@ -88,20 +88,20 @@
   "K": 3,
   "terms": 220,
   "quantity": "nu_par",
-  "seconds": 199.7
+  "seconds": 22.4
  },
  {
   "label": "mu20 K=2",
-  "count": 82,
-  "xc": 0.6447001850741906,
-  "xc_spread": 2.213313976540121e-10,
-  "exponent": 4.471425932432314,
-  "exponent_spread": 1.6034854879443117e-06,
+  "count": 86,
+  "xc": 0.6447001850716243,
+  "xc_spread": 2.336597582086597e-10,
+  "exponent": 4.4714259122436095,
+  "exponent_spread": 1.6354891454462006e-06,
   "series": "mu20",
   "K": 2,
   "terms": 220,
   "quantity": "gamma+2nu_perp",
-  "seconds": 127.3
+  "seconds": 12.7
  },
  {
   "label": "mu20 K=3",
@@ -114,7 +114,7 @@
   "K": 3,
   "terms": 220,
   "quantity": "gamma+2nu_perp",
-  "seconds": 202.3
+  "seconds": 20.4
  },
  {
   "label": "R2 K=2",
@@ -127,7 +127,7 @@
   "K": 2,
   "terms": 220,
   "quantity": "2nu_perp",
-  "seconds": 120.5
+  "seconds": 12.7
  },
  {
   "label": "R2 K=3",
@@ -140,6 +140,6 @@
   "K": 3,
   "terms": 220,
   "quantity": "2nu_perp",
-  "seconds": 191.0
+  "seconds": 20.1
  }
 ]
