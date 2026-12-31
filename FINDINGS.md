@@ -41,6 +41,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Odd d to 11 (M6, F38).** F26's Laplace step is now proved with explicit constants, for every odd d. With a modular computation to L = 230000, N_d(L) ≠ 0 for every L when d = 3, 5, 7, 9 and 11, so F23's formula is a theorem for n ≤ 23 and for all n at every d ≤ 12 and every even d. Open: a finite window of L for each odd d ≥ 13. Contributed in issue 6.
 - **Approximant code fixes (December 30, 2026, F39).** Two reported bugs, in the defect filter and in the support count of the non-physical zero locator, are fixed. No unbiased estimate at 220 (bond), 190 (site) or 130 (wall) terms changes, and pairs A, B and C stay put at the quoted precision.
 - **Conformal fits recovered (December 31, 2026, F40).** The empty result of F18's Möbius map was a numerical failure: 400 bits could not solve the b = 2 systems, and double-precision root finding lost the critical zero. With both fixed, the mapped R2 and μ₂₀ agree with the unmapped ones, and no quoted estimate changes.
+- **Exponents at the non-physical singularities rerun (December 31, 2026, F41).** With the same precision fix, pairs A and B resolve in at least 99% of the approximants at 190 (site) and 220 (bond) terms; on the bond lattice it had been 26–75% at K = 3 and none at K = 2. F21's integer and half-integer exponents stand, and pair B is now also resolved for all four bond moments at 220 terms.
 
 ## F1. Independent ground truth for small orders (M0)
 
@@ -843,23 +844,25 @@ Every proposal is excluded. ν∥, β, z and τ₁ are now excluded by 1.7–2 t
 - One match was found: ν⊥ ≈ (10 + √10)/12 = 1.0968565, at 1.9σ. That is what chance predicts (0.12 expected for ν⊥ in the surd class), and ν⊥ is the estimate most tied to p_c (F20), so it is not a claim.
 - No rational with q ≤ 200 lies within 3σ of any estimate. **No simple closed form in this class fits any bulk exponent, the wall exponent or either critical point beyond chance.**
 
-**Exponents at the non-physical singularities** ([analysis/nonphys_exponents.py](analysis/nonphys_exponents.py), [analysis/nonphys_exponents.sh](analysis/nonphys_exponents.sh); results/analysis/{bond220,site190}_nonphys_exp_*.json). Every approximant of the unbiased ensemble (K = 2, 3; L = 0–10; the last 10 values of M) contributes the zero of Q_K nearest each point of S01 table 1. That zero is refined by Newton's method in complex ball arithmetic and dropped if another zero lies within 0.002. The exponent then comes from the indicial equation at the zero, as for γ. Here λ is quoted in the convention of the physical exponents, f ~ (1 − x/x_s)^(−λ). **S01 quotes these with the opposite sign** (his site S value 1/2 is −1/2 here). Values are ensemble medians with half the 68% spread, K = 3 at the longest length unless noted; Im λ is zero at N, at most 4 × 10⁻⁵ at site A (2 × 10⁻⁴ for μ₂₀) and 2 × 10⁻² at bond A. At pair B it is 0.03–0.06 (site) and 0.07–0.3 (bond), about the size of the spreads.
+**Exponents at the non-physical singularities** ([analysis/nonphys_exponents.py](analysis/nonphys_exponents.py), [analysis/nonphys_exponents.sh](analysis/nonphys_exponents.sh); results/analysis/{bond220,site190}_nonphys_exp_*.json). Every approximant of the unbiased ensemble (K = 2, 3; L = 0–10; the last 10 values of M) contributes the zero of Q_K nearest each point of S01 table 1. That zero is refined by Newton's method in complex ball arithmetic and dropped if another zero lies within 0.002. The exponent then comes from the indicial equation at the zero, as for γ. Here λ is quoted in the convention of the physical exponents, f ~ (1 − x/x_s)^(−λ). **S01 quotes these with the opposite sign** (his site S value 1/2 is −1/2 here). Values are ensemble medians with half the 68% spread, K = 3 at the longest length unless noted; Im λ is zero at N, at most 4 × 10⁻⁵ at site A (2 × 10⁻⁴ for μ₂₀) and 2 × 10⁻² at bond A. At pair B it is 0.03–0.06 (site) and 0.05–0.3 (bond), about the size of the spreads.
+
+*Rerun (F41):* the table and the text below use the corrected root finding. The changes are small and mostly on the bond lattice.
 
 | Point | Position (this work) | S | μ₀₁ | μ₀₂ | μ₂₀ |
 | --- | --- | --- | --- | --- | --- |
-| site N | −0.4519521645(10) | −0.4999990(3) | +0.5000020(6) | +1.500003(1) | +0.499995(2) |
+| site N | −0.4519521645(10) | −0.4999990(3) | +0.500002(1) | +1.500003(2) | +0.499995(2) |
 | site A | −0.26627809(2) ± 0.38478114(1)i | −2.99992(9) | −1.99989(4) | −0.99990(4) | −1.9998(5) |
 | site B | −0.05240(1) ± 0.48407(1)i | −6.48(5) | −5.49(3) | −4.51(2) | −5.51(12) |
-| bond A | −0.2260976(10) ± 0.4399122(10)i | −3.01(3) | −2.00(1) | −0.997(5) | −2.03(2) |
-| bond B | +0.0100(1) ± 0.4749(1)i | −6.6(3) | −5.5(2) (200 terms) | −4.4(2) (200 terms) | −5.6(3) |
-| bond N | −0.516707 to −0.516721 | +0.0744(10) | +1.047(2) | +2.026(1) | +1.015(2) |
+| bond A | −0.226096(3) ± 0.439912(3)i | −3.01(2) | −2.00(1) | −0.999(5) | −2.02(3) |
+| bond B | +0.0100(1) ± 0.4749(1)i | −6.5(3) | −5.6(2) | −4.54(7) | −5.5(3) |
+| bond N | −0.516707 to −0.516721 | +0.074(3) | +1.048(3) | +2.026(4) | +1.015(2) |
 
 - **Site N is exact to 2 × 10⁻⁶.** The exponents are −1/2, +1/2, +3/2 and +1/2: S has a square-root zero, (1 − x/x_s)^(1/2), and the moments diverge. S01 had them to 0.1%; at 190 terms they hold to a few parts in 10⁶ and tighten with length (S: −0.499993, −0.499997, −0.499999 at 150, 170 and 190 terms).
 - **Pair A is integer on both lattices: −3, −2, −1, −2.** A non-positive integer λ = −n is a singularity only with a logarithm, so the forms are (1 − x/x_s)^n log(1 − x/x_s) with n = 3, 2, 1, 2. On the site lattice they hold to 1 × 10⁻⁴, with the small offset (all values sit about 10⁻⁴ above the integer) shrinking with length, as expected when approximants imitate a logarithm. The bond values agree to 1%, which confirms S01's remark that the bond pair "seem[s] to be identical" to the site one.
 - **Pair B, new in the bulk: −13/2, −11/2, −9/2, −11/2 on both lattices.** S01 obtained no exponents for its "set 2" singularities, but S02 gives integers at the same bond pair next to a wall (F35). At 190 site terms they are half-integers to 1% (S −6.48(5), μ₀₁ −5.49(3), μ₀₂ −4.51(2), μ₂₀ −5.51(12)), and the bond values agree within their 5% errors. The ratio series R1 and R2 give −4.50(3) on the site lattice, as they should: a ratio of two series whose singular parts vanish carries the stronger (less smooth) of the two, here μ₀₂'s.
 - **Pair C** is not resolved: its exponent scatters by ±2 or more on both lattices.
 - **One pattern holds at every resolved point, on both lattices.** The exponents of S, μ₀₁, μ₀₂ and μ₂₀ are λ, λ + 1, λ + 2 and λ + 1. Each power of t in a moment adds exactly 1, and the second moment in x also adds exactly 1. In the language of the physical exponents this means "ν∥ = 1 and 2ν⊥ = 1", that is, diffusive scaling with z = 2 at the non-physical singularities, against z = 1.5808 at p_c. *Inference*, not shown: these points behave as if the cluster grows ballistically in time and diffusively in space, so the moments pick up integer and half-integer shifts and no anomalous exponent.
-- **The bond negative-axis point N is not simple.** S gives +0.0744(10), stable from 180 to 220 terms (0.0745, 0.0737–0.0745, 0.0744), so it is not the logarithm (λ = 0) that S01 suggested. μ₀₂ is 2.026(1), 26 spreads from 2. The series also disagree on where the point is: S places it at −0.5167205, μ₀₁ at −0.5167098, and μ₀₂ and μ₂₀ at −0.5167067. That spread is 10× the spread within each series. The steps between series (0.97, 0.98 and 0.94) are close to the pattern's 1. The likeliest reading is a singularity that K ≤ 3 approximants cannot represent exactly, such as logarithmic factors or two singularities close together. S01's −0.51670(3) covers all the positions.
+- **The bond negative-axis point N is not simple.** S gives +0.074(3), stable from 180 to 220 terms (0.0737, 0.0745, 0.0741), so it is not the logarithm (λ = 0) that S01 suggested. μ₀₂ is 2.026(4), 6 spreads from 2. The series also disagree on where the point is: S places it at −0.5167206, μ₀₁ at −0.5167100, and μ₀₂ and μ₂₀ at −0.5167065 and −0.5167069. That is 3–13 times the spread within each series. The steps between series (0.97, 0.98 and 0.94) are close to the pattern's 1. The likeliest reading is a singularity that K ≤ 3 approximants cannot represent exactly, such as logarithmic factors or two singularities close together. S01's −0.51670(3) covers all the positions.
 - **A discrepancy with S01 table 1.** The site pair A is printed there as −0.2661783(4) ± 0.3847813(4)i. The imaginary part agrees with this work's 0.38478114(1), but the real part is 1.0 × 10⁻⁴ away from −0.26627809(2), which is 250 of his error bars. Every site series puts it there, with spreads near 10⁻⁸. Changing one digit, to −0.2662783(4), restores agreement, so this is most likely a typo in the table. The arXiv PDF prints the same value (F35). It should be checked against the printed paper before the write-up cites it.
 
 **Verdict.**
@@ -1549,4 +1552,29 @@ Three regression tests in [analysis/test_accuracy.py](analysis/test_accuracy.py)
 - **The non-physical pairs are firmer than F18 and F39 say.** The missing votes were misplaced double-precision zeros. The positions in F18's table and the paper stand within their spreads. The six bond220_nonphys_loc_*.json files were regenerated, so the support fractions in F39 are superseded.
 
 - The bond gate files at 216 and 220 terms and the gate report were regenerated.
-- *Not repeated:* fixed-pair fits below 220 terms, and unbiased fits at the lengths before F18 and F19. `nonphys_exponents.py` (F21) still starts from `np.roots`, then refines in ball arithmetic. It can lose approximants, or misjudge a close pair, in the same way, and was not rechecked. Biased estimates find no zeros, so they are unaffected.
+- *Not repeated:* fixed-pair fits below 220 terms, and unbiased fits at the lengths before F18 and F19. `nonphys_exponents.py` (F21) had its own copy of the old root finding; F41 fixes and reruns it. Biased estimates find no zeros, so they are unaffected.
+
+## F41. The F21 exponents with the precision fix
+
+**Question.** F21's script had its own copy of the root finding that F40 corrected. Do its exponents hold, above all the half-integers at pair B?
+
+**Verdict.** Yes. Every exact value stands, now on many more approximants. Some error bars change.
+
+**The fix** ([analysis/nonphys_exponents.py](analysis/nonphys_exponents.py)). The zeros now come from `da._all_roots`. An approximant, or a single point of it, that 400 bits do not resolve is tried again at 1200 bits. The last Newton step is carried as an error ball, and an exponent is kept only if its ball radius is below 10⁻¹⁰. At the real point N the zero must itself be real. Three tests use √(1 − x + x²), whose exponent is known exactly. The rerun covers every series and length of F21 and took 8 min on 20 processes.
+
+**How many approximants resolve each pair** (over the six series; K = 2 has 154 approximants, K = 3 has 249, or 246 for R1 and R2):
+
+| Pair | Lattice, terms | K = 2 before → now | K = 3 before → now |
+| --- | --- | --- | --- |
+| A | site, 190 | 21–83 → 153–154 | 244–249 → 244–249 |
+| A | bond, 220 | 0 → 154 | 93–186 → 246–249 |
+| B | site, 190 | 49–107 → 154 | 246–249 → 246–249 |
+| B | bond, 220 | 0 → 154 | 65–152 → 246–249 |
+
+**What changed.**
+- *Site.* At K = 3, pairs A and B are identical to before, and N keeps its medians to 2 × 10⁻⁷. The K = 2 values, which rested on 1–107 approximants, now rest on 90–154. They agree with K = 3 to 4 × 10⁻⁶ at N and 8 × 10⁻⁴ at pair A.
+- *Bond pair B.* At 220 terms K = 3 gives −6.5(3), −5.6(2), −4.54(7) and −5.5(3) for S, μ₀₁, μ₀₂ and μ₂₀, and K = 2 independently gives −6.6(2), −5.6(2), −4.5(2) and −5.7(9). F21 had to quote μ₀₁ and μ₀₂ at 200 terms. The half-integers hold within one spread.
+- *Bond pair A.* μ₀₂ moves from −0.997(5) to −0.999(5), closer to −1. The old position error, 1 × 10⁻⁶, was too small: it came from the 37% of approximants that had survived. It is now −0.226096(3) ± 0.439912(3)i.
+- *Bond point N.* The spreads grow by up to 4×, because the approximants that had been lost scatter more. S = +0.074(3) is still 24 spreads from a logarithm, but μ₀₂ = 2.026(4) is only 6 spreads from 2, not 26.
+- *Pair C* is still unresolved, now with every approximant counted on the bond lattice.
+- On the site lattice, R2 shows a few zeros near −0.4506 (15 of 154 at K = 2, 2 of 246 at K = 3). They are too few to mean anything, and they are not the point N.

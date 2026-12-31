@@ -1,4 +1,5 @@
 """Accuracy regressions: python -m unittest discover -s analysis -p 'test_*.py'."""
+from fractions import Fraction
 import json
 import math
 from pathlib import Path
@@ -15,6 +16,7 @@ import crt
 import da
 import gate
 import nonphys
+import nonphys_exponents
 from series_input import load_record
 import wall_analysis
 
@@ -98,6 +100,33 @@ class SeriesInputTests(unittest.TestCase):
             subprocess.run([sys.executable, str(ROOT / "analysis/crt.py"), str(runs),
                             "-o", str(output)], check=True, capture_output=True)
             self.assertEqual(load_record(output, "bond_1")["S"], [1, 100])
+
+
+class NonphysicalExponentTests(unittest.TestCase):
+    # f = (1 - x + x^2)^(1/2) satisfies (1 - x + x^2) theta f = (x^2 - x/2) f:
+    # lambda = -1/2 at exp(+-i pi/3).
+    series = [Fraction(1), Fraction(-1, 2)]
+    for n in range(2, 12):
+        series.append(((n - Fraction(3, 2)) * series[n-1] + (3 - n) * series[n-2]) / n)
+    zero = complex(.5, math.sqrt(.75))
+    targets = {"z": (zero + .01j, .1)}
+
+    def check(self):
+        got = nonphys_exponents.exponents_one(self.series, 1, 0, (2, 2), None, self.targets, .002)
+        self.assertAlmostEqual(got["z"][0], self.zero, delta=1e-14)
+        self.assertAlmostEqual(got["z"][1], -.5, delta=1e-14)
+
+    def test_exact_complex_singularity(self):
+        self.check()
+
+    def test_low_precision_is_retried(self):
+        with patch.object(da, "PREC_BITS", 40):
+            self.check()
+
+    def test_doublets_and_nonreal_zeros_are_rejected(self):
+        one = nonphys_exponents.exponents_one
+        self.assertEqual(one(self.series, 1, 0, (2, 2), None, self.targets, 3), {})
+        self.assertEqual(one(self.series, 1, 0, (2, 2), None, {"N": (.5+0j, 2)}, .002), {})
 
 
 class ApproximantTests(unittest.TestCase):

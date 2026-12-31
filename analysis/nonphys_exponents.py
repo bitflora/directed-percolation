@@ -19,14 +19,17 @@ lambda = Q_{K-1}(x_s) / (x_s Q_K'(x_s)) - (K - 1). lambda is complex for a
 complex x_s; its imaginary part is a check, since an exact real exponent should
 come out with Im lambda -> 0.
 
+DA_WORKERS=n in the environment spreads the approximants over n processes.
+
 Usage:
   python nonphys_exponents.py ../results/series/bond220.json bond_220 --lattice bond --terms 220 -o out.json
 """
 import argparse
 import json
-import math
+import os
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 
 import flint
 import numpy as np
@@ -51,60 +54,80 @@ def acb_poly(coeffs):
     return flint.acb_poly([flint.acb(c) for c in coeffs])
 
 
-def newton(q, dq, z0, steps=12):
-    z = flint.acb(z0.real, z0.imag)
+def newton(q, dq, z, steps=12):
+    """Refine an isolated zero, or None. The ball returned covers the last Newton step."""
     for _ in range(steps):
-        d = dq(z)
-        if d == 0:
-            return None
-        z = flint.acb(z.mid()) - q(flint.acb(z.mid())) / d
         z = flint.acb(z.mid())
-    return z
+        step = q(z) / dq(z)
+        if not step.is_finite():
+            return None
+        z -= step
+    err = 2 * step.abs_upper()
+    return flint.acb(flint.arb(z.real.mid(), err), flint.arb(z.imag.mid(), err))
 
 
 def exponents_one(a, K, L, degs, theta, targets, defect):
-    res = da.approximant(a, K, L, degs, theta)
+    """{point: (zero, lambda)}, or None if no precision determines the approximant.
+    Points that PREC_BITS leaves unresolved are tried again at RETRY_BITS (FINDINGS F41)."""
+    out, open_points = _exponents_at(a, K, L, degs, theta, targets, defect, None)
+    if open_points:
+        more, _ = _exponents_at(a, K, L, degs, None, open_points, defect, da.RETRY_BITS)
+        if more is not None:
+            out = {**(out or {}), **more}
+    flint.ctx.prec = da.PREC_BITS
+    return out
+
+
+def _exponents_at(a, K, L, degs, theta, targets, defect, prec):
+    """(results or None, the targets this precision does not resolve)."""
+    res = da.approximant(a, K, L, degs, theta, prec=prec)
     if res is None:
-        return None
+        return None, targets
     Q, _ = res
     qk = Q[K]
     if not all(da._rel_ok(c, 25) for c in qk):
-        return None
-    coeffs = [float(c.mid()) for c in qk]
-    if not all(math.isfinite(c) for c in coeffs):
-        return None
-    while coeffs and coeffs[-1] == 0:
-        coeffs.pop()
-    if len(coeffs) < 2:
-        return None
-    try:
-        roots = np.roots(coeffs[::-1])
-    except np.linalg.LinAlgError:
-        return None
+        return None, targets
+    balls = da._all_roots(qk)
+    if balls is None:
+        return None, targets
+    roots = np.array([complex(float(r.real.mid()), 0.0 if r.imag.contains(0) else float(r.imag.mid()))
+                      for r in balls])
     q = acb_poly(qk)
     dq = q.derivative()
     qkm1 = acb_poly(Q[K - 1])
-    out = {}
+    out, unresolved = {}, {}
     for name, (x0, rad) in targets.items():
         d = np.abs(roots - x0)
         i = int(np.argmin(d))
-        if d[i] > rad:
+        # the zero must be real if the target is
+        if d[i] > rad or (x0.imag == 0 and roots[i].imag != 0):
             continue
-        r0 = complex(roots[i])
-        if x0.imag == 0:
-            r0 = complex(r0.real, 0.0)
         # a second zero close by is a defect (a doublet) and spoils the exponent
-        if np.sum(np.abs(roots - r0) < defect) > 1:
+        if np.sum(np.abs(roots - roots[i]) < defect) > 1:
             continue
-        z = newton(q, dq, r0)
-        if z is None:
+        z0 = flint.acb(balls[i].real.mid(), 0) if roots[i].imag == 0 else balls[i]
+        z = newton(q, dq, z0)
+        lam = None if z is None else qkm1(z) / (z * dq(z)) - (K - 1)
+        if (lam is None or not lam.is_finite() or abs(complex(z.mid()) - roots[i]) > 1e-12
+                or not lam.real.rad() + lam.imag.rad() < flint.arb("1e-10")):
+            unresolved[name] = (x0, rad)
             continue
-        lam = qkm1(z) / (z * dq(z)) - (K - 1)
-        zc, lc = complex(z.mid()), complex(lam.mid())
-        if not (math.isfinite(lc.real) and math.isfinite(lc.imag)) or abs(zc - r0) > 1e-6:
-            continue
-        out[name] = (zc, lc)
-    return out
+        out[name] = (complex(z.mid()), complex(lam.mid()))
+    return out, unresolved
+
+
+_job = None  # set in each worker
+
+
+def _start_worker(a, K, targets, defect):
+    global _job
+    _job = (a, K, da._theta_powers(a, K), targets, defect)
+
+
+def _run_job(task):
+    a, K, theta, targets, defect = _job
+    L, degs = task
+    return exponents_one(a, K, L, degs, theta, targets, defect)
 
 
 def summary(vals):
@@ -149,18 +172,19 @@ def main():
             Tn = len(s)
             for K in a.K:
                 t0 = time.time()
-                theta = da._theta_powers(s, K)
                 got = {p: [] for p in targets}
                 n_ok = 0
-                for M in range(Tn - a.span, Tn + 1, a.mstep):
-                    for L in range(0, 11, 2):
-                        for degs in da.degree_sets(M, K, L):
-                            r = exponents_one(s, K, L, degs, theta, targets, a.defect)
-                            if r is None:
-                                continue
-                            n_ok += 1
-                            for p, v in r.items():
-                                got[p].append(v)
+                tasks = [(L, degs) for M in range(Tn - a.span, Tn + 1, a.mstep)
+                         for L in range(0, 11, 2) for degs in da.degree_sets(M, K, L)]
+                with ProcessPoolExecutor(int(os.environ.get("DA_WORKERS", "1")), initializer=_start_worker,
+                                         initargs=(s, K, targets, a.defect)) as ex:
+                    results = list(ex.map(_run_job, tasks))
+                for r in results:
+                    if r is None:
+                        continue
+                    n_ok += 1
+                    for p, v in r.items():
+                        got[p].append(v)
                 for p, vals in got.items():
                     if not vals:
                         continue
