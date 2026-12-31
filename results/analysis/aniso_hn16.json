@@ -30,7 +30,9 @@
    },
    "num_degree": 2,
    "den_degree": 4,
-   "new_orders": []
+   "new_orders": [
+    2
+   ]
   },
   "3": {
    "denominator": {
@@ -49,7 +51,9 @@
    },
    "num_degree": 8,
    "den_degree": 10,
-   "new_orders": []
+   "new_orders": [
+    3
+   ]
   },
   "5": {
    "denominator": {
@@ -70,7 +74,9 @@
    },
    "num_degree": 18,
    "den_degree": 20,
-   "new_orders": []
+   "new_orders": [
+    4
+   ]
   },
   "7": {
    "denominator": {
@@ -93,7 +99,9 @@
    },
    "num_degree": 34,
    "den_degree": 36,
-   "new_orders": []
+   "new_orders": [
+    5
+   ]
   },
   "9": {
    "denominator": {
@@ -118,7 +126,9 @@
    },
    "num_degree": 56,
    "den_degree": 58,
-   "new_orders": []
+   "new_orders": [
+    6
+   ]
   },
   "11": {
    "denominator": {
@@ -145,7 +155,9 @@
    },
    "num_degree": 86,
    "den_degree": 88,
-   "new_orders": []
+   "new_orders": [
+    7
+   ]
   },
   "13": {
    "denominator": {
@@ -174,7 +186,9 @@
    },
    "num_degree": 126,
    "den_degree": 128,
-   "new_orders": []
+   "new_orders": [
+    8
+   ]
   },
   "15": {
    "denominator": {
@@ -205,7 +219,9 @@
    },
    "num_degree": 176,
    "den_degree": 178,
-   "new_orders": []
+   "new_orders": [
+    9
+   ]
   }
  }
 }

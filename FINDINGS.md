@@ -925,6 +925,7 @@ and the numerator degree is the denominator degree minus 2 (for n ≥ 2):
 | denominator degree | 1 | 4 | 10 | 20 | 36 | 58 | 88 | 128 | 178 | 238 | 312 |
 
 - **A new cyclotomic order enters at every even n.** Ψ_k first appears in H_{2k−2}, as a simple factor, and its multiplicity then grows by 1 with each n. This is exactly the index at which Rechnitzer finds Ψ_k for directed bond animals (S16, Theorem 6).
+- *Corrected ([issue 11](https://github.com/bitflora/directed-percolation/issues/11), found and fixed by J. Fowler with codex in [PR 12](https://github.com/bitflora/directed-percolation/pull/12)):* the `new_orders` field of the JSON reports listed an order only if it appeared at the a-priori bound, d = n + 1, so it was empty for every n ≥ 1. It now lists each order at its first appearance, as in the table above. The denominators and degrees were always right, and no result used the field. The stored n = 10, 12 and 16 reports equal fresh runs of the fixed script. For n = 20 only this field was recomputed, from the stored denominators. The regression test is [analysis/test_aniso_hn.py](analysis/test_aniso_hn.py).
 - **Cancellation is real.** The a-priori bound allows Ψ_k from H_{k−1} on, with multiplicity up to n + 1. Everything beyond the pattern cancels, for example the 1/(1 − p²) that two strands would give in H₁. So which factors survive is a statement about DP's signs, not about the state space.
 
 **What this gives.**
