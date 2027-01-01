@@ -71,7 +71,7 @@ def stored(f3, f5):
 
 def bounds(num):
     rng = np.random.default_rng(38)
-    for d in (3, 5, 7, 9, 11):
+    for d in (3, 5, 7, 9, 11, 13, 15):
         m, a = d - 1, pi / (2 * d)
         b = 0.08 * pi / d
         a1, eps, b2, r = 0.4 * b, 0.3 * b, 0.45 * pi / d, pi / d - b

@@ -43,7 +43,7 @@ Code and data:
 | [analysis/aniso_proof_check.py](analysis/aniso_proof_check.py) | Numerical check of the F24 non-D-finiteness proof (diamond residue) |
 | [analysis/proof_recheck.py](analysis/proof_recheck.py) | Recheck of the F24–F34 proofs with the standard library only (F36) |
 | [analysis/dalg_check.py](analysis/dalg_check.py) | Tests of the theorem on algebraic differential equations (F37) |
-| [analysis/nd_bound.py](analysis/nd_bound.py), [nd_mod.rs](analysis/nd_mod.rs), [nd_check.py](analysis/nd_check.py) | N_d(L) ≠ 0 for odd d ≤ 11: explicit bounds, residues modulo 2⁶¹ − 1, and tests of both (F38) |
+| [analysis/nd_bound.py](analysis/nd_bound.py), [nd_mod.rs](analysis/nd_mod.rs), [nd_check.py](analysis/nd_check.py) | N_d(L) ≠ 0 for odd d ≤ 15: explicit bounds, residues modulo 2⁶¹ − 1, and tests of both (F38) |
 | [analysis/defect_audit.py](analysis/defect_audit.py) | Effect of the defect-filter fix on the longest series (F39) |
 | [analysis/strip_cost.py](analysis/strip_cost.py) | Cost measurements for the ring transfer-matrix route (F23) |
 | [results/series/](results/series/) | Verified exact series (JSON) |

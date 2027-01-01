@@ -1,7 +1,7 @@
 """Condition (*) of the F38 proof at a given odd d and L; if it holds at L0 it holds for every L >= L0.
 
 By J. Fowler, from GitHub issue #6. nd_check.py tests the inequalities behind it.
-Usage: python nd_bound.py            (about 0.1 s, standard library)"""
+Usage: python nd_bound.py            (under 1 s, standard library)"""
 from math import atan, cos, exp, factorial, log, pi, prod, sin, sinh, sqrt, tan
 
 
@@ -50,7 +50,7 @@ def condition(d, L):
     return p, o, phi / a, q, rem, left, right, phi < a and decreasing and left > right
 
 
-for d, L in ((3, 500), (5, 3500), (7, 20000), (9, 80000), (11, 230000)):
+for d, L in ((3, 500), (5, 3500), (7, 20000), (9, 80000), (11, 230000), (13, 550000), (15, 1250000)):
     p, o, f, q, rem, left, right, ok = condition(d, L)
     print(f"d = {d:2d}, L0 = {L:6d}: p = {p:.4f}, o = {o:.2g}, phi/a = {f:.3f}, q = {q:.2g}, "
           f"|Rem|/M <= {rem:.2g}, left = {left:.4f}, right = {right:.4f}, holds: {ok}")

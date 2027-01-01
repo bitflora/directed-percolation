@@ -4,6 +4,8 @@ d =  5, L0 =   3500: p = 0.0342, o = 1.2e-06, phi/a = 0.592, q = 8.8e-09, |Rem|/
 d =  7, L0 =  20000: p = 0.0249, o = 1e-15, phi/a = 0.706, q = 3.2e-19, |Rem|/M <= 3.4e-14, left = 0.1301, right = 0.0000, holds: True
 d =  9, L0 =  80000: p = 0.0167, o = 2.8e-28, phi/a = 0.742, q = 1.7e-33, |Rem|/M <= 5.5e-31, left = 0.0891, right = 0.0000, holds: True
 d = 11, L0 = 230000: p = 0.0137, o = 5.3e-44, phi/a = 0.821, q = 1.3e-51, |Rem|/M <= 4.9e-43, left = 0.0508, right = 0.0000, holds: True
+d = 13, L0 = 550000: p = 0.0119, o = 6e-63, phi/a = 0.905, q = 1.6e-73, |Rem|/M <= 1.1e-54, left = 0.0229, right = 0.0000, holds: True
+d = 15, L0 = 1250000: p = 0.0090, o = 2.3e-85, phi/a = 0.909, q = 2.8e-99, |Rem|/M <= 3.4e-115, left = 0.0189, right = 0.0000, holds: True
 
 == nd_mod.rs: residues over the full ranges
 N_3(0..11) = [1, -2, 4, -7, 10, -9, -3, 31, -56, 5, 247, -675]
@@ -16,6 +18,10 @@ N_9(0..11) = [1, -8, 64, -512, 4096, -32768, 262144, -2097152, 16777216, -134217
 d = 9: 0 of the residues N_9(L) mod 2^61 - 1, L <= 80000, are zero []
 N_11(0..11) = [1, -10, 100, -1000, 10000, -100000, 1000000, -10000000, 100000000, -1000000000, 10000000000, -99999999999]
 d = 11: 0 of the residues N_11(L) mod 2^61 - 1, L <= 230000, are zero []
+N_13(0..11) = [1, -12, 144, -1728, 20736, -248832, 2985984, -35831808, 429981696, -5159780352, 61917364224, -743008370688]
+d = 13: 0 of the residues N_13(L) mod 2^61 - 1, L <= 550000, are zero []
+N_15(0..11) = [1, -14, 196, -2744, 38416, -537824, 7529536, -105413504, 1475789056, -20661046784, 289254654976, -4049565169664]
+d = 15: 0 of the residues N_15(L) mod 2^61 - 1, L <= 1250000, are zero []
 
 == nd_check.py
 stored: d = 3: residues agree with n3_values500.json for L <= 500
@@ -23,8 +29,12 @@ stored: d = 5: residues agree with n5_values1500.json for L <= 1500
 toeplitz: d = 7: residues agree for every L <= 400
 toeplitz: d = 9: residues agree for every L <= 300
 toeplitz: d = 11: residues agree for every L <= 120
+toeplitz: d = 13: residues agree for every L <= 130
+toeplitz: d = 15: residues agree for every L <= 120
 bounds: d =  3: 68945 points outside (n up to 2), 56041 on the moved cycle, 100000 central; smallest slack 8.8e-06 1.7e-02 1.4e+00 1.6e+00 4.6e-01 -2.7e-15 -1.0e-18 -2.2e-14
 bounds: d =  5: 86281 points outside (n up to 4), 73435 on the moved cycle, 100000 central; smallest slack 3.5e-05 3.2e-03 1.9e+00 1.1e+00 4.1e-01 -8.9e-15 -1.5e-19 -1.4e-13
 bounds: d =  7: 90918 points outside (n up to 6), 81049 on the moved cycle, 100000 central; smallest slack 1.7e-05 1.1e-03 2.3e+00 1.3e+00 3.9e-01 -2.8e-14 -3.5e-20 -3.2e-13
 bounds: d =  9: 93094 points outside (n up to 8), 85245 on the moved cycle, 100000 central; smallest slack 9.9e-06 5.2e-04 2.6e+00 2.2e+00 3.8e-01 -6.4e-14 -1.7e-20 -5.9e-13
 bounds: d = 11: 94369 points outside (n up to 10), 87892 on the moved cycle, 100000 central; smallest slack 6.5e-06 2.9e-04 2.9e+00 4.1e+00 3.7e-01 -1.4e-14 -2.0e-20 -1.5e-12
+bounds: d = 13: 95458 points outside (n up to 12), 89875 on the moved cycle, 100000 central; smallest slack 4.6e-06 1.7e-04 4.0e+00 6.3e+00 3.7e-01 -2.8e-14 -2.0e-20 -2.1e-12
+bounds: d = 15: 96012 points outside (n up to 14), 91130 on the moved cycle, 100000 central; smallest slack 3.4e-06 1.1e-04 5.5e+00 6.0e+00 3.6e-01 -1.1e-13 -1.9e-20 -3.0e-12

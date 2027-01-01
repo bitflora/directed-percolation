@@ -38,7 +38,7 @@ Running record of results for the directed percolation study. Each claim lists i
 - **Walk formulas proved (M6, F34).** The determinantal propagator, the constant-term form, the Toeplitz form and the Young-diagram sum are now proved in full, for every d. This closes the one gap shared by the d = 3 and d = 5 proofs.
 - **Proof check (M6, F36).** Every step of the F23–F35 proofs, except the error bounds computed by ore_algebra, was read or recomputed with separate code. No theorem changes, but one case was missing: F25's reduction needs d ≥ 2, so nothing covered the factor 1 − p (d = 1) of F23's formula. It is now proved that 1 − p divides den Hₙ exactly n + 1 times. The strip argument of REVIEW §10.3 cannot prove non-D-finiteness and is corrected, with smaller slips in F21, F24, F26, F30, F32 and F33. F27's recurrence no longer rests on creative telescoping in ore_algebra.
 - **No algebraic differential equation (M6, F37).** F24's poles rule out more than D-finiteness. The anisotropic S(p, q) and its moments satisfy no polynomial differential equation in q over ℂ(p), linear or not, and none in p over ℂ(q). Contributed in issue 5; the proof was read step by step and tested numerically. The isotropic S(p) remains open.
-- **Odd d to 11 (M6, F38).** F26's Laplace step is now proved with explicit constants, for every odd d. With a modular computation to L = 230000, N_d(L) ≠ 0 for every L when d = 3, 5, 7, 9 and 11, so F23's formula is a theorem for n ≤ 23 and for all n at every d ≤ 12 and every even d. Open: a finite window of L for each odd d ≥ 13. Contributed in issue 6.
+- **Odd d to 15 (M6, F38).** F26's Laplace step is now proved with explicit constants, for every odd d. With modular computations to L = 1250000, N_d(L) ≠ 0 for every L when d = 3, 5, 7, 9, 11, 13 and 15, so F23's formula is a theorem for n ≤ 31 and for all n at every d ≤ 16 and every even d. Open: a finite window of L for each odd d ≥ 17. Contributed in issue 6 for d ≤ 11; d = 13 and 15 were added here.
 - **Approximant code fixes (December 30, 2026, F39).** Two reported bugs, in the defect filter and in the support count of the non-physical zero locator, are fixed. No unbiased estimate at 220 (bond), 190 (site) or 130 (wall) terms changes, and pairs A, B and C stay put at the quoted precision.
 - **Conformal fits recovered (December 31, 2026, F40).** The empty result of F18's Möbius map was a numerical failure: 400 bits could not solve the b = 2 systems, and double-precision root finding lost the critical zero. With both fixed, the mapped R2 and μ₂₀ agree with the unmapped ones, and no quoted estimate changes.
 - **Exponents at the non-physical singularities rerun (December 31, 2026, F41).** With the same precision fix, pairs A and B resolve in at least 99% of the approximants at 190 (site) and 220 (bond) terms; on the bond lattice it had been 26–75% at K = 3 and none at K = 2. F21's integer and half-integer exponents stand, and pair B is now also resolved for all four bond moments at 220 terms.
@@ -1351,7 +1351,7 @@ Creative telescoping over five integration variables, which stalled in F30–F31
 - *N_ℓ(L) mod ℓ.* A plateau walk that ends on {s, …, s + ℓ − 1} has sℓ shifts. If L < ℓ then s = 0, only rungs occur, and N_ℓ(L) = (−(ℓ − 1))^L ≡ 1. If L = ℓ there is one more walk, in which every particle hops once, the rightmost first, so N_ℓ(ℓ) ≡ 2. Neither is 0 mod ℓ, unless ℓ = L = 2. So c_n ≠ 0, and ℓ divides its denominator exactly L + 1 times.
 - *Such a prime exists.* For 4 ≤ n + 2 ≤ 87 one of 2, 3, 5, 7, 11, 17, 19 and 29 works (2 is needed only for n + 2 = 4 and 5, where L < 2). For n + 2 ≥ 75 there is a prime between x and 6x/5 for x = (n + 2)/3 ≥ 25 (J. Nagura, Proc. Japan Acad. 28 (1952) 177). ∎
 
-So F23's formula is proved for d = 1, every even d, d = 3 and d = 5, and is open for odd d ≥ 7. (F38 has since proved d = 7, 9 and 11.)
+So F23's formula is proved for d = 1, every even d, d = 3 and d = 5, and is open for odd d ≥ 7. (F38 has since proved d = 7, 9, 11, 13 and 15.)
 
 **Checks** ([analysis/proof_recheck.py](analysis/proof_recheck.py), standard library only, 12 s; [results/analysis/proof_recheck.txt](results/analysis/proof_recheck.txt)).
 - **d = 1.** c_n exactly for n ≤ 20, none zero. The congruence holds for all 22 pairs (n, ℓ) with n ≤ 20.
@@ -1408,20 +1408,20 @@ For M_w, c is the number of diagonal bonds on any path to the sink, so plain lay
 - That reading was also made by an AI model, so a human reading is still missing.
 - *Prior art:* the issue reports a short search that found no published version of Theorem 1. This was not a systematic review.
 
-## F38. N_d(L) ≠ 0 for every L when d = 3, 5, 7, 9 and 11, and for all large L for every odd d (M6)
+## F38. N_d(L) ≠ 0 for every L when d = 3, 5, …, 15, and for all large L for every odd d (M6)
 
 **Question.** F26 left its Laplace step open, and F28 and F30–F33 settle only d = 3 and d = 5, through ODEs. Can the step be proved with explicit constants?
 
-**Verdict.** Yes, for every odd d, and a modular computation closes d ≤ 11. The theorem and proof were contributed by J. Fowler ([issue 6](https://github.com/bitflora/directed-percolation/issues/6), made with Claude Opus 5.6).
+**Verdict.** Yes, for every odd d, and a modular computation closes d ≤ 15. The theorem and proof, with the cases d ≤ 11, were contributed by J. Fowler ([issue 6](https://github.com/bitflora/directed-percolation/issues/6), made with Claude Opus 5.6). The cases d = 13 and 15 use the same proof and were computed here on December 31, 2026.
 
 **Theorem.** Let d ≥ 3 be odd and K_d = d^(d²/2 − 1) (2π)^(−(d−1)/2) Π_{i<d} i!.
 1. N_d(L) = K_d L^(−(d²−1)/2) d^L (S_d(L mod d) + o(1)), with F26's S_d. So for L ≥ L₀(d), N_d(L) ≠ 0 with sign (−1)^L sign cos(πL/d).
-2. L₀(3) = 500, L₀(5) = 3500, L₀(7) = 20000, L₀(9) = 80000 and L₀(11) = 230000 are enough.
-3. N_d(L) ≠ 0 for every L ≥ 0 when d = 3, 5, 7, 9 or 11.
+2. L₀(3) = 500, L₀(5) = 3500, L₀(7) = 20000, L₀(9) = 80000, L₀(11) = 230000, L₀(13) = 550000 and L₀(15) = 1250000 are enough.
+3. N_d(L) ≠ 0 for every L ≥ 0 when d = 3, 5, 7, 9, 11, 13 or 15.
 
 **Consequences.**
-- By F25, Ψ_d has multiplicity exactly n + 3 − 2d in den Hₙ for every n ≥ 2d − 2, for 2 ≤ d ≤ 12 and every even d. With d = 1 (F36), F23's formula is a theorem for all n ≤ 23.
-- For each odd d ≥ 13 the formula can fail for at most finitely many n. The window L < L₀(d) is open.
+- By F25, Ψ_d has multiplicity exactly n + 3 − 2d in den Hₙ for every n ≥ 2d − 2, for 2 ≤ d ≤ 16 and every even d. With d = 1 (F36), F23's formula is a theorem for all n ≤ 31, since d = 17 enters at n = 32.
+- For each odd d ≥ 17 the formula can fail for at most finitely many n. The window L < L₀(d) is open.
 - d = 3 and d = 5 no longer depend on an ODE, creative telescoping or `bound_coefficients`.
 
 **Proof.** Notation: m = d − 1 (even), D = d² − 1, a = π/(2d), κ = (d − 1)/2, ω = e^(2πi/d). 𝕋 is the torus Σθ_j = 0 in (ℝ/2πℤ)^d with Haar probability measure, and ⟨·⟩ is its average. S(θ) = Σ e^(−iθ_j) and Δ²(θ) = Π_{i<j} |e^(iθ_i) − e^(iθ_j)|².
@@ -1482,15 +1482,18 @@ For part 2 use b = 0.08π/d, a₁ = 0.4b, ε = 0.3b, b₂ = 0.45π/d, k₁ = 2.4
 | 7 | 20000 | 0.0249 | 1 × 10⁻¹⁵ | 0.71 | 3 × 10⁻¹⁴ | 0.130 | 3 × 10⁻¹⁴ |
 | 9 | 80000 | 0.0167 | 3 × 10⁻²⁸ | 0.74 | 6 × 10⁻³¹ | 0.089 | 6 × 10⁻³¹ |
 | 11 | 230000 | 0.0137 | 5 × 10⁻⁴⁴ | 0.82 | 5 × 10⁻⁴³ | 0.051 | 5 × 10⁻⁴³ |
+| 13 | 550000 | 0.0119 | 6 × 10⁻⁶³ | 0.91 | 1 × 10⁻⁵⁴ | 0.023 | 1 × 10⁻⁵⁴ |
+| 15 | 1250000 | 0.0090 | 2 × 10⁻⁸⁵ | 0.91 | 3 × 10⁻¹¹⁵ | 0.019 | 3 × 10⁻⁹⁹ |
 
-The margins are far larger than any rounding error. The table is printed by [analysis/nd_bound.py](analysis/nd_bound.py); the issue reports the same numbers from a second implementation in 50-digit arithmetic.
+The margins are far larger than any rounding error. The table is printed by [analysis/nd_bound.py](analysis/nd_bound.py); for d ≤ 11 the issue reports the same numbers from a second implementation in 50-digit arithmetic. For d = 11, 13 and 15 the same formulas were evaluated here with 50 digits and agree.
 
-*8. The finite check* ([analysis/nd_mod.rs](analysis/nd_mod.rs)). For L < L₀(d) it is enough that N_d(L) ≢ 0 modulo one prime. Proposition 4(3) in Wronskian form gives all residues up to Lmax in about Lmax²/(2d) steps. Modulo 2⁶¹ − 1, no residue is 0 for L ≤ 4000 (d = 3), 10000 (d = 5), 20000 (d = 7), 80000 (d = 9) and 230000 (d = 11). ∎
+*8. The finite check* ([analysis/nd_mod.rs](analysis/nd_mod.rs)). For L < L₀(d) it is enough that N_d(L) ≢ 0 modulo one prime. Proposition 4(3) in Wronskian form gives all residues up to Lmax in about Lmax²/(2d) steps. Modulo 2⁶¹ − 1, no residue is 0 for L ≤ 4000 (d = 3), 10000 (d = 5), 20000 (d = 7), 80000 (d = 9), 230000 (d = 11), 550000 (d = 13) and 1250000 (d = 15). The d = 15 run takes 43 minutes on 24 threads. ∎
 
 **Checks made here** ([analysis/nd_check.py](analysis/nd_check.py); [results/analysis/nd_nonzero.txt](results/analysis/nd_nonzero.txt)).
 - Every step was read. One point the text leaves implicit in step 4: the angles near π have a common lift, because they lie within 2b₂ < 2π/3 of each other while the ψ_j span at most π.
-- The inequalities of steps 4–6 were tested at 100,000 random points of the torus and 100,000 of a central region for each d ≤ 11, many placed at region edges. None fails (smallest slacks are zero to rounding, where equality is attained).
-- The finite check was reimplemented in Rust; the issue's C program was not run. Its residues agree with the stored exact N₃ (L ≤ 500) and N₅ (L ≤ 1500), and with Toeplitz determinants, which use no Wronskian or interpolation, for d = 7 (L ≤ 400), 9 (L ≤ 300) and 11 (L ≤ 120).
+- The inequalities of steps 4–6 were tested at 100,000 random points of the torus and 100,000 of a central region for each odd d from 3 to 15, many placed at region edges. None fails (smallest slacks are zero to rounding, where equality is attained).
+- The finite check was reimplemented in Rust; the issue's C program was not run. Its residues agree with the stored exact N₃ (L ≤ 500) and N₅ (L ≤ 1500), and with Toeplitz determinants, which use no Wronskian or interpolation, for d = 7 (L ≤ 400), 9 (L ≤ 300), 11 (L ≤ 120), 13 (L ≤ 130) and 15 (L ≤ 120).
+- The program's summation was reordered into cache-sized blocks before the d = 15 run. The d = 13 run used the earlier version; the new one gives the same residues for d = 13 to L = 200000 and repeats the results for d ≤ 11.
 - *Not checked:* the issue's quadrature tests of steps 2 and 6 were not repeated. This check was also made by an AI model, so a human reading is still missing.
 
 ## F39. Two fixes to the approximant code, and their effect on the results

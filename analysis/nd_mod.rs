@@ -17,6 +17,7 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 const P: u64 = (1 << 61) - 1;
+const BLOCK: usize = 512;
 
 #[inline(always)]
 fn red(t: u128) -> u64 {
@@ -134,9 +135,11 @@ fn main() {
     let egf = std::thread::scope(|sc| {
         let hs: Vec<_> = (0..threads).map(|_| sc.spawn(|| {
             let mut et = vec![0u64; lmax + 1];
+            let mut sum = vec![0u128; BLOCK];
             loop {
                 let k = next.fetch_add(1, Ordering::Relaxed);
                 if k > lmax / d { return et }
+                if k > 0 && k % 5000 == 0 { eprintln!("K = {k} of {}", lmax / d) }
                 let s1 = k + d - 2; // f' = x^s1/s1! + ..., V_r = O(x^(d s1 + r))
                 let base = d * s1;
                 if base > lmax + emax { continue }
@@ -155,18 +158,26 @@ fn main() {
                         v[r][n] = up;
                     }
                 }
-                let mut sum = vec![0u128; lmax + 1 - (d * k).min(lmax)];
                 let lo = d * k;
-                for (cnt, (r, e, c)) in terms.iter().enumerate() {
-                    let c = c.iter().zip(&binom).fold(0, |s, (&a, &b)| add(s, mul(a, b)));
-                    if cnt % 32 == 31 { for x in sum.iter_mut() { *x = red(*x) as u128 } }
-                    // coefficient of x^l: v[r][l + e - base]
-                    let first = lo.max(base.saturating_sub(*e));
-                    if first > lmax { continue }
-                    let src = &v[*r][first + e - base..=lmax + e - base];
-                    for (x, &y) in sum[first - lo..].iter_mut().zip(src) { *x += c as u128 * y as u128 }
+                let cs: Vec<u64> = terms.iter().map(|(_, _, c)|
+                    c.iter().zip(&binom).fold(0, |s, (&a, &b)| add(s, mul(a, b)))).collect();
+                // in blocks of l that stay in cache: whole-range sweeps run at memory speed
+                let mut from = lo;
+                while from <= lmax {
+                    let to = (from + BLOCK).min(lmax + 1);
+                    let sum = &mut sum[..to - from];
+                    sum.fill(0);
+                    for (cnt, ((r, e, _), &c)) in terms.iter().zip(&cs).enumerate() {
+                        if cnt % 32 == 31 { for x in sum.iter_mut() { *x = red(*x) as u128 } }
+                        // coefficient of x^l: v[r][l + e - base]
+                        let first = from.max(base.saturating_sub(*e));
+                        if first >= to { continue }
+                        let src = &v[*r][first + e - base..to + e - base];
+                        for (x, &y) in sum[first - from..].iter_mut().zip(src) { *x += c as u128 * y as u128 }
+                    }
+                    for (i, x) in sum.iter().enumerate() { et[from + i] = add(et[from + i], red(*x)) }
+                    from = to;
                 }
-                for (i, x) in sum.iter().enumerate() { et[lo + i] = add(et[lo + i], red(*x)) }
             }
         })).collect();
         let mut tot = vec![0u64; lmax + 1];
